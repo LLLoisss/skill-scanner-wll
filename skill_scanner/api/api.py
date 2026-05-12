@@ -19,10 +19,24 @@
 This module provides a FastAPI application for scanning agent skills packages.
 """
 
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 
 from .. import __version__ as PACKAGE_VERSION
 from .router import router as api_router
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """Initialize application resources on startup."""
+    from ..config.config import Config
+    from ..utils.logging_config import setup_logger
+
+    config = Config.from_env()
+    setup_logger("skill_scanner", level=config.log_level)
+    yield
+
 
 app = FastAPI(
     title="Skill Scanner API",
@@ -30,6 +44,7 @@ app = FastAPI(
     version=PACKAGE_VERSION,
     docs_url="/docs",
     redoc_url="/redoc",
+    lifespan=lifespan,
 )
 
 app.include_router(api_router)

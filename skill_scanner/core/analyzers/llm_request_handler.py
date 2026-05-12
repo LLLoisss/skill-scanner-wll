@@ -251,6 +251,24 @@ class LLMRequestHandler:
         """Make request using LiteLLM with structured outputs when supported."""
         last_exception = None
 
+        logger.info(
+            "[LiteLLM] 开始请求 for '%s' | model=%s | max_tokens=%d | temperature=%s | timeout=%s | max_retries=%d",
+            context,
+            self.provider_config.model,
+            self.max_tokens,
+            self.temperature,
+            self.timeout,
+            self.max_retries,
+        )
+        logger.info(
+            "[LiteLLM] 消息 (%d): %s",
+            len(messages),
+            [{"role": m.get("role"), "content_len": len(m.get("content", ""))} for m in messages],
+        )
+        logger.info(
+            "[LiteLLM] 完整消息体: %s", messages
+        )
+
         for attempt in range(self.max_retries + 1):
             try:
                 request_params = {
@@ -266,8 +284,28 @@ class LLMRequestHandler:
                 if response_format:
                     request_params["response_format"] = response_format
 
+                logger.info(
+                    "[LiteLLM] 发送请求 (attempt %d/%d) for '%s' | response_format=%s",
+                    attempt + 1,
+                    self.max_retries + 1,
+                    context,
+                    response_format.get("type") if response_format else None,
+                )
+
                 response = await acompletion(**request_params, drop_params=True)
                 content: str = response.choices[0].message.content or ""
+
+                usage = getattr(response, "usage", None)
+                logger.info(
+                    "[LiteLLM] 响应接收完成 for '%s' | content_len=%d | usage=%s",
+                    context,
+                    len(content),
+                    {
+                        "prompt_tokens": getattr(usage, "prompt_tokens", None),
+                        "completion_tokens": getattr(usage, "completion_tokens", None),
+                        "total_tokens": getattr(usage, "total_tokens", None),
+                    } if usage else None,
+                )
                 return content
 
             except Exception as e:
@@ -280,8 +318,26 @@ class LLMRequestHandler:
                     self._use_plain_json_output = True
                     retry_params = dict(request_params)
                     retry_params["response_format"] = {"type": "json_object"}
+
+                    logger.info(
+                        "[LiteLLM] Fallback request (json_object) for '%s'",
+                        context,
+                    )
+
                     response = await acompletion(**retry_params, drop_params=True)
                     content: str = response.choices[0].message.content or ""
+
+                    usage = getattr(response, "usage", None)
+                    logger.info(
+                        "[LiteLLM] 回退响应接收完成 for '%s' | content_len=%d | usage=%s",
+                        context,
+                        len(content),
+                        {
+                            "prompt_tokens": getattr(usage, "prompt_tokens", None),
+                            "completion_tokens": getattr(usage, "completion_tokens", None),
+                            "total_tokens": getattr(usage, "total_tokens", None),
+                        } if usage else None,
+                    )
                     return content
 
                 last_exception = e
@@ -308,6 +364,11 @@ class LLMRequestHandler:
                 logger.error("LLM API error for %s: %s", context, e)
                 break
 
+        logger.error(
+            "[LiteLLM] 所有重试已用尽 for '%s' | last_error=%s",
+            context,
+            last_exception,
+        )
         if last_exception is not None:
             raise last_exception
         raise RuntimeError("All retries exhausted")

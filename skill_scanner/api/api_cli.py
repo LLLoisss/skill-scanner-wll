@@ -64,6 +64,13 @@ Examples:
     print(f"Health: http://{args.host}:{args.port}/health")
     print()
 
+    # Initialize logging from config before handing off to uvicorn
+    from ..config.config import Config
+    from ..utils.logging_config import setup_logger
+
+    config = Config.from_env()
+    setup_logger("skill_scanner", level=config.log_level)
+
     try:
         uvicorn.run("skill_scanner.api.api:app", host=args.host, port=args.port, reload=args.reload)
     except KeyboardInterrupt:

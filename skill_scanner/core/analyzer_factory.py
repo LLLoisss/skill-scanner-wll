@@ -62,9 +62,20 @@ def build_core_analyzers(
     Returns:
         A list of core analyzer instances with *policy* attached.
     """
+    logger.info(
+        "build_core_analyzers: 开始构建核心分析器 | policy=%s | custom_yara_rules_path=%s | extra_rules_dirs=%s",
+        policy,
+        custom_yara_rules_path,
+        extra_rules_dirs,
+    )
     analyzers: list[BaseAnalyzer] = []
 
     if policy.analyzers.static:
+        logger.info(
+            "build_core_analyzers: 启用 StaticAnalyzer | custom_yara_rules_path=%s | extra_rules_dirs=%s",
+            custom_yara_rules_path,
+            extra_rules_dirs,
+        )
         analyzers.append(
             StaticAnalyzer(
                 custom_yara_rules_path=custom_yara_rules_path,
@@ -72,11 +83,26 @@ def build_core_analyzers(
                 extra_rules_dirs=extra_rules_dirs,
             )
         )
-    if policy.analyzers.bytecode:
-        analyzers.append(BytecodeAnalyzer(policy=policy))
-    if policy.analyzers.pipeline:
-        analyzers.append(PipelineAnalyzer(policy=policy))
+    else:
+        logger.info("build_core_analyzers: StaticAnalyzer 已被 policy 禁用，跳过")
 
+    if policy.analyzers.bytecode:
+        logger.info("build_core_analyzers: 启用 BytecodeAnalyzer")
+        analyzers.append(BytecodeAnalyzer(policy=policy))
+    else:
+        logger.info("build_core_analyzers: BytecodeAnalyzer 已被 policy 禁用，跳过")
+
+    if policy.analyzers.pipeline:
+        logger.info("build_core_analyzers: 启用 PipelineAnalyzer")
+        analyzers.append(PipelineAnalyzer(policy=policy))
+    else:
+        logger.info("build_core_analyzers: PipelineAnalyzer 已被 policy 禁用，跳过")
+
+    logger.info(
+        "build_core_analyzers: 核心分析器构建完成，共 %d 个: %s",
+        len(analyzers),
+        [a.get_name() for a in analyzers],
+    )
     return analyzers
 
 
@@ -122,23 +148,47 @@ def build_analyzers(
         A list of analyzer instances ready to be passed to
         :class:`SkillScanner`.
     """
+    logger.info(
+        "build_analyzers: 开始构建完整分析器列表 | policy=%s | use_behavioral=%s | use_llm=%s | "
+        "llm_provider=%s | llm_model=%s | llm_consensus_runs=%s | use_virustotal=%s | "
+        "vt_upload_files=%s | use_aidefense=%s | use_trigger=%s | llm_max_tokens=%s",
+        policy,
+        use_behavioral,
+        use_llm,
+        llm_provider,
+        llm_model,
+        llm_consensus_runs,
+        use_virustotal,
+        vt_upload_files,
+        use_aidefense,
+        use_trigger,
+        llm_max_tokens,
+    )
+
+    logger.info("build_analyzers: 委托 build_core_analyzers 构建核心分析器")
     analyzers = build_core_analyzers(
         policy,
         custom_yara_rules_path=custom_yara_rules_path,
         extra_rules_dirs=extra_rules_dirs,
     )
+    logger.info("build_analyzers: 核心分析器构建完毕，当前列表: %s", [a.get_name() for a in analyzers])
 
     # -- Optional analyzers (flag-driven) -----------------------------------
 
     if use_behavioral:
+        logger.info("build_analyzers: 尝试加载 BehavioralAnalyzer")
         try:
             from .analyzers.behavioral_analyzer import BehavioralAnalyzer
 
             analyzers.append(BehavioralAnalyzer())
+            logger.info("build_analyzers: BehavioralAnalyzer 加载成功")
         except (ImportError, ValueError, TypeError) as exc:
             logger.warning("Could not load behavioral analyzer: %s", exc)
+    else:
+        logger.info("build_analyzers: BehavioralAnalyzer 未启用，跳过")
 
     if use_llm:
+        logger.info("build_analyzers: 尝试加载 LLMAnalyzer")
         try:
             from .analyzers.llm_analyzer import LLMAnalyzer
 
@@ -154,6 +204,23 @@ def build_analyzers(
             )
             if effective_max_tokens is not None:
                 extra_kwargs["max_tokens"] = effective_max_tokens
+            logger.info(
+                "build_analyzers: LLMAnalyzer 参数 | model=%s | base_url=%s | api_version=%s | "
+                "effective_max_tokens=%s | 使用 provider 模式=%s",
+                model,
+                base_url,
+                api_version,
+                effective_max_tokens,
+                bool(llm_provider and not llm_model and not os.getenv("SKILL_SCANNER_LLM_MODEL")),
+            )
+            if llm_provider and not llm_model and not os.getenv("SKILL_SCANNER_LLM_MODEL"):
+                logger.info("build_analyzers: 使用 provider 模式初始化 LLMAnalyzer | provider=%s", llm_provider)
+                llm = LLMAnalyzer(provider=llm_provider, policy=policy, **extra_kwargs)
+            else:
+                logger.info("build_analyzers: 使用 model 模式初始化 LLMAnalyzer | model=%s", model)
+                llm = LLMAnalyzer(
+                    model=model, api_key=key, base_url=base_url, api_version=api_version, policy=policy, **extra_kwargs
+                )
             llm = LLMAnalyzer(
                 model=model,
                 api_key=key,
@@ -165,11 +232,16 @@ def build_analyzers(
             )
             if llm_consensus_runs > 1:
                 llm.consensus_runs = llm_consensus_runs
+                logger.info("build_analyzers: LLMAnalyzer 启用共识投票 | consensus_runs=%d", llm_consensus_runs)
             analyzers.append(llm)
+            logger.info("build_analyzers: LLMAnalyzer 加载成功")
         except (ImportError, ValueError, TypeError) as exc:
             logger.warning("Could not load LLM analyzer: %s", exc)
+    else:
+        logger.info("build_analyzers: LLMAnalyzer 未启用，跳过")
 
     if use_virustotal:
+        logger.info("build_analyzers: 尝试加载 VirusTotalAnalyzer | vt_upload_files=%s", vt_upload_files)
         try:
             from .analyzers.virustotal_analyzer import VirusTotalAnalyzer
 
@@ -178,10 +250,14 @@ def build_analyzers(
                 logger.warning("VirusTotal requested but no API key.  Set VIRUSTOTAL_API_KEY or pass vt_api_key")
             else:
                 analyzers.append(VirusTotalAnalyzer(api_key=key, enabled=True, upload_files=vt_upload_files))
+                logger.info("build_analyzers: VirusTotalAnalyzer 加载成功")
         except (ImportError, ValueError, TypeError) as exc:
             logger.warning("Could not load VirusTotal analyzer: %s", exc)
+    else:
+        logger.info("build_analyzers: VirusTotalAnalyzer 未启用，跳过")
 
     if use_aidefense:
+        logger.info("build_analyzers: 尝试加载 AIDefenseAnalyzer | aidefense_api_url=%s", aidefense_api_url)
         try:
             from .analyzers.aidefense_analyzer import AIDefenseAnalyzer
 
@@ -191,15 +267,27 @@ def build_analyzers(
                 logger.warning("AI Defense requested but no API key.  Set AI_DEFENSE_API_KEY or pass aidefense_api_key")
             else:
                 analyzers.append(AIDefenseAnalyzer(api_key=key, api_url=url))
+                logger.info("build_analyzers: AIDefenseAnalyzer 加载成功 | api_url=%s", url)
         except (ImportError, ValueError, TypeError) as exc:
             logger.warning("Could not load AI Defense analyzer: %s", exc)
+    else:
+        logger.info("build_analyzers: AIDefenseAnalyzer 未启用，跳过")
 
     if use_trigger:
+        logger.info("build_analyzers: 尝试加载 TriggerAnalyzer")
         try:
             from .analyzers.trigger_analyzer import TriggerAnalyzer
 
             analyzers.append(TriggerAnalyzer())
+            logger.info("build_analyzers: TriggerAnalyzer 加载成功")
         except (ImportError, ValueError, TypeError) as exc:
             logger.warning("Could not load Trigger analyzer: %s", exc)
+    else:
+        logger.info("build_analyzers: TriggerAnalyzer 未启用，跳过")
 
+    logger.info(
+        "build_analyzers: 全部分析器构建完成，共 %d 个: %s",
+        len(analyzers),
+        [a.get_name() for a in analyzers],
+    )
     return analyzers

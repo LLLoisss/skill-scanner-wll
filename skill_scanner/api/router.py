@@ -490,16 +490,42 @@ async def scan_uploaded_skill(
     llm_consensus_runs: int = Form(1, description="Number of LLM consensus runs"),
 ):
     """Scan an uploaded skill package (ZIP file)."""
+    logger.info(
+        "scan_uploaded_skill: 收到上传扫描请求 | filename=%s | policy=%s | use_llm=%s | "
+        "llm_provider=%s | use_behavioral=%s | use_virustotal=%s | vt_upload_files=%s | "
+        "use_aidefense=%s | aidefense_api_url=%s | use_trigger=%s | enable_meta=%s | llm_consensus_runs=%d",
+        file.filename,
+        policy,
+        use_llm,
+        llm_provider,
+        use_behavioral,
+        use_virustotal,
+        vt_upload_files,
+        use_aidefense,
+        aidefense_api_url,
+        use_trigger,
+        enable_meta,
+        llm_consensus_runs,
+    )
+
     if not file.filename or not file.filename.endswith(".zip"):
+        logger.info("scan_uploaded_skill: 文件校验失败，非 ZIP 文件 | filename=%s", file.filename)
         raise HTTPException(status_code=400, detail="File must be a ZIP archive")
 
     temp_dir = Path(tempfile.mkdtemp(prefix="skill_scanner_"))
+    logger.info("scan_uploaded_skill: 创建临时目录 | temp_dir=%s", temp_dir)
 
     try:
         # Stream upload with size limit to avoid memory exhaustion
         zip_path = temp_dir / file.filename
         total_read = 0
         chunk_size = 1024 * 1024  # 1 MB chunks
+        logger.info(
+            "scan_uploaded_skill: 开始流式写入 ZIP | zip_path=%s | chunk_size=%d bytes | max_size=%d MB",
+            zip_path,
+            chunk_size,
+            MAX_UPLOAD_SIZE_BYTES // (1024 * 1024),
+        )
         with open(zip_path, "wb") as f:
             while True:
                 chunk = await file.read(chunk_size)
@@ -507,26 +533,44 @@ async def scan_uploaded_skill(
                     break
                 total_read += len(chunk)
                 if total_read > MAX_UPLOAD_SIZE_BYTES:
+                    logger.info(
+                        "scan_uploaded_skill: 上传大小超限 | total_read=%d bytes | limit=%d MB",
+                        total_read,
+                        MAX_UPLOAD_SIZE_BYTES // (1024 * 1024),
+                    )
                     raise HTTPException(
                         status_code=413,
                         detail=f"Upload exceeds maximum size of {MAX_UPLOAD_SIZE_BYTES // (1024 * 1024)} MB",
                     )
                 f.write(chunk)
+        logger.info("scan_uploaded_skill: ZIP 写入完成 | total_read=%d bytes", total_read)
 
         import stat
         import zipfile
 
+        logger.info("scan_uploaded_skill: 开始校验 ZIP 内容安全性 | zip_path=%s", zip_path)
         try:
             with zipfile.ZipFile(zip_path, "r") as zip_ref:
                 # Enforce entry count and uncompressed size limits
                 entries = [info for info in zip_ref.infolist() if not info.is_dir()]
+                logger.info("scan_uploaded_skill: ZIP 条目数量校验 | entries=%d | limit=%d", len(entries), MAX_ZIP_ENTRIES)
                 if len(entries) > MAX_ZIP_ENTRIES:
+                    logger.info("scan_uploaded_skill: ZIP 条目数量超限，拒绝 | entries=%d", len(entries))
                     raise HTTPException(
                         status_code=400,
                         detail=f"ZIP contains {len(entries)} files, exceeding limit of {MAX_ZIP_ENTRIES}",
                     )
                 total_uncompressed = sum(info.file_size for info in entries)
+                logger.info(
+                    "scan_uploaded_skill: ZIP 解压大小校验 | total_uncompressed=%d MB | limit=%d MB",
+                    total_uncompressed // (1024 * 1024),
+                    MAX_ZIP_UNCOMPRESSED_BYTES // (1024 * 1024),
+                )
                 if total_uncompressed > MAX_ZIP_UNCOMPRESSED_BYTES:
+                    logger.info(
+                        "scan_uploaded_skill: ZIP 解压大小超限，拒绝 | total_uncompressed=%d MB",
+                        total_uncompressed // (1024 * 1024),
+                    )
                     raise HTTPException(
                         status_code=400,
                         detail=(
@@ -536,36 +580,46 @@ async def scan_uploaded_skill(
                     )
                 # Check for path traversal and symlinks using resolved extraction targets.
                 extract_root = (temp_dir / "extracted").resolve()
+                logger.info("scan_uploaded_skill: 开始安全检查（路径穿越 & 符号链接）| extract_root=%s", extract_root)
                 for info in zip_ref.infolist():
                     # Reject symlink entries — they can escape the extraction directory
                     unix_mode = (info.external_attr >> 16) & 0xFFFF
                     if unix_mode != 0 and stat.S_ISLNK(unix_mode):
+                        logger.info("scan_uploaded_skill: 检测到符号链接条目，拒绝 | entry=%s", info.filename)
                         raise HTTPException(status_code=400, detail="ZIP contains symbolic link entries")
                     dest_path = (extract_root / info.filename).resolve()
                     if not dest_path.is_relative_to(extract_root):
+                        logger.info("scan_uploaded_skill: 检测到路径穿越条目，拒绝 | entry=%s", info.filename)
                         raise HTTPException(status_code=400, detail="ZIP contains path traversal entries")
 
                 # Extract member-by-member, verifying no symlink appears on disk
                 extract_root.mkdir(parents=True, exist_ok=True)
+                logger.info("scan_uploaded_skill: 开始逐文件解压 | extract_root=%s", extract_root)
                 for info in zip_ref.infolist():
                     zip_ref.extract(info, extract_root)
                     dest_path = (extract_root / info.filename).resolve()
                     if dest_path.is_symlink():
                         dest_path.unlink()
+                        logger.info("scan_uploaded_skill: 解压后发现符号链接，已删除并拒绝 | entry=%s", info.filename)
                         raise HTTPException(
                             status_code=400,
                             detail="ZIP extraction produced a symbolic link — rejected",
                         )
+                logger.info("scan_uploaded_skill: ZIP 解压完成，所有安全检查通过")
         except zipfile.BadZipFile as e:
+            logger.info("scan_uploaded_skill: 无效 ZIP 文件 | zip_path=%s | error=%s", zip_path, e)
             raise HTTPException(status_code=400, detail="Invalid ZIP archive") from e
 
         extracted_dir = temp_dir / "extracted"
         skill_dirs = list(extracted_dir.rglob("SKILL.md"))
+        logger.info("scan_uploaded_skill: 搜索 SKILL.md | extracted_dir=%s | found=%d", extracted_dir, len(skill_dirs))
 
         if not skill_dirs:
+            logger.info("scan_uploaded_skill: 未找到 SKILL.md，拒绝")
             raise HTTPException(status_code=400, detail="No SKILL.md found in uploaded archive")
 
         skill_dir = skill_dirs[0].parent
+        logger.info("scan_uploaded_skill: 确定 skill 目录 | skill_dir=%s", skill_dir)
 
         request = ScanRequest(
             skill_directory=str(skill_dir),
@@ -582,10 +636,12 @@ async def scan_uploaded_skill(
             enable_meta=enable_meta,
             llm_consensus_runs=llm_consensus_runs,
         )
+        logger.info("scan_uploaded_skill: 构建 ScanRequest 完成，委托 scan_skill 执行扫描 | skill_dir=%s", skill_dir)
 
         return await scan_skill(request, vt_api_key=vt_api_key, aidefense_api_key=aidefense_api_key)
 
     finally:
+        logger.info("scan_uploaded_skill: 清理临时目录 | temp_dir=%s", temp_dir)
         shutil.rmtree(temp_dir, ignore_errors=True)
 
 

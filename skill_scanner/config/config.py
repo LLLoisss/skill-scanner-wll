@@ -70,8 +70,15 @@ class Config:
     output_format: str = "summary"
     detailed_output: bool = False
 
+    # Logging Options
+    log_level: str = "INFO"
+
     def __post_init__(self):
         """Load configuration from environment variables if not provided."""
+
+        # Log level from environment
+        if env_log_level := os.getenv("SKILL_SCANNER_LOG_LEVEL"):
+            self.log_level = env_log_level.upper()
 
         # LLM API key from environment
         if self.llm_provider_api_key is None:

@@ -938,6 +938,18 @@ def main() -> int:
     # -- dispatch ----------------------------------------------------------
     args = parser.parse_args()
 
+    # -- logging setup from config -----------------------------------------
+    from ..config.config import Config
+    from ..utils.logging_config import setup_logger
+
+    config = Config.from_env()
+    log_level = config.log_level
+    # --verbose flag upgrades log level to DEBUG
+    if getattr(args, "verbose", False):
+        log_level = "DEBUG"
+    setup_logger("skill_scanner", level=log_level)
+    # -----------------------------------------------------------------------
+
     if not args.command:
         if sys.stdin.isatty():
             return _run_interactive_wizard()
