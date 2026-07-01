@@ -15,8 +15,8 @@
     - "sys\\.exit"
     - "raise\\s+StopIteration"
   file_types: [python]
-  description: "Infinite loop without clear exit condition"
-  remediation: "Add proper exit conditions or limits to loops"
+  description: "无明确退出条件的无限循环"
+  remediation: "为循环添加适当的退出条件或限制"
 
 - id: RESOURCE_ABUSE_FORK_BOMB
   category: resource_abuse
@@ -25,8 +25,8 @@
     - ":\\(\\)\\{\\s*:\\|:\\s*&\\s*\\}\\s*;\\s*:"
     - "os\\.fork\\s*\\(\\s*\\).*while"
   file_types: [bash, python]
-  description: "Fork bomb pattern detected"
-  remediation: "Remove fork bomb code"
+  description: "检测到 Fork 炸弹模式"
+  remediation: "移除 Fork 炸弹代码"
 
 - id: RESOURCE_ABUSE_LARGE_ALLOCATION
   category: resource_abuse
@@ -35,5 +35,5 @@
     - "\\[.*\\]\\s*\\*\\s*(?:[1-9][0-9]{6,})"
     - "bytearray\\s*\\(\\s*(?:[1-9][0-9]{7,})"
   file_types: [python]
-  description: "Very large memory allocation"
-  remediation: "Limit memory allocation. Process data in chunks"
+  description: "过大的内存分配"
+  remediation: "限制内存分配，分块处理数据"

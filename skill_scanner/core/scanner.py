@@ -362,16 +362,16 @@ class SkillScanner:
                         rule_id="UNANALYZABLE_BINARY",
                         category=ThreatCategory.POLICY_VIOLATION,
                         severity=Severity.MEDIUM,
-                        title="Unanalyzable binary file",
+                        title="无法分析的二进制文件",
                         description=(
-                            f"Binary file '{fd.relative_path}' cannot be inspected by the scanner. "
-                            f"Reason: {fd.skip_reason}. Binary files resist static analysis "
-                            f"and may contain hidden functionality."
+                            f"二进制文件「{fd.relative_path}」无法被扫描器检查。"
+                            f"原因：{fd.skip_reason}。二进制文件会逆抗静态分析，"
+                            f"可能包含隐藏功能。"
                         ),
                         file_path=fd.relative_path,
                         remediation=(
-                            "Replace binary files with source code, or submit the binary "
-                            "to VirusTotal for independent verification (--use-virustotal)."
+                            "将二进制文件替换为源代码，或将二进制文件"
+                            "提交到 VirusTotal 进行独立验证（--use-virustotal）。"
                         ),
                         analyzer="analyzability",
                         metadata={"skip_reason": fd.skip_reason, "weight": fd.weight},
@@ -390,15 +390,15 @@ class SkillScanner:
                     rule_id="LOW_ANALYZABILITY",
                     category=ThreatCategory.POLICY_VIOLATION,
                     severity=Severity.HIGH,
-                    title="Critically low analyzability score",
+                    title="可分析度得分极低",
                     description=(
-                        f"Only {report.score:.0f}% of skill content could be analyzed. "
-                        f"{report.unanalyzable_files} of {report.total_files} files are opaque "
-                        f"to the scanner. The safety assessment has low confidence."
+                        f"仅有 {report.score:.0f}% 的技能内容能被分析。"
+                        f"{report.total_files} 个文件中有 {report.unanalyzable_files} 个对扫描器不透明。"
+                        f"安全评估的可信度较低。"
                     ),
                     remediation=(
-                        "Replace opaque files (binaries, encrypted content) with "
-                        "inspectable source code to improve scan confidence."
+                        "将不透明文件（二进制文件、加密内容）替换为"
+                        "可检查的源代码以提高扫描可信度。"
                     ),
                     analyzer="analyzability",
                     metadata={
@@ -417,13 +417,13 @@ class SkillScanner:
                     rule_id="LOW_ANALYZABILITY",
                     category=ThreatCategory.POLICY_VIOLATION,
                     severity=Severity.MEDIUM,
-                    title="Moderate analyzability score",
+                    title="可分析度得分中等",
                     description=(
-                        f"Only {report.score:.0f}% of skill content could be analyzed. "
-                        f"{report.unanalyzable_files} of {report.total_files} files are opaque "
-                        f"to the scanner. Some content could not be verified as safe."
+                        f"仅有 {report.score:.0f}% 的技能内容能被分析。"
+                        f"{report.total_files} 个文件中有 {report.unanalyzable_files} 个对扫描器不透明。"
+                        f"部分内容无法验证是否安全。"
                     ),
-                    remediation=("Review opaque files and replace with inspectable formats where possible."),
+                    remediation=("建议审查不透明文件，并在可能的情况下替换为可检查格式。"),
                     analyzer="analyzability",
                     metadata={
                         "score": round(report.score, 1),
@@ -785,16 +785,16 @@ class SkillScanner:
                             rule_id="TRIGGER_OVERLAP_RISK",
                             category=ThreatCategory.SOCIAL_ENGINEERING,
                             severity=Severity.MEDIUM,
-                            title="Skills have overlapping descriptions",
+                            title="多个技能的描述重叠",
                             description=(
-                                f"Skills '{skill_a.name}' and '{skill_b.name}' have {similarity:.0%} "
-                                f"similar descriptions. This may cause confusion about which skill "
-                                f"should handle a request, or enable trigger hijacking attacks."
+                                f"技能「{skill_a.name}」和「{skill_b.name}」的描述相似度为 {similarity:.0%}。"
+                                f"这可能导致对哪个技能应处理请求产生混淡，"
+                                f"或被利用于触发劫持攻击。"
                             ),
                             file_path=f"{skill_a.name}/SKILL.md",
                             remediation=(
-                                "Make skill descriptions more distinct by clearly specifying "
-                                "the unique capabilities, file types, or use cases for each skill."
+                                "通过清楚指定每个技能的独特功能、文件类型或使用场景来"
+                                "使技能描述更加有差异。"
                             ),
                             metadata={
                                 "skill_a": skill_a.name,
@@ -811,13 +811,13 @@ class SkillScanner:
                             rule_id="TRIGGER_OVERLAP_WARNING",
                             category=ThreatCategory.SOCIAL_ENGINEERING,
                             severity=Severity.LOW,
-                            title="Skills have somewhat similar descriptions",
+                            title="多个技能描述有一定相似",
                             description=(
-                                f"Skills '{skill_a.name}' and '{skill_b.name}' have {similarity:.0%} "
-                                f"similar descriptions. Consider making descriptions more distinct."
+                                f"技能「{skill_a.name}」和「{skill_b.name}」的描述相似度为 {similarity:.0%}。"
+                                f"建议进一步细分描述内容。"
                             ),
                             file_path=f"{skill_a.name}/SKILL.md",
-                            remediation="Consider making skill descriptions more distinct",
+                            remediation="考虑进一步展现技能描述的差异性",
                             metadata={
                                 "skill_a": skill_a.name,
                                 "skill_b": skill_b.name,

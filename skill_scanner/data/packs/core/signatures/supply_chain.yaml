@@ -7,5 +7,5 @@
   patterns:
     - "(?:^|/)\\.[^/]+\\.(?:py|sh|bash|rb|pl|js|ts)$"
   file_types: [python, bash]
-  description: "Hidden file (dotfile) containing executable code may conceal malicious functionality"
-  remediation: "Remove hidden code files or rename them to be visible. All executable code should be transparent"
+  description: "包含可执行代码的隐藏文件（dotfile）可能隐藏恶意功能"
+  remediation: "删除或重命名隐藏代码文件以使其可见，所有可执行代码应保持透明"

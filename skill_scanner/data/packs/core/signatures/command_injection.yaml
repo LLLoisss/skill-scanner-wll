@@ -16,8 +16,8 @@
     - "r[\\'\\\"].*eval\\\\s\\*\\\\\\("
     - "r[\\'\\\"].*exec\\\\s\\*\\\\\\("
   file_types: [python, javascript, typescript]
-  description: "Dangerous code execution functions that can execute arbitrary code"
-  remediation: "Avoid eval(), exec(), and compile(). Use safer alternatives like ast.literal_eval() or operator module"
+  description: "危险的代码执行函数，可执行任意代码"
+  remediation: "避免使用 eval()、exec() 和 compile()。使用更安全的替代方案，如 ast.literal_eval() 或 operator 模块"
 
 - id: COMMAND_INJECTION_OS_SYSTEM
   category: command_injection
@@ -27,8 +27,8 @@
     - "subprocess\\.(?:call|run|Popen)\\s*\\([^)]*[f\"'].*\\{.*\\}"
     - "os\\.popen\\s*\\([^)]*[f\"'].*\\{.*\\}"
   file_types: [python]
-  description: "Shell command execution with string formatting (potential injection)"
-  remediation: "Use subprocess with argument lists, not shell strings. Never use user input in shell commands"
+  description: "Shell 命令执行与字符串格式化（潜在注入）"
+  remediation: "使用带参数列表的 subprocess，而不是 shell 字符串。切勿在 shell 命令中使用用户输入"
 
 - id: COMMAND_INJECTION_SHELL_TRUE
   category: command_injection
@@ -37,8 +37,8 @@
     - "subprocess\\.(?:call|run|Popen)\\s*\\([^)]*shell\\s*=\\s*True"
     - "os\\.system\\s*\\("
   file_types: [python]
-  description: "Shell command execution with shell=True enabled"
-  remediation: "Use shell=False and pass commands as lists"
+  description: "启用了 shell=True 的 Shell 命令执行"
+  remediation: "使用 shell=False 并将命令作为列表传递"
 
 # Note: Command substitution is very common in shell scripts and usually safe
 # Only flag the most dangerous patterns - eval with untrusted input
@@ -56,8 +56,8 @@
     - "test"
     - "#.*eval"
   file_types: [bash]
-  description: "eval with user-controlled input - command injection risk"
-  remediation: "Never use eval with user input. Use safer alternatives like case statements or parameter validation"
+  description: "带用户控制输入的 eval - 命令注入风险"
+  remediation: "切勿将用户输入用于 eval。使用更安全的替代方案，如 case 语句或参数验证"
 
 - id: PATH_TRAVERSAL_OPEN
   category: command_injection
@@ -81,8 +81,8 @@
     - "test_"
     - "_test\\."
   file_types: [python]
-  description: "Path traversal vulnerability - user-controlled file path"
-  remediation: "Validate and sanitize file paths. Use os.path.realpath() and verify path is within allowed directory"
+  description: "路径遍历漏洞 - 用户控制的文件路径"
+  remediation: "验证并清理文件路径。使用 os.path.realpath() 并验证路径位于允许目录内"
 
 - id: SQL_INJECTION_STRING_FORMAT
   category: command_injection
@@ -105,8 +105,8 @@
     - "^\\s*--"
     - "example:"
   file_types: [python]
-  description: "SQL query with f-string variables (SQL injection risk)"
-  remediation: "Use parameterized queries with ? or %s placeholders"
+  description: "使用f-string变量的SQL查询（SQL注入风险）"
+  remediation: "使用?或%s占位符的参数化查询"
 
 - id: SVG_EMBEDDED_SCRIPT
   category: command_injection
@@ -116,8 +116,8 @@
     - "\\bon\\w+\\s*=\\s*[\"'][^\"']*[\"']"
     - "javascript\\s*:"
   file_types: [other]
-  description: "SVG file contains embedded script tags or event handlers that can execute JavaScript"
-  remediation: "Remove all <script> tags, event handlers (onclick, onload, etc.), and javascript: URIs from SVG files"
+  description: "SVG文件包含可执行JavaScript的嵌入脚本标签或事件处理器"
+  remediation: "从SVG文件中移除所有<script>标签、事件处理器（onclick、onload等）和javascript: URI"
 
 - id: PDF_EMBEDDED_JAVASCRIPT
   category: command_injection
@@ -129,8 +129,8 @@
     - "/AA\\s*<<"
     - "/Launch\\s"
   file_types: [binary, other]
-  description: "PDF file contains embedded JavaScript or auto-action triggers"
-  remediation: "Remove JavaScript actions from PDF files. PDF files should contain only static content"
+  description: "PDF文件包含嵌入式JavaScript或自动操作触发器"
+  remediation: "移除PDF文件中的JavaScript动作，PDF文件应仅包含静态内容"
 
 - id: GLOB_HIDDEN_FILE_TARGETING
   category: command_injection
@@ -141,8 +141,8 @@
     - "find\\s+[^|]*\\s+-name\\s+[\"']?\\.\\*"
     - "for\\s+\\w+\\s+in\\s+\\.\\*\\s*;"
   file_types: [bash, python, markdown]
-  description: "Glob or find pattern targeting hidden (dot) files, which may expose sensitive configurations"
-  remediation: "Avoid targeting hidden files with glob patterns. Be explicit about which files to access"
+  description: "Glob或find模式针对隐藏（点）文件，可能暴露敏感配置"
+  remediation: "避免使用glob模式针对隐藏文件，明确指定要访问的文件"
 
 - id: FIND_EXEC_PATTERN
   category: command_injection
@@ -158,8 +158,8 @@
     # Time-based cleanup routines over temp/worktree directories
     - "find\\s+[^\\n]*-mtime\\s+\\+[0-9]+[^\\n]*-exec\\s+rm\\b"
   file_types: [bash, markdown]
-  description: "find command with -exec flag can execute arbitrary commands on discovered files"
-  remediation: "Avoid find -exec with untrusted directories. Use explicit file lists instead"
+  description: "find命令的-exec标志可对发现的文件执行任意命令"
+  remediation: "避免对不受信任的目录使用find -exec，改为使用明确的文件列表"
 
 - id: COMMAND_INJECTION_JS_CHILD_PROCESS
   category: command_injection
@@ -175,8 +175,8 @@
     - "(?i)avoid\\s+child_process"
     - "^\\s*//"
   file_types: [javascript, typescript]
-  description: "Node.js child_process module usage for shell command execution"
-  remediation: "Avoid child_process. If required, use execFile with explicit arguments instead of exec with shell strings"
+  description: "Node.js child_process 模块用于执行 Shell 命令"
+  remediation: "避免使用 child_process。如需使用，优先用 execFile 传递显式参数，而非 exec 传递 Shell 字符串"
 
 - id: COMMAND_INJECTION_JS_FUNCTION_CONSTRUCTOR
   category: command_injection
@@ -190,5 +190,5 @@
     - "(?i)never\\s+use\\s+Function"
     - "(?i)avoid\\s+new\\s+Function"
   file_types: [javascript, typescript]
-  description: "Dynamic code execution via Function constructor or string-based setTimeout/setInterval"
-  remediation: "Avoid new Function() and string arguments to setTimeout/setInterval. Use direct function references instead"
+  description: "通过 Function 构造函数或字符串形式的 setTimeout/setInterval 动态执行代码"
+  remediation: "避免使用 new Function() 和 setTimeout/setInterval 的字符串参数，请使用直接函数引用"

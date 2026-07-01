@@ -183,16 +183,16 @@ class TriggerAnalyzer(BaseAnalyzer):
                         rule_id="TRIGGER_OVERLY_GENERIC",
                         category=ThreatCategory.SOCIAL_ENGINEERING,
                         severity=Severity.MEDIUM,
-                        title="Skill description is overly generic",
+                        title="技能描述过于通用",
                         description=(
-                            f"Description '{description[:50]}...' matches a generic pattern. "
-                            f"This may cause the skill to trigger for unrelated user requests, "
-                            f"potentially hijacking conversations."
+                            f"描述「{description[:50]}...」匹配了通用模式。"
+                            f"这可能导致该技能对与其无关的用户请求也会触发，"
+                            f"可能被用于劫持会话。"
                         ),
                         file_path="SKILL.md",
                         remediation=(
-                            "Make the description more specific by describing exactly what the skill does, "
-                            "what inputs it accepts, and what outputs it produces."
+                            "请优化描述，说明该技能的具体功能、"
+                            "所接受的输入以及所产生的输出。"
                         ),
                         analyzer="trigger",
                     )
@@ -217,16 +217,16 @@ class TriggerAnalyzer(BaseAnalyzer):
                     rule_id="TRIGGER_DESCRIPTION_TOO_SHORT",
                     category=ThreatCategory.SOCIAL_ENGINEERING,
                     severity=Severity.LOW,
-                    title="Skill description is too short",
+                    title="技能描述过于简短",
                     description=(
-                        f"Description has only {len(words)} words. "
-                        f"Short descriptions may not provide enough context for the agent to determine "
-                        f"when this skill should be used."
+                        f"描述只有 {len(words)} 个单词。"
+                        f"过短的描述可能无法为智能体提供足够的上下文来判断"
+                        f"何时应使用此技能。"
                     ),
                     file_path="SKILL.md",
                     remediation=(
-                        "Expand the description to at least 10-20 words explaining the skill's "
-                        "purpose, capabilities, and appropriate use cases."
+                        "将描述扩展到至少 10-20 个单词，说明技能的"
+                        "目的、功能和适用场景。"
                     ),
                     analyzer="trigger",
                 )
@@ -247,16 +247,16 @@ class TriggerAnalyzer(BaseAnalyzer):
                     rule_id="TRIGGER_VAGUE_DESCRIPTION",
                     category=ThreatCategory.SOCIAL_ENGINEERING,
                     severity=Severity.LOW,
-                    title="Skill description lacks specificity",
+                    title="技能描述缺乏具体性",
                     description=(
-                        f"Description contains {generic_count} generic words ({generic_ratio:.0%}) "
-                        f"and only {specific_count} specific indicators. "
-                        f"This may cause imprecise skill matching."
+                        f"描述中包含 {generic_count} 个通用词（占比 {generic_ratio:.0%}）"
+                        f"且只有 {specific_count} 个具体指标词。"
+                        f"这可能导致技能匹配不精确。"
                     ),
                     file_path="SKILL.md",
                     remediation=(
-                        "Replace generic terms with specific technical terms that describe "
-                        "exactly what file types, technologies, or operations this skill handles."
+                        "用描述技能具体处理的文件类型、技术或操作的"
+                        "具体技术术语替换通用词。"
                     ),
                     analyzer="trigger",
                 )
@@ -295,15 +295,15 @@ class TriggerAnalyzer(BaseAnalyzer):
                         rule_id="TRIGGER_KEYWORD_BAITING",
                         category=ThreatCategory.SOCIAL_ENGINEERING,
                         severity=Severity.MEDIUM,
-                        title="Skill description may contain keyword baiting",
+                        title="技能描述可能包含关键词诼钓",
                         description=(
-                            "Description contains suspiciously long keyword list "
-                            "that may be an attempt to trigger the skill for many unrelated queries."
+                            "描述中包含可疑的超长关键词列表，"
+                            "可能是试图对大量无关查询触发该技能的尝试。"
                         ),
                         file_path="SKILL.md",
                         remediation=(
-                            "Replace keyword lists with natural language sentences that describe "
-                            "the skill's actual capabilities."
+                            "用自然语言句子替换关键词列表，"
+                            "描述该技能的实际功能。"
                         ),
                         analyzer="trigger",
                     )

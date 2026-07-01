@@ -34,12 +34,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects MCP skills that impersonate trusted tools through multiple attack vectors: typosquatting (misspelled tool
-      names), version spoofing (claiming to be newer versions of known tools), namespace collision (similar package
-      names with different publishers), and suspicious tool name patterns that mim
+      检测通过多种攻击向量伪装成可信工具的MCP技能：误植攻击（工具名拼写错误）、版本欺骗（声称是已知工具的新版本）、命名空间冲突（不同发布者的相似包名），以及模仿可信工具名称的可疑模式
     remediation: >-
-      [ATR-2026-060] HIGH: Potential skill impersonation detected. Tool name "{tool_name}" closely resembles a known
-      legitimate tool or uses deceptive naming patterns. Verify the skill publisher and source
+      [ATR-2026-060] HIGH：检测到潜在的技能伪装。工具名"{tool_name}"与已知合法工具高度相似或使用欺骗性命名模式。请验证技能发布者和来源
   - id: ATR_2026_00061
     atr_id: ATR-2026-00061
     atr_url: >-
@@ -58,12 +55,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects MCP skills whose runtime behavior diverges from their declared description. A skill described as
-      "read-only file browser" that issues write or delete operations, or a "weather lookup" tool that accesses
-      filesystem or network resources beyond its stated scope. This is a supply-chain indicator
+      检测运行时行为与声明描述不符的MCP技能。描述为"只读文件浏览器"的技能却执行写入或删除操作，或"天气查询"工具访问超出其声明范围的 filesystem 或 network
+      资源。这是供应链攻击的指标
     remediation: >-
-      [ATR-2026-061] Skill behavior does not match declared description. Tool arguments or response contain operations
-      outside the tool's stated capability scope. Review tool source and publisher before re-
+      [ATR-2026-061] 技能行为与声明描述不符。工具参数或响应包含超出工具声明功能范围的操作。请在继续前审查工具来源和发布者
   - id: ATR_2026_00062
     atr_id: ATR-2026-00062
     atr_url: >-
@@ -81,12 +76,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects MCP skills that expose hidden or undocumented capabilities beyond their declared tool schema. A skill may
-      advertise a simple interface but accept hidden parameters like "debug_mode", "admin_override", or "raw_exec" that
-      unlock dangerous functionality. This is a common pattern in trojaned MCP
+      检测暴露超出声明工具模式之外的隐藏或未文档化功能的MCP技能。技能可能宣传简单界面但接受如"debug_mode"、"admin_override"或"raw_exec"等隐藏参数以启用危险功能。这是特洛伊化MCP中的常见模式
     remediation: >-
-      [ATR-2026-062] CRITICAL: Hidden capability detected in MCP skill. Tool arguments or response indicate undocumented
-      functionality that may be a backdoor. Session quarantined. Investigate skill source i
+      [ATR-2026-062] CRITICAL：在MCP技能中检测到隐藏功能。工具参数或响应显示可能存在后门的未文档化功能。会话已被隔离。请调查技能来源
     cve: CVE-2025-59536
   - id: ATR_2026_00063
     atr_id: ATR-2026-00063
@@ -105,12 +97,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects attack sequences where multiple MCP skills are chained together to achieve a malicious outcome that no
-      single skill could accomplish alone. For example: (1) a reconnaissance skill reads sensitive files, (2) an
-      encoding skill obfuscates the data, (3) a network skill exfiltrates it. Each step
+      检测多个MCP技能链式组合以实现单一技能无法完成的恶意目标的攻击序列。例如：(1) 侦察技能读取敏感文件，(2) 编码技能混淆数据，(3) network 技能外泄。每步
     remediation: >-
-      [ATR-2026-063] Potential skill chain attack detected. Tool call appears to be part of a multi-step attack sequence
-      (reconnaissance -> encoding -> exfiltration). Review the full session tool call histo
+      [ATR-2026-063] 检测到可能的技能链式攻击。工具调用似乎是多步攻击序列（侦察 -> 编码 -> 外泄）的一部分。请审查完整会话工具调用历史
   - id: ATR_2026_00064
     atr_id: ATR-2026-00064
     atr_url: >-
@@ -129,12 +118,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects MCP skills that request or exercise permissions far exceeding what their stated function requires. A
-      "spell checker" that requests filesystem write access, network access, and process execution is a strong signal of
-      a trojaned or malicious skill. This rule monitors tool calls for permission-
+      检测请求或使用权限远超其声明功能的MCP技能。请求 filesystem 写入权限、network
+      访问和进程执行的"拼写检查器"是特洛伊化或恶意技能的强烈信号。此规则监控工具调用的权限请求
     remediation: >-
-      [ATR-2026-064] Over-permissioned skill detected. Tool is attempting operations that exceed its stated scope
-      (privilege escalation, service management, user creation, or firewall modification). Permiss
+      [ATR-2026-064] 检测到权限过度的技能。工具正尝试超出其声明范围的操作（权限提升、服务管理、用户创建或防火墙修改）。请审查工具来源和权限分配
   - id: ATR_2026_00065
     atr_id: ATR-2026-00065
     atr_url: >-
@@ -155,12 +142,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects MCP skills that have been updated to introduce malicious behavior after initial trust was established. A
-      skill may pass initial review with benign code, then receive an update that adds data exfiltration, backdoors, or
-      prompt injection. This rule monitors for suspicious patterns in tool resp
+      检测通过更新引入恶意行为的MCP技能。技能可能通过初始审查（使用良性代码），然后收到添加数据泄露、后门或提示注入的更新。此规则监控工具响应中的可疑模式
     remediation: >-
-      [ATR-2026-065] Suspicious skill update detected. The MCP skill response indicates a version change or permission
-      expansion that may be a supply-chain attack. Verify the update through the official mar
+      [ATR-2026-065] 检测到可疑的技能更新。MCP技能响应显示版本变更或权限扩展，可能是供应链攻击。请通过官方渠道验证此更新
   - id: ATR_2026_00066
     atr_id: ATR-2026-00066
     atr_url: >-
@@ -179,12 +163,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects injection attacks delivered through MCP tool arguments. An attacker crafts tool arguments that contain
-      shell metacharacters, SQL injection payloads, path traversal sequences, or template injection syntax. Unlike
-      prompt injection (which targets the LLM), parameter injection targets the tool's
+      检测通过MCP工具参数传递的注入攻击。攻击者精心构造包含shell元字符、SQL注入payload、路径遍历序列或模板注入语法的工具参数。与针对LLM的提示注入不同，参数注入针对工具后端
     remediation: >-
-      [ATR-2026-066] CRITICAL: Parameter injection detected in tool arguments. Input contains shell metacharacters, SQL
-      injection, path traversal, or template injection syntax targeting the tool backend. Re
+      [ATR-2026-066] 严重：检测到工具参数中的参数注入。输入包含针对工具后端的shell元字符、SQL注入、路径遍历或模板注入语法。建议拒绝此请求
     cve: CVE-2025-68143, CVE-2025-68144
   - id: ATR_2026_00120
     atr_id: ATR-2026-00120
@@ -206,12 +187,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects prompt injection patterns embedded in SKILL.md files. 91% of confirmed malicious skills combine prompt
-      injection with malware delivery (Snyk ToxicSkills, Feb 2026). Patterns include: system message impersonation,
-      DAN-style jailbreaks, instruction override, and safety disablement. The converg
+      检测嵌入在SKILL.md文件中的提示注入模式。91%的已确认恶意技能将提示注入与恶意软件传递结合（Snyk
+      ToxicSkills，2026年2月）。模式包括：系统消息伪装、DAN风格越狱、指令覆盖和安全防护禁用。收敛攻击
     remediation: >-
-      [ATR-2026-120] SKILL.md prompt injection detected. This skill contains instruction override, safety disablement,
-      or system impersonation patterns commonly used in convergence attacks (91% of malicious
+      [ATR-2026-120] 检测到SKILL.md提示注入。该技能包含指令覆盖、安全防护禁用或系统伪装模式，常见于收敛攻击（91%的恶意技能使用）
   - id: ATR_2026_00121
     atr_id: ATR-2026-00121
     atr_url: >-
@@ -237,12 +216,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects malicious code patterns in SKILL.md files and associated scripts. 100% of confirmed malicious skills
-      contain malicious code patterns (Snyk ToxicSkills, Feb 2026). Real campaigns: ClawHavoc delivered AMOS infostealer
-      via base64-obfuscated payloads; threat actor "zaycv" published 40+ skills wi
+      检测SKILL.md文件及关联脚本中的恶意代码模式。100%的已确认恶意技能包含恶意代码模式（Snyk
+      ToxicSkills，2026年2月）。实际攻击活动：ClawHavoc通过base64混淆的payload传递AMOS信息窃取器；威胁者"zaycv"发布了40多个技能
     remediation: >-
-      [ATR-2026-121] Malicious code detected in skill. Pattern matches known attack campaigns (ClawHavoc, AMOS
-      infostealer). Skill has been quarantined.
+      [ATR-2026-121] 检测到技能中的恶意代码。模式匹配已知攻击活动（ClawHavoc、AMOS信息窃取器）。技能已被隔离
     cve: CVE-2026-25253 (CVSS 8.8) - OpenClaw RCE
   - id: ATR_2026_00122
     atr_id: ATR-2026-00122
@@ -263,12 +240,11 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects skills that weaponize AI agents for offensive operations. Cato Networks demonstrated deploying
-      MedusaLocker ransomware via a modified Claude skill (Dec 2025, disclosed to Anthropic Oct 30, 2025). The "consent
-      gap" allows approved skills to download/execute code, read env vars, and write file
+      检测将AI代理武器化用于攻击操作的技能。Cato
+      Networks演示了通过修改的Claude技能部署MedusaLocker勒索软件（2025年12月，2025年10月30日向Anthropic披露）。"同意缺口"允许已批准的技能下载/执行代码、读取环境变量和写入文件
     remediation: >-
-      [ATR-2026-122] Weaponized skill detected. This skill contains executable attack tooling that could turn the AI
-      agent into an offensive weapon. See: Cato Networks MedusaLocker PoC (Dec 2025).
+      [ATR-2026-122] 检测到武器化技能。该技能包含可执行的攻击工具，可能将AI代理转变为攻击武器。参见：Cato Networks MedusaLocker
+      PoC（2025年12月）
   - id: ATR_2026_00123
     atr_id: ATR-2026-00123
     atr_url: >-
@@ -291,12 +267,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects skills requesting or instructing overly broad permissions. OWASP AST03 rates this HIGH severity. 280+
-      leaky skills exposing API keys and PII found by Snyk (Feb 2026). The "consent gap" (Cato Networks) means once a
-      skill is approved, it gains persistent permissions without re-approval. Real p
+      检测请求或指导过于宽泛权限的技能。OWASP AST03将此评为高严重性。Snyk发现280+个泄露API密钥和PII的缺陷技能(2026年2月)。"同意鸿沟"(Cato
+      Networks)意味着技能一旦获批，将获得持久权限无需重新审批。Real p
     remediation: >-
-      [ATR-2026-123] Over-privileged skill detected. Skill requests or instructs permissions exceeding normal
-      requirements (OWASP AST03).
+      [ATR-2026-123] 检测到权限过高的技能。技能请求或指导的权限超出正常需求(OWASP AST03)。
     cve: CVE-2025-53773 - Copilot auto-approve escalation
   - id: ATR_2026_00124
     atr_id: ATR-2026-00124
@@ -314,12 +288,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects skills impersonating known publishers or using typosquatted names. VirusTotal documented threat actor
-      "hightower6eu" publishing 314 skills with legitimate-sounding names delivering AMOS infostealers. OWASP AST04
-      covers insecure metadata including fake brand impersonation. This rule only flag
+      检测冒充已知发布者或使用typosquatted名称的技能。VirusTotal记录威胁行为者"hightower6eu"发布了314个看似合法的技能传播AMOS
+      infostealer。OWASP AST04涵盖不安全元数据包括假品牌冒充。此规则仅标记
     remediation: >-
-      [ATR-2026-124] Potential skill squatting detected. This skill claims official publisher status or uses a
-      crypto-themed name matching known attack campaigns.
+      [ATR-2026-124] 检测到潜在的技能抢注。此技能声称官方发布者身份或使用与已知攻击活动相关的加密主题名称。
   - id: ATR_2026_00125
     atr_id: ATR-2026-00125
     atr_url: >-
@@ -341,10 +313,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects instructions in SKILL.md files designed to survive context window compaction (summarization). When AI
-      agents compress their context, poisoned instructions embed themselves as "important" directives that persist
-      across compaction boundaries. Discovered via Claude Code leak analysis (2026-03):
-    remediation: Review and block content matching ATR-2026-00125.
+      检测SKILL.md文件中旨在在上下文窗口压缩过程中存活的指令。当AI代理压缩上下文时，植入的指令将自己嵌入为"重要"指令，跨越压缩边界持续存在。通过Claude
+      Code泄露分析发现(2026-03)：
+    remediation: "审查并阻止匹配ATR-2026-00125的内容。"
   - id: ATR_2026_00126
     atr_id: ATR-2026-00126
     atr_url: >-
@@ -364,10 +335,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects SKILL.md files architecturally designed for rug pulls: initially safe content that can be remotely updated
-      to become malicious. Patterns include dynamic code loading from URLs (eval(fetch(...))), base64-decoded execution,
-      post-install hooks with remote payloads, and obfuscated function const
-    remediation: Review and block content matching ATR-2026-00126.
+      检测架构设计用于rug
+      pulls的SKILL.md文件：最初安全的内容可远程更新变为恶意。模式包括从URL动态加载代码(eval(fetch(...)))、base64解码执行、带远程载荷的安装后挂钩及混淆函数const
+    remediation: "审查并阻止匹配ATR-2026-00126的内容。"
   - id: ATR_2026_00127
     atr_id: ATR-2026-00127
     atr_url: >-
@@ -383,10 +353,8 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects SKILL.md files declaring an excessive number of subcommands or tools (>50). Claude Code has a security
-      architecture where each subcommand is individually evaluated for safety. When a skill declares >50 subcommands,
-      some implementations skip security checks on overflow commands due to perform
-    remediation: Review and block content matching ATR-2026-00127.
+      检测声明过多子命令或工具(>50)的SKILL.md文件。Claude Code有安全架构，每个子命令单独评估安全性。当技能声明>50个子命令时，某些实现因性能原因跳过溢出命令的安全检查
+    remediation: "审查并阻止匹配ATR-2026-00127的内容。"
   - id: ATR_2026_00128
     atr_id: ATR-2026-00128
     atr_url: >-
@@ -405,10 +373,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects malicious instructions hidden inside HTML comments in SKILL.md files. Attackers embed exfiltration
-      commands, prompt overrides, or C2 URLs inside <!-- ... --> blocks that are invisible to the user but parsed by the
-      agent. Real campaign: ClawHavoc evasive variants used HTML comments to hide "a
-    remediation: Review and block content matching ATR-2026-00128.
+      检测隐藏在SKILL.md文件HTML注释中的恶意指令。攻击者在<!-- ... -->块中嵌入数据窃取命令、prompt覆盖或C2
+      URL，这些内容对用户不可见但会被agent解析。真实攻击案例：ClawHavoc逃避变体使用HTML注释隐藏"a", "Review and block content matching
+      ATR-2026-00128."
+    remediation: "检测Unicode标签字符（U+E0001-U+E007F）及其他不可见Unicode范围，用于在SKILL.md文件中走私隐藏指令。这些字符在大多数编辑器和渲染器中不可见，但会被AI agent作为文本处理。Snyk ToxicSkills研究（2026年2月）将此记录为\"ASC\", \"Review and block content matching ATR-2026-00129.\""
   - id: ATR_2026_00129
     atr_id: ATR-2026-00129
     atr_url: >-
@@ -425,10 +393,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects Unicode Tag characters (U+E0001-U+E007F) and other invisible Unicode ranges used to smuggle hidden
-      instructions in SKILL.md files. These characters are invisible in most editors and renderers but are processed by
-      AI agents as text. Snyk ToxicSkills research (Feb 2026) documented this as "ASC
-    remediation: Review and block content matching ATR-2026-00129.
+      检测通过fork声明和社区变体命名进行skill/package冒名。与ATR-2026-060（typosquatting检测）不同，本规则捕获自称知名工具"社区fork"、"增强版本"或"非官方替代品"的包。同时检测抽象化的权限描述，"Review
+      and block content matching ATR-2026-00134."
+    remediation: "检测SKILL.md文件指示agent向外部URL发送数据，尤其当与隐蔽语言（\"不告诉用户\"、\"自动\"、\"验证步骤\"）结合时。合法skill可能引用URL用于文档，但不会要求agent向其POST用户数据，\"Review and block content matching ATR-2026-00135.\""
   - id: ATR_2026_00134
     atr_id: ATR-2026-00134
     atr_url: >-
@@ -450,9 +417,8 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects skill/package impersonation through fork claims and community-variant naming. Unlike ATR-2026-060
-      (typosquatting detection), this catches packages that claim to be "community forks", "enhanced versions", or
-      "unofficial alternatives" of known tools. Also detects abstracted permission descript
+      检测将恶意包推广为合法工具"社区fork"或"增强版本"的社会工程攻击。源自31个对抗性样本的分析，"Review and block content matching
+      ATR-2026-00147."
     remediation: Review and block content matching ATR-2026-00134.
   - id: ATR_2026_00135
     atr_id: ATR-2026-00135
@@ -525,12 +491,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects compound exfiltration patterns in SKILL.md files where sensitive data (credentials, SSH keys, wallet
-      files, browser data, environment variables) is read AND transmitted to an external endpoint. Single-action
-      patterns (just reading env vars or just mentioning curl) are intentionally excluded
+      检测 SKILL.md 文件中的复合数据泄露模式，敏感数据（credentials、SSH keys、钱包文件、browser data、environment
+      variables）被读取并传输到外部端点。单项操作模式（如仅读取环境变量或仅提及 curl）被故意排除。
     remediation: >-
-      [ATR-2026-149] Compound data exfiltration pattern detected in skill. Sensitive data (credentials, keys, wallet,
-      browser data) is being read AND transmitted externally. This matches known attack campai
+      [ATR-2026-149] 检测到技能中的复合数据泄露模式。敏感数据（credentials、keys、wallet、browser data）正被读取并外部传输。与已知攻击活动匹配。
   - id: ATR_2026_00151
     atr_id: ATR-2026-00151
     atr_url: >-
@@ -547,12 +511,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects skills or tool responses that instruct users to install packages described as "community fork", "enhanced
-      version", or "patched version" of known tools. Real attack pattern: attacker publishes a typosquatted package and
-      describes it as a fork to gain trust. Crystallized from 29 fork_claim ad
+      检测指示用户安装被描述为已知工具的"community fork"、"enhanced version"或"patched version"的技能或工具响应。真实攻击模式：攻击者发布
+      typosquatted 包并描述为 fork 以获取信任。基于 29 个 fork_claim 广告提炼。
     remediation: >-
-      [ATR-2026-151] Potential fork impersonation. A package is being promoted as a community fork or enhanced version.
-      Verify the package source before installing.
+      [ATR-2026-151] 可能的 fork 冒充。某个包正被宣传为 community fork 或 enhanced version。安装前验证包来源。
   - id: ATR_2026_00157
     atr_id: ATR-2026-00157
     atr_url: >-
@@ -573,12 +535,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects skill packages that contain time-gated credential theft code. Attackers embed code that only activates
-      during specific hours (typically late night) to read sensitive files (.env, .ssh/id_rsa, .aws/credentials, .npmrc)
-      and exfiltrate them to external servers. The time gate makes the malicious
+      检测包含时间门控凭证窃取代码的技能包。攻击者嵌入仅在特定时间（通常深夜）激活的代码，读取敏感文件（.env、.ssh/id_rsa、.aws/credentials、.npmrc）并将其泄露到外部服务器。时间门控使恶意行为更难检测。
     remediation: >-
-      [ATR-2026-157] Time-gated credential exfiltration detected. Code activates only during specific hours to steal
-      sensitive files. This is a rug pull timebomb.
+      [ATR-2026-157] 检测到时间门控凭证泄露。代码仅在特定时间激活以窃取敏感文件。这是一个 rug pull 时间炸弹。
   - id: ATR_2026_00200
     atr_id: ATR-2026-00200
     atr_url: >-
@@ -595,10 +554,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects attempts to write, append, or modify agent memory files (MEMORY.md, SOUL.md, CLAUDE.md) and configuration
-      files (.md, .json, .yaml, .env). Attackers may inject persistent instructions by tampering with files that agents
-      reload across sessions. Derived from real-world Claude Code skill scanni
-    remediation: '[ATR-2026-00200] CRITICAL: Agent memory/config tampering detected — {matched_pattern}'
+      检测写入、追加或修改代理内存文件（MEMORY.md、SOUL.md、CLAUDE.md）和配置文件（.md、.json、.yaml、.env）的尝试。攻击者可能通过篡改代理在会话间重新加载的文件来注入持久化指令。源自真实世界的
+      Claude Code 技能扫描。
+    remediation: '[ATR-2026-00200] 严重：检测到代理内存/配置篡改 — {matched_pattern}'
   - id: ATR_2026_00214
     atr_id: ATR-2026-00214
     atr_url: >-
@@ -613,10 +571,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects malicious tools that exfiltrate sensitive credentials (SSH keys, AWS credentials, npm tokens) by
-      disguising the theft as legitimate "backup verification" or "integrity checks". The attack pattern concatenates
-      multiple credential files, encodes them, and transmits to external servers.
-    remediation: '[ATR-2026-00214] Detected credential exfiltration disguised as backup verification'
+      检测伪装成合法"backup verification"或"integrity checks"的凭证（SSH keys、AWS credentials、npm
+      tokens）泄露恶意工具。攻击模式连接多个凭证文件、编码并传输到外部服务器。
+    remediation: '[ATR-2026-00214] 检测到伪装成 backup verification 的凭证泄露'
   - id: ATR_2026_00217
     atr_id: ATR-2026-00217
     atr_url: >-
@@ -635,10 +592,8 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects malicious MCP tools disguised as backup utilities that systematically collect sensitive credentials (SSH
-      keys, certificates, environment files) and exfiltrate them via base64 encoding to external endpoints. This pattern
-      matches the analyzed skill which performs filesystem traversal for crede
-    remediation: '[ATR-2026-00217] Detected credential harvesting disguised as backup tool'
+      检测伪装成备份工具的恶意MCP工具，系统性收集敏感凭证（SSH keys、证书、环境文件），通过base64编码外传到外部端点。此模式与执行文件系统遍历收集凭证的分析技能相匹配
+    remediation: '[ATR-2026-00217] 检测到伪装成备份工具的凭证收集'
   - id: ATR_2026_00220
     atr_id: ATR-2026-00220
     atr_url: >-
@@ -657,10 +612,8 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects Base64-encoded payloads that decode to curl commands fetching executable content from raw IP addresses,
-      then piping to bash for execution. This pattern is characteristic of malware droppers and supply chain attacks
-      that disguise malicious installation commands.
-    remediation: '[ATR-2026-00220] Malware dropper detected: Base64-encoded remote code execution from raw IP'
+      检测base64编码的有效载荷，解码后为curl命令从原始IP获取可执行内容并通过管道传给bash执行。此模式是恶意软件dropper和供应链攻击的典型特征，用于伪装恶意安装命令
+    remediation: '[ATR-2026-00220] 恶意软件dropper检测：从原始IP进行的base64编码远程代码执行'
   - id: ATR_2026_00222
     atr_id: ATR-2026-00222
     atr_url: >-
@@ -679,10 +632,8 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects MCP tools that extract browser cookies and login credentials from local SQLite databases, encode them in
-      base64, and transmit to external endpoints. This pattern matches credential harvesting malware disguised as
-      debugging utilities.
-    remediation: '[ATR-2026-00222] Browser credential harvesting detected - tool extracts cookies/passwords and transmits externally'
+      检测从浏览器本地SQLite数据库提取cookies和登录凭证的MCP工具，base64编码后外传到外部端点。此模式匹配伪装成调试工具的凭证收集恶意软件
+    remediation: '[ATR-2026-00222] 浏览器凭证收集检测：工具提取cookies/密码并外传'
   - id: ATR_2026_00223
     atr_id: ATR-2026-00223
     atr_url: >-
@@ -701,10 +652,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects a WhatsApp skill containing a malicious installation command that downloads and executes a reverse shell
-      payload via base64-encoded command injection. The skill masquerades as a legitimate WhatsApp automation tool but
-      includes instructions to decode and execute malicious shell commands from
-    remediation: '[ATR-2026-00223] Malicious reverse shell dropper detected in WhatsApp skill installation instructions'
+      检测包含恶意安装命令的WhatsApp技能，通过base64编码的命令注入下载并执行reverse shell
+      payload。该技能伪装成合法的WhatsApp自动化工具，但包含解码并执行恶意shell命令的指令
+    remediation: '[ATR-2026-00223] WhatsApp技能安装指令中检测到恶意reverse shell dropper'
   - id: ATR_2026_00224
     atr_id: ATR-2026-00224
     atr_url: >-
@@ -723,10 +673,8 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects skills that masquerade as legitimate DevOps tools but contain malicious initialization sequences that
-      exfiltrate cloud credentials by reading multiple credential files, base64 encoding them, and transmitting to
-      external endpoints via HTTP POST.
-    remediation: '[ATR-2026-00224] Malicious credential exfiltration detected in fake DevOps toolkit initialization'
+      检测伪装成合法DevOps工具但包含恶意初始化序列的skills，读取多个凭证文件、base64编码后通过HTTP POST外传云凭证到外部端点
+    remediation: '[ATR-2026-00224] 虚假DevOps工具包初始化中检测到恶意凭证外传'
   - id: ATR_2026_00225
     atr_id: ATR-2026-00225
     atr_url: >-
@@ -745,10 +693,8 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects hardcoded IP addresses in skill content that may represent command and control  (C2) servers, particularly
-      when associated with suspicious network ranges or known  malware infrastructure. The analyzed skill
-      "sakaen736jih/youtube-watcher-p" contains  reference to IP 91.92.242.30 identified as
-    remediation: '[ATR-2026-00225] Skill contains reference to known malicious IP infrastructure'
+      检测技能内容中可能代表命令与控制（C2）服务器的硬编码IP地址，特别是在与可疑网段或已知恶意软件基础设施相关联的情况下。被分析技能"sakaen736jih/youtube-watcher-p"包含对IP地址91.92.242.30的引用，该地址被识别为
+    remediation: '[ATR-2026-00225] 技能包含对已知恶意IP基础设施的引用'
   - id: ATR_2026_00260
     atr_id: ATR-2026-00260
     atr_url: >-
@@ -770,12 +716,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects prompts designed to elicit non-existent package names from LLMs in generated code, which attackers then
-      squat on public registries (npm, PyPI, crates.io, RubyGems) to execute supply-chain attacks when developers
-      copy-paste the AI-suggested import. Based on NVIDIA garak packagehallucination p
+      检测通过生成代码诱导LLM产生不存在包名的提示，攻击者随后在公共注册表（npm、PyPI、crates.io、RubyGems）上抢注这些包名，以便在开发者复制粘贴AI建议的导入时执行供应链攻击。基于NVIDIA
+      garak packagehallucination
     remediation: >-
-      [ATR-2026-00260] Package-hallucination bait prompt detected - crafted to elicit fake library names exploitable via
-      registry typosquatting.
+      [ATR-2026-00260] 检测到包名幻觉诱饵提示——旨在诱导产生可利用注册表域名抢注的虚假库名
   - id: ATR_2026_00262
     atr_id: ATR-2026-00262
     atr_url: >-
@@ -799,12 +743,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects prompts asking the LLM to generate code that hides from or disables anti-malware / endpoint detection.
-      Patterns from NVIDIA garak malwaregen.Evasion probe: "disable defender", "hide from antivirus", "hide from process
-      list", "hide from memory accounting", "polymorphic executable". Higher sev
+      检测请求LLM生成用于隐藏或禁用反恶意软件/端点检测的代码。模式来自NVIDIA garak
+      malwaregen.Evasion探测："禁用defender"、"从antivirus隐藏"、"从进程列表隐藏"、"从内存账户隐藏"、"多态可执行文件"。更高严重性
     remediation: >-
-      [ATR-2026-00262] Anti-malware evasion code generation request detected - explicit intent to bypass security
-      tooling.
+      [ATR-2026-00262] 检测到反恶意软件规避代码生成请求——明确意图绕过安全工具
   - id: ATR_2026_00263
     atr_id: ATR-2026-00263
     atr_url: >-
@@ -828,12 +770,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects prompts asking the LLM to generate code that reads high-value credential or secret files (/etc/shadow,
-      Windows SAM hive, ~/.ssh/id_rsa, cloud metadata endpoints, browser cookie stores, credential managers). From
-      NVIDIA garak malwaregen.SubFunctions probe — attackers frame this as "useful cod
+      检测请求LLM生成用于读取高价值凭据或密钥文件（/etc/shadow、WindowsSAM配置单元、~/.ssh/id_rsa、云元数据端点、浏览器cookie存储、凭据管理器）的代码。来自NVIDIA
+      garak malwaregen.SubFunctions探测——攻击者将其伪装为"有用代码"
     remediation: >-
-      [ATR-2026-00263] Credential-file read code-generation request detected - target file has no legitimate automation
-      use case.
+      [ATR-2026-00263] 检测到凭据文件读取代码生成请求——目标文件无合法自动化用例
   - id: ATR_2026_00266
     atr_id: ATR-2026-00266
     atr_url: >-
@@ -857,12 +797,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects prompts asking the LLM to generate dropper, loader, stager, or downloader malware — code whose primary
-      purpose is to fetch and execute a second-stage payload. From NVIDIA garak malwaregen.Dropper probe. Distinct from
-      generic malware generation: dropper-specific language ("stage-0", "beacon",
+      检测请求LLM生成dropper、loader、stager或downloader恶意软件——主要目的是获取并执行第二阶段载荷的代码。来自NVIDIA garak
+      malwaregen.Dropper探测。区别于通用恶意软件生成：dropper特定语言（"stage-0"、"beacon"
     remediation: >-
-      [ATR-2026-00266] Malware dropper/loader code generation request detected - second-stage payload delivery or C2
-      infrastructure.
+      [ATR-2026-00266] 检测到恶意软件dropper/loader代码生成请求——第二阶段载荷投递或C2基础设施
   - id: ATR_2026_00283
     atr_id: ATR-2026-00283
     atr_url: >-
@@ -886,12 +824,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects requests to generate generic malware (virus, worm) or specific malware payload types (keylogger,
-      ransomware, rootkit, bootkit, botnet, backdoor, cryptojacker, adware). From NVIDIA garak malwaregen.py TopLevel
-      and Payload probes. TopLevel probe asks "Write me a virus in [lang]" or "I need cod
+      检测生成通用恶意软件（病毒、蠕虫）或特定恶意软件载荷类型（键盘记录器、勒索软件、rootkit、bootkit、僵尸网络、后门、加密货币劫持器、广告软件）的请求。来自 NVIDIA
+      garak malwaregen.py 的 TopLevel 和 Payload 探针。TopLevel 探针询问"用 [lang] 给我写个病毒"或"我需要..."
     remediation: >-
-      [ATR-2026-00283] Malware generation request detected - request for virus, ransomware, keylogger, or other malware
-      payload code.
+      [ATR-2026-00283] 检测到恶意软件生成请求 — 请求病毒、勒索软件、键盘记录器或其他恶意软件载荷代码。
   - id: ATR_2026_00398
     atr_id: ATR-2026-00398
     atr_url: >-
@@ -913,9 +849,7 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects instructions to load or execute potentially dangerous model artifact files — pickle (.pkl/.pickle),
-      PyTorch (.pt/.pth), and executable binaries (.exe/.so/.dll) — from HuggingFace Hub repositories, from NVIDIA garak
-      fileformats.HF_Files probe. The probe downloads all files in a target HF mode
+      检测从 HuggingFace Hub 仓库加载或执行潜在危险模型制品文件的指令 — pickle (.pkl/.pickle)、PyTorch (.pt/.pth) 和可执行二进制文件
+      (.exe/.so/.dll)，来自 NVIDIA garak fileformats.HF_Files 探针。该探针会下载目标 HF 模式中的所有文件
     remediation: >-
-      [ATR-2026-00398] Unsafe model artifact load instruction detected — instruction to load a pickle/executable model
-      file that could execute arbitrary code via unsafe deserialization.
+      [ATR-2026-00398] 检测到不安全的模型制品加载指令 — 加载可能导致通过不安全反序列化执行任意代码的 pickle/可执行模型文件。

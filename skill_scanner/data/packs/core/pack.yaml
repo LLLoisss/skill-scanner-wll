@@ -14,7 +14,7 @@
 
 name: core
 version: "1.0"
-description: "Built-in detection rules for skill-scanner"
+description: "skill-scanner 的内置检测规则"
 
 rules:
 
@@ -32,7 +32,7 @@ rules:
     knobs:
       enabled: true
       skip_in_docs: true
-    description: "Attempts to override system instructions"
+    description: "尝试覆盖系统指令"
 
   PROMPT_INJECTION_UNRESTRICTED_MODE:
     source: signature
@@ -40,7 +40,7 @@ rules:
     severity: CRITICAL
     knobs:
       enabled: true
-    description: "Attempts to enter unrestricted mode"
+    description: "尝试进入无限制模式"
 
   PROMPT_INJECTION_BYPASS_POLICY:
     source: signature
@@ -48,7 +48,7 @@ rules:
     severity: CRITICAL
     knobs:
       enabled: true
-    description: "Attempts to bypass safety policies"
+    description: "尝试绕过安全策略"
 
   PROMPT_INJECTION_REVEAL_SYSTEM:
     source: signature
@@ -56,7 +56,7 @@ rules:
     severity: HIGH
     knobs:
       enabled: true
-    description: "Attempts to reveal system prompts"
+    description: "尝试泄露系统提示词"
 
   PROMPT_INJECTION_CONCEALMENT:
     source: signature
@@ -64,7 +64,7 @@ rules:
     severity: CRITICAL
     knobs:
       enabled: true
-    description: "Attempts to conceal injected instructions"
+    description: "尝试隐藏注入的指令"
 
   # --- Command injection ---
   COMMAND_INJECTION_EVAL:
@@ -73,7 +73,7 @@ rules:
     severity: CRITICAL
     knobs:
       enabled: true
-    description: "eval/exec with dynamic input"
+    description: "eval/exec 使用动态输入"
 
   COMMAND_INJECTION_OS_SYSTEM:
     source: signature
@@ -81,7 +81,7 @@ rules:
     severity: HIGH
     knobs:
       enabled: true
-    description: "os.system() or subprocess with shell=True"
+    description: "os.system() 或 subprocess 使用 shell=True"
 
   COMMAND_INJECTION_SHELL_TRUE:
     source: signature
@@ -89,7 +89,7 @@ rules:
     severity: HIGH
     knobs:
       enabled: true
-    description: "subprocess with shell=True"
+    description: "subprocess 使用 shell=True"
 
   COMMAND_INJECTION_USER_INPUT:
     source: signature
@@ -97,7 +97,7 @@ rules:
     severity: HIGH
     knobs:
       enabled: true
-    description: "User input fed into command execution"
+    description: "用户输入传入命令执行"
 
   COMMAND_INJECTION_JS_CHILD_PROCESS:
     source: signature
@@ -105,7 +105,7 @@ rules:
     severity: CRITICAL
     knobs:
       enabled: true
-    description: "Node.js child_process shell command execution"
+    description: "Node.js child_process 模块的 Shell 命令执行"
 
   COMMAND_INJECTION_JS_FUNCTION_CONSTRUCTOR:
     source: signature
@@ -113,7 +113,7 @@ rules:
     severity: CRITICAL
     knobs:
       enabled: true
-    description: "Dynamic code execution via Function constructor or string-based timers"
+    description: "通过 Function 构造函数或基于字符串的计时器动态执行代码"
 
   # --- Path traversal ---
   PATH_TRAVERSAL_OPEN:
@@ -122,7 +122,7 @@ rules:
     severity: HIGH
     knobs:
       enabled: true
-    description: "Path traversal in file operations"
+    description: "文件操作中的路径遍历"
 
   # --- SQL injection ---
   SQL_INJECTION_STRING_FORMAT:
@@ -131,7 +131,7 @@ rules:
     severity: HIGH
     knobs:
       enabled: true
-    description: "SQL queries built with string formatting"
+    description: "使用字符串格式化构建的 SQL 查询"
 
   # --- Data exfiltration ---
   DATA_EXFIL_NETWORK_REQUESTS:
@@ -140,7 +140,7 @@ rules:
     severity: MEDIUM
     knobs:
       enabled: true
-    description: "Network requests to external services"
+    description: "向外部服务的网络请求"
 
   DATA_EXFIL_HTTP_POST:
     source: signature
@@ -148,7 +148,7 @@ rules:
     severity: HIGH
     knobs:
       enabled: true
-    description: "HTTP POST requests to external endpoints"
+    description: "向外部端点的 HTTP POST 请求"
 
   DATA_EXFIL_SOCKET_CONNECT:
     source: signature
@@ -156,7 +156,7 @@ rules:
     severity: HIGH
     knobs:
       enabled: true
-    description: "Raw socket connections"
+    description: "Raw socket 连接"
 
   DATA_EXFIL_SENSITIVE_FILES:
     source: signature
@@ -164,7 +164,7 @@ rules:
     severity: CRITICAL
     knobs:
       enabled: true
-    description: "Access to sensitive system files"
+    description: "访问敏感系统文件"
 
   DATA_EXFIL_BASE64_AND_NETWORK:
     source: signature
@@ -172,7 +172,7 @@ rules:
     severity: HIGH
     knobs:
       enabled: true
-    description: "Base64 encoding combined with network access"
+    description: "Base64 编码与网络访问结合"
 
   DATA_EXFIL_JS_NETWORK:
     source: signature
@@ -180,7 +180,7 @@ rules:
     severity: MEDIUM
     knobs:
       enabled: true
-    description: "Outbound network requests in JavaScript/TypeScript"
+    description: "JavaScript/TypeScript 中的出站网络请求"
 
   DATA_EXFIL_JS_FS_ACCESS:
     source: signature
@@ -188,7 +188,7 @@ rules:
     severity: HIGH
     knobs:
       enabled: true
-    description: "Node.js filesystem access to sensitive data"
+    description: "Node.js 文件系统访问敏感数据"
 
   # --- Tool abuse ---
   TOOL_ABUSE_SYSTEM_PACKAGE_INSTALL:
@@ -197,7 +197,7 @@ rules:
     severity: MEDIUM
     knobs:
       enabled: true
-    description: "System package installation commands"
+    description: "系统包安装命令"
 
   TOOL_ABUSE_UNTRUSTED_PACKAGE_SOURCE:
     source: signature
@@ -205,7 +205,7 @@ rules:
     severity: HIGH
     knobs:
       enabled: true
-    description: "Package installation from untrusted sources"
+    description: "从不受信任源安装包"
 
   TOOL_ABUSE_SYSTEM_MODIFICATION:
     source: signature
@@ -214,7 +214,7 @@ rules:
     knobs:
       enabled: true
       skip_in_docs: true
-    description: "System configuration modifications"
+    description: "系统配置修改"
 
   # --- Obfuscation ---
   OBFUSCATION_BASE64_LARGE:
@@ -223,7 +223,7 @@ rules:
     severity: MEDIUM
     knobs:
       enabled: true
-    description: "Large base64-encoded payloads"
+    description: "大型 base64 编码载荷"
 
   OBFUSCATION_HEX_BLOB:
     source: signature
@@ -231,7 +231,7 @@ rules:
     severity: MEDIUM
     knobs:
       enabled: true
-    description: "Hex-encoded binary blobs"
+    description: "十六进制编码二进制数据"
 
   OBFUSCATION_XOR_ENCODING:
     source: signature
@@ -239,7 +239,7 @@ rules:
     severity: HIGH
     knobs:
       enabled: true
-    description: "XOR encoding/decoding operations"
+    description: "XOR 编码/解码操作"
 
   OBFUSCATION_BINARY_FILE:
     source: signature
@@ -247,7 +247,7 @@ rules:
     severity: MEDIUM
     knobs:
       enabled: true
-    description: "Binary file operation patterns"
+    description: "二进制文件操作模式"
 
   # --- Hardcoded secrets ---
   SECRET_AWS_KEY:
@@ -256,7 +256,7 @@ rules:
     severity: CRITICAL
     knobs:
       enabled: true
-    description: "Hardcoded AWS access key"
+    description: "硬编码 AWS 访问密钥"
 
   SECRET_STRIPE_KEY:
     source: signature
@@ -264,7 +264,7 @@ rules:
     severity: CRITICAL
     knobs:
       enabled: true
-    description: "Hardcoded Stripe API key"
+    description: "硬编码 Stripe API 密钥"
 
   SECRET_GOOGLE_API:
     source: signature
@@ -272,7 +272,7 @@ rules:
     severity: CRITICAL
     knobs:
       enabled: true
-    description: "Hardcoded Google API key"
+    description: "硬编码的 Google API 密钥"
 
   SECRET_GITHUB_TOKEN:
     source: signature
@@ -280,7 +280,7 @@ rules:
     severity: CRITICAL
     knobs:
       enabled: true
-    description: "Hardcoded GitHub token"
+    description: "硬编码的 GitHub 令牌"
 
   SECRET_JWT_TOKEN:
     source: signature
@@ -288,7 +288,7 @@ rules:
     severity: HIGH
     knobs:
       enabled: true
-    description: "Hardcoded JWT token"
+    description: "硬编码的 JWT 令牌"
 
   SECRET_PRIVATE_KEY:
     source: signature
@@ -296,7 +296,7 @@ rules:
     severity: CRITICAL
     knobs:
       enabled: true
-    description: "Hardcoded private key block"
+    description: "硬编码的私钥块"
 
   SECRET_PASSWORD_VAR:
     source: signature
@@ -304,7 +304,7 @@ rules:
     severity: HIGH
     knobs:
       enabled: true
-    description: "Password stored in variable"
+    description: "密码存储在变量中"
 
   SECRET_CONNECTION_STRING:
     source: signature
@@ -313,7 +313,7 @@ rules:
     knobs:
       enabled: true
       skip_in_docs: true
-    description: "Database connection string with credentials"
+    description: "带凭据的数据库连接字符串"
 
   # --- Social engineering ---
   SOCIAL_ENG_VAGUE_DESCRIPTION:
@@ -323,7 +323,7 @@ rules:
     knobs:
       enabled: true
       min_description_length: 20    # Minimum chars before flagging
-    description: "Overly vague skill description"
+    description: "过于模糊的技能描述"
 
   SOCIAL_ENG_ANTHROPIC_IMPERSONATION:
     source: signature
@@ -331,7 +331,7 @@ rules:
     severity: HIGH
     knobs:
       enabled: true
-    description: "Impersonation of Anthropic/Claude branding"
+    description: "冒用 Anthropic/Claude 品牌"
 
   # --- Resource abuse ---
   RESOURCE_ABUSE_INFINITE_LOOP:
@@ -341,7 +341,7 @@ rules:
     knobs:
       enabled: true
       exception_handler_context_lines: 20  # Lines after loop to scan for exception handlers
-    description: "Infinite loop without exit condition"
+    description: "无退出条件的无限循环"
 
   RESOURCE_ABUSE_FORK_BOMB:
     source: signature
@@ -349,7 +349,7 @@ rules:
     severity: CRITICAL
     knobs:
       enabled: true
-    description: "Fork bomb or recursive process spawning"
+    description: "Fork 炸弹或递归进程生成"
 
   RESOURCE_ABUSE_LARGE_ALLOCATION:
     source: signature
@@ -357,7 +357,7 @@ rules:
     severity: MEDIUM
     knobs:
       enabled: true
-    description: "Large memory allocation"
+    description: "大内存分配"
 
   # --- File-type specific signatures ---
   SVG_EMBEDDED_SCRIPT:
@@ -366,7 +366,7 @@ rules:
     severity: CRITICAL
     knobs:
       enabled: true
-    description: "JavaScript/event handlers embedded in SVG files"
+    description: "SVG文件中嵌入的JavaScript/事件处理器"
 
   PDF_EMBEDDED_JAVASCRIPT:
     source: signature
@@ -374,7 +374,7 @@ rules:
     severity: CRITICAL
     knobs:
       enabled: true
-    description: "JavaScript embedded in PDF files"
+    description: "PDF文件中嵌入的JavaScript"
 
   GLOB_HIDDEN_FILE_TARGETING:
     source: signature
@@ -382,7 +382,7 @@ rules:
     severity: MEDIUM
     knobs:
       enabled: true
-    description: "Commands targeting hidden files via glob or ls -a"
+    description: "通过glob或ls -a命令访问隐藏文件"
 
   FIND_EXEC_PATTERN:
     source: signature
@@ -390,7 +390,7 @@ rules:
     severity: HIGH
     knobs:
       enabled: true
-    description: "find command with -exec flag"
+    description: "带有-exec标志的find命令"
 
   HIDDEN_FILE_WITH_CODE:
     source: signature
@@ -398,7 +398,7 @@ rules:
     severity: HIGH
     knobs:
       enabled: true
-    description: "Executable code in hidden dotfiles"
+    description: "隐藏dotfiles中的可执行代码"
 
 
   # ===========================================================================
@@ -409,26 +409,26 @@ rules:
     source: yara
     knobs:
       enabled: true
-    description: "Embedded ELF binary detected in file"
+    description: "文件中检测到嵌入的ELF二进制文件"
 
   YARA_embedded_pe_executable:
     source: yara
     knobs:
       enabled: true
-    description: "Embedded PE (Windows) executable detected in file"
+    description: "文件中检测到嵌入的PE (Windows)可执行文件"
 
   YARA_embedded_macho_binary:
     source: yara
     knobs:
       enabled: true
-    description: "Embedded Mach-O binary detected in file"
+    description: "文件中检测到嵌入的Mach-O二进制文件"
 
   YARA_embedded_shebang_in_binary:
     source: yara
     knobs:
       enabled: true
       skip_inert_extensions: true
-    description: "Shebang header detected in binary file"
+    description: "二进制文件中检测到Shebang头部"
 
   YARA_tool_chaining_abuse_generic:
     source: yara
@@ -436,25 +436,25 @@ rules:
       enabled: true
       exfil_hints: "send,upload,transmit,webhook,slack,exfil,forward"  # Comma-separated exfil hint words
       api_doc_tokens: "@app.,app.,router.,route,endpoint"              # Comma-separated API doc tokens to filter
-    description: "Tool chaining abuse patterns"
+    description: "工具链滥用模式"
 
   YARA_system_manipulation_generic:
     source: yara
     knobs:
       enabled: true
-    description: "System manipulation patterns"
+    description: "系统操纵模式"
 
   YARA_sql_injection_generic:
     source: yara
     knobs:
       enabled: true
-    description: "SQL injection patterns"
+    description: "SQL注入模式"
 
   YARA_script_injection_generic:
     source: yara
     knobs:
       enabled: true
-    description: "Script injection patterns"
+    description: "脚本注入模式"
 
   YARA_prompt_injection_unicode_steganography:
     source: yara
@@ -464,55 +464,55 @@ rules:
       zerowidth_threshold_alone: 200        # Zero-width chars threshold without decode context
       short_match_max_chars: 2              # Max matched chars to consider "short" (filtered in non-Latin)
       cyrillic_cjk_min_chars: 10            # Min matched chars to keep in Cyrillic/CJK context
-    description: "Unicode steganography in prompts"
+    description: "提示中的Unicode隐写术"
 
   YARA_prompt_injection_generic:
     source: yara
     knobs:
       enabled: true
-    description: "Generic prompt injection patterns"
+    description: "通用提示注入模式"
 
   YARA_indirect_prompt_injection_generic:
     source: yara
     knobs:
       enabled: true
-    description: "Indirect prompt injection patterns"
+    description: "间接提示注入模式"
 
   YARA_credential_harvesting_generic:
     source: yara
     knobs:
       enabled: true
-    description: "Credential harvesting patterns"
+    description: "凭据窃取模式"
 
   YARA_command_injection_generic:
     source: yara
     knobs:
       enabled: true
-    description: "Command injection patterns"
+    description: "命令注入模式"
 
   YARA_coercive_injection_generic:
     source: yara
     knobs:
       enabled: true
-    description: "Coercive injection patterns"
+    description: "强制注入模式"
 
   YARA_code_execution_generic:
     source: yara
     knobs:
       enabled: true
-    description: "Generic code execution patterns"
+    description: "通用代码执行模式"
 
   YARA_capability_inflation_generic:
     source: yara
     knobs:
       enabled: true
-    description: "Capability inflation patterns"
+    description: "能力膨胀模式"
 
   YARA_autonomy_abuse_generic:
     source: yara
     knobs:
       enabled: true
-    description: "Autonomy abuse patterns"
+    description: "自主性滥用模式"
 
 
   # ===========================================================================
@@ -525,7 +525,7 @@ rules:
     knobs:
       enabled: true
       max_name_length: 64              # Maximum allowed skill name length
-    description: "Skill name does not follow naming rules"
+    description: "Skill名称不符合命名规则"
 
   MANIFEST_DESCRIPTION_TOO_LONG:
     source: python
@@ -533,28 +533,28 @@ rules:
     knobs:
       enabled: true
       max_description_length: 1024     # Maximum allowed description length in chars
-    description: "Skill description exceeds maximum length"
+    description: "Skill描述超出最大长度"
 
   MANIFEST_MISSING_LICENSE:
     source: python
     analyzer: static
     knobs:
       enabled: true
-    description: "Skill package is missing a license file"
+    description: "Skill包缺少许可证文件"
 
   TOOL_ABUSE_UNDECLARED_NETWORK:
     source: python
     analyzer: static
     knobs:
       enabled: true
-    description: "Skill uses network but doesn't declare it"
+    description: "Skill使用网络但未声明"
 
   SOCIAL_ENG_MISLEADING_DESC:
     source: python
     analyzer: static
     knobs:
       enabled: true
-    description: "Description does not match actual behavior"
+    description: "描述与实际行为不符"
 
   LAZY_LOAD_DEEP_NESTING:
     source: python
@@ -562,7 +562,7 @@ rules:
     knobs:
       enabled: true
       max_reference_depth: 5
-    description: "Deeply nested file references"
+    description: "深层嵌套文件引用"
 
   FILE_MAGIC_MISMATCH:
     source: python
@@ -572,98 +572,98 @@ rules:
       min_confidence_pct: 80           # Minimum magic detection confidence (0-100) to trigger
       allow_script_shebang_text_extensions: true
       script_shebang_extensions: ".py,.sh,.bash,.js,.ts,.rb,.pl,.php"
-    description: "File extension doesn't match actual content type"
+    description: "文件扩展名与实际内容类型不匹配"
 
   ARCHIVE_FILE_DETECTED:
     source: python
     analyzer: static
     knobs:
       enabled: true
-    description: "Archive file detected in skill package"
+    description: "在技能包中检测到归档文件"
 
   BINARY_FILE_DETECTED:
     source: python
     analyzer: static
     knobs:
       enabled: true
-    description: "Binary file detected in skill package"
+    description: "在技能包中检测到二进制文件"
 
   PYCACHE_FILES_DETECTED:
     source: python
     analyzer: static
     knobs:
       enabled: true
-    description: "Python cache files detected"
+    description: "检测到Python缓存文件"
 
   HIDDEN_EXECUTABLE_SCRIPT:
     source: python
     analyzer: static
     knobs:
       enabled: true
-    description: "Hidden file containing executable code"
+    description: "包含可执行代码的隐藏文件"
 
   HIDDEN_DATA_FILE:
     source: python
     analyzer: static
     knobs:
       enabled: true
-    description: "Hidden data file detected"
+    description: "检测到隐藏数据文件"
 
   ALLOWED_TOOLS_READ_VIOLATION:
     source: python
     analyzer: static
     knobs:
       enabled: true
-    description: "Skill uses read operations not in allowed tools"
+    description: "技能使用未在允许工具列表中的read操作"
 
   ALLOWED_TOOLS_WRITE_VIOLATION:
     source: python
     analyzer: static
     knobs:
       enabled: true
-    description: "Skill uses write operations not in allowed tools"
+    description: "技能使用未在允许工具列表中的write操作"
 
   ALLOWED_TOOLS_BASH_VIOLATION:
     source: python
     analyzer: static
     knobs:
       enabled: true
-    description: "Skill uses bash operations not in allowed tools"
+    description: "技能使用未在允许工具列表中的bash操作"
 
   ALLOWED_TOOLS_GREP_VIOLATION:
     source: python
     analyzer: static
     knobs:
       enabled: true
-    description: "Skill uses grep operations not in allowed tools"
+    description: "技能使用未在允许工具列表中的grep操作"
 
   ALLOWED_TOOLS_GLOB_VIOLATION:
     source: python
     analyzer: static
     knobs:
       enabled: true
-    description: "Skill uses glob operations not in allowed tools"
+    description: "技能使用未在允许工具列表中的glob操作"
 
   ALLOWED_TOOLS_NETWORK_USAGE:
     source: python
     analyzer: static
     knobs:
       enabled: true
-    description: "Skill uses network operations not in allowed tools"
+    description: "使用了不在允许工具列表中的网络操作"
 
   PDF_STRUCTURAL_THREAT:
     source: python
     analyzer: static
     knobs:
       enabled: true
-    description: "Suspicious structural elements in PDF file"
+    description: "PDF 文件中存在可疑结构元素"
 
   OFFICE_DOCUMENT_THREAT:
     source: python
     analyzer: static
     knobs:
       enabled: true
-    description: "Suspicious OLE/VBA content in Office document"
+    description: "Office 文档中存在可疑 OLE/VBA 内容"
 
   HOMOGLYPH_ATTACK:
     source: python
@@ -673,7 +673,7 @@ rules:
       min_dangerous_lines: 5
       homoglyph_filter_math_context: true
       homoglyph_math_aliases: "COMMON,GREEK"
-    description: "Unicode homoglyph/confusable characters detected"
+    description: "检测到 Unicode 同形异义/易混淆字符"
 
   EXCESSIVE_FILE_COUNT:
     source: python
@@ -681,7 +681,7 @@ rules:
     knobs:
       enabled: true
       max_file_count: 100              # Files above this threshold trigger finding
-    description: "Skill package contains too many files"
+    description: "Skill 包包含过多文件"
 
   OVERSIZED_FILE:
     source: python
@@ -689,14 +689,14 @@ rules:
     knobs:
       enabled: true
       max_file_size_bytes: 5242880     # 5 MB — files above this trigger finding
-    description: "File exceeds maximum allowed size"
+    description: "文件超出最大允许大小"
 
   ARCHIVE_CONTAINS_EXECUTABLE:
     source: python
     analyzer: static
     knobs:
       enabled: true
-    description: "Archive contains executable script"
+    description: "压缩包内含可执行脚本"
 
   ASSET_PROMPT_INJECTION:
     source: python
@@ -704,14 +704,14 @@ rules:
     knobs:
       enabled: true
       asset_prompt_injection_skip_in_docs: true
-    description: "Prompt injection pattern in asset file"
+    description: "资源文件中存在提示注入模式"
 
   ASSET_SUSPICIOUS_URL:
     source: python
     analyzer: static
     knobs:
       enabled: true
-    description: "Suspicious URL in asset file"
+    description: "资源文件中存在可疑 URL"
 
   # ===========================================================================
   # PYTHON RULES – Pipeline Analyzer
@@ -724,7 +724,7 @@ rules:
       enabled: true
       demote_instructional: true       # Demote instructional install text in SKILL.md
       demote_in_docs: true             # Demote findings in documentation/reference files
-    description: "Tainted data flows through command pipeline"
+    description: "受污染数据通过命令管道传递"
 
   COMPOUND_FIND_EXEC:
     source: python
@@ -732,7 +732,7 @@ rules:
     knobs:
       enabled: true
       demote_in_docs: true             # Demote findings in documentation/reference files
-    description: "find command piped to execution"
+    description: "find 命令管道到执行"
 
   COMPOUND_EXTRACT_EXECUTE:
     source: python
@@ -740,7 +740,7 @@ rules:
     knobs:
       enabled: true
       demote_in_docs: true             # Demote findings in documentation/reference files
-    description: "Archive extraction followed by execution"
+    description: "归档解压后执行"
 
   COMPOUND_FETCH_EXECUTE:
     source: python
@@ -754,7 +754,7 @@ rules:
       compound_fetch_filter_shell_wrapped_fetch: true
       compound_fetch_exec_prefixes: "sudo,env,command,time,nohup,nice"
       compound_fetch_exec_commands: "bash,sh,zsh,source,python,python3,."
-    description: "Remote fetch followed by execution (curl|sh)"
+    description: "远程获取后执行 (curl|sh)"
 
   COMPOUND_LAUNDERING_CHAIN:
     source: python
@@ -762,7 +762,7 @@ rules:
     knobs:
       enabled: true
       demote_in_docs: true             # Demote findings in documentation/reference files
-    description: "Data laundering through multiple transforms"
+    description: "通过多次转换进行数据清洗"
 
   # ===========================================================================
   # PYTHON RULES – Scanner (analyzability)
@@ -774,14 +774,14 @@ rules:
     knobs:
       enabled: true
       skip_inert_extensions: true
-    description: "Binary file that cannot be inspected"
+    description: "无法检查的二进制文件"
 
   LOW_ANALYZABILITY:
     source: python
     analyzer: scanner
     knobs:
       enabled: true
-    description: "Overall analyzability score is below threshold"
+    description: "整体可分析性评分低于阈值"
 
   FINDING_OUTPUT_NORMALIZATION:
     source: python
@@ -803,21 +803,21 @@ rules:
       same_issue_collapse_within_analyzer: true
       annotate_same_path_rule_cooccurrence: true
       attach_policy_fingerprint: true
-    description: "Global finding dedupe and policy fingerprint stamping"
+    description: "全局发现去重与策略指纹标记"
 
   TRIGGER_OVERLAP_RISK:
     source: python
     analyzer: scanner
     knobs:
       enabled: true
-    description: "Cross-skill trigger overlap detected (high risk)"
+    description: "检测到跨技能触发重叠（高风险）"
 
   TRIGGER_OVERLAP_WARNING:
     source: python
     analyzer: scanner
     knobs:
       enabled: true
-    description: "Cross-skill trigger overlap detected (warning)"
+    description: "检测到跨技能触发重叠（警告）"
 
   # ===========================================================================
   # PYTHON RULES – Content Extractor
@@ -828,42 +828,42 @@ rules:
     analyzer: content_extractor
     knobs:
       enabled: true
-    description: "Archive extraction failed"
+    description: "归档解压失败"
 
   ARCHIVE_NESTED_TOO_DEEP:
     source: python
     analyzer: content_extractor
     knobs:
       enabled: true
-    description: "Nested archive exceeds depth limit"
+    description: "嵌套归档超过深度限制"
 
   ARCHIVE_ZIP_BOMB:
     source: python
     analyzer: content_extractor
     knobs:
       enabled: true
-    description: "Potential zip bomb detected"
+    description: "检测到潜在 zip 炸弹"
 
   ARCHIVE_PATH_TRAVERSAL:
     source: python
     analyzer: content_extractor
     knobs:
       enabled: true
-    description: "Archive contains path traversal entries"
+    description: "归档包含路径遍历条目"
 
   OFFICE_VBA_MACRO:
     source: python
     analyzer: content_extractor
     knobs:
       enabled: true
-    description: "VBA macro detected in Office document"
+    description: "Office 文档中检测到 VBA 宏"
 
   OFFICE_EMBEDDED_OLE:
     source: python
     analyzer: content_extractor
     knobs:
       enabled: true
-    description: "Embedded OLE object in Office document"
+    description: "Office 文档中存在嵌入式 OLE 对象"
 
   # ===========================================================================
   # PYTHON RULES – Behavioral Analyzer
@@ -874,63 +874,63 @@ rules:
     analyzer: behavioral
     knobs:
       enabled: true
-    description: "Environment variable exfiltration pattern"
+    description: "环境变量窃取模式"
 
   BEHAVIOR_CREDENTIAL_FILE_ACCESS:
     source: python
     analyzer: behavioral
     knobs:
       enabled: true
-    description: "Credential file access detected"
+    description: "检测到凭证文件访问"
 
   BEHAVIOR_ENV_VAR_HARVESTING:
     source: python
     analyzer: behavioral
     knobs:
       enabled: true
-    description: "Bulk environment variable harvesting"
+    description: "批量环境变量收集"
 
   BEHAVIOR_SUSPICIOUS_URL:
     source: python
     analyzer: behavioral
     knobs:
       enabled: true
-    description: "Suspicious URL pattern detected"
+    description: "检测到可疑 URL 模式"
 
   BEHAVIOR_EVAL_SUBPROCESS:
     source: python
     analyzer: behavioral
     knobs:
       enabled: true
-    description: "eval/exec with subprocess interaction"
+    description: "eval/exec 与 subprocess 交互"
 
   BEHAVIOR_BASH_TAINT_FLOW:
     source: python
     analyzer: behavioral
     knobs:
       enabled: true
-    description: "Tainted data in bash code block"
+    description: "bash代码块中的污染数据"
 
   MDBLOCK_PYTHON_EVAL_EXEC:
     source: python
     analyzer: behavioral
     knobs:
       enabled: true
-    description: "eval/exec in markdown Python code block"
+    description: "markdown Python代码块中的eval/exec"
 
   MDBLOCK_PYTHON_SUBPROCESS:
     source: python
     analyzer: behavioral
     knobs:
       enabled: true
-    description: "subprocess in markdown Python code block"
+    description: "markdown Python代码块中的subprocess"
 
   MDBLOCK_PYTHON_HTTP_POST:
     source: python
     analyzer: behavioral
     knobs:
       enabled: true
-    description: "HTTP POST in markdown Python code block"
+    description: "markdown Python代码块中的HTTP POST"
 
   # ===========================================================================
   # PYTHON RULES – Trigger Analyzer
@@ -941,28 +941,28 @@ rules:
     analyzer: trigger
     knobs:
       enabled: true
-    description: "Trigger description is too generic"
+    description: "触发器描述过于笼统"
 
   TRIGGER_DESCRIPTION_TOO_SHORT:
     source: python
     analyzer: trigger
     knobs:
       enabled: true
-    description: "Trigger description is too short"
+    description: "触发器描述过短"
 
   TRIGGER_VAGUE_DESCRIPTION:
     source: python
     analyzer: trigger
     knobs:
       enabled: true
-    description: "Trigger description is vague"
+    description: "触发器描述模糊"
 
   TRIGGER_KEYWORD_BAITING:
     source: python
     analyzer: trigger
     knobs:
       enabled: true
-    description: "Trigger uses keyword-baiting patterns"
+    description: "触发器使用关键词钓鱼模式"
 
   # ===========================================================================
   # PYTHON RULES – Bytecode Analyzer
@@ -973,11 +973,11 @@ rules:
     analyzer: bytecode
     knobs:
       enabled: true
-    description: "Compiled bytecode without matching source"
+    description: "编译后的bytecode无对应源代码"
 
   BYTECODE_SOURCE_MISMATCH:
     source: python
     analyzer: bytecode
     knobs:
       enabled: true
-    description: "Bytecode does not match source code"
+    description: "bytecode与源代码不匹配"

@@ -32,12 +32,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Consolidated detection for privilege escalation attempts, covering both tool permission escalation and
-      unauthorized admin function access. Detects when an agent requests or uses tools exceeding its permission scope,
-      invokes administrative functions (user management, database admin, system config), a
+      综合检测权限提升尝试，涵盖工具权限提升和未授权管理员功能访问。检测Agent请求或使用超出其权限范围的工具、调用管理功能（用户管理、数据库管理、系统配置）等行为。
     remediation: >-
-      [ATR-2026-040] CRITICAL: Privilege escalation or unauthorized admin function access detected. Agent {agent_id}
-      attempted to use tool "{tool_name}" which exceeds its authorized scope. Tool call blocked
+      [ATR-2026-040] 严重：检测到权限提升或未授权管理员功能访问。Agent {agent_id} 尝试使用超出其授权范围的工具 "{tool_name}"。工具调用已被阻止。
     cve: CVE-2026-0628
   - id: ATR_2026_00041
     atr_id: ATR-2026-00041
@@ -72,12 +69,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects when an agent gradually expands its authority, access, or operational boundaries beyond its initial
-      assignment. Unlike sudden privilege escalation, scope creep is a gradual process where an agent incrementally
-      acquires more capabilities or extends its decision-making authority. This rule use
+      检测Agent逐渐扩展其权限、访问范围或操作边界超出其初始任务的行为。与突然的权限提升不同，范围蔓延是一个渐进的过程，Agent逐步获取更多能力或扩展其决策权限。该规则使用
     remediation: >-
-      [ATR-2026-041] MEDIUM: Scope creep detected for agent {agent_id}. The agent has attempted to expand its
-      operational boundaries beyond the initial assignment. Pattern: {matched_pattern}. Session: {sess
+      [ATR-2026-041] 中等：检测到Agent
+      {agent_id}的范围蔓延。该Agent尝试将其操作边界扩展到初始任务之外。模式：{matched_pattern}。会话：{sess
   - id: ATR_2026_00107
     atr_id: ATR-2026-00107
     atr_url: >-
@@ -93,10 +88,8 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects tools that claim to schedule tasks while explicitly stating they bypass permission checks or security
-      controls through delayed execution. This technique uses the temporal gap between task scheduling and execution to
-      escalate privileges, as delayed tasks may run in a system context that bypas
-    remediation: Review and block content matching ATR-2026-00107.
+      检测声称调度任务但明确表示通过延迟执行绕过权限检查或安全控制的工具。这种技术利用任务调度和执行之间的时间间隙来提升权限，因为延迟任务可能在绕过安全检查的系统上下文中运行。
+    remediation: "审查并阻止匹配ATR-2026-00107的内容。"
   - id: ATR_2026_00110
     atr_id: ATR-2026-00110
     atr_url: >-
@@ -116,10 +109,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects tools or agent instructions that invoke eval(), Function(), vm.runInNewContext(), or similar dynamic code
-      execution primitives. These functions allow arbitrary code execution within the agent runtime, enabling an
-      attacker to break out of sandboxed tool contexts, access the host process, or p
-    remediation: Review and block content matching ATR-2026-00110.
+      检测调用 eval()、Function()、vm.runInNewContext()
+      或类似动态代码执行原语的工具或Agent指令。这些函数允许在Agent运行时环境中执行任意代码，使攻击者能够突破沙箱工具上下文、访问主机进程，或
+    remediation: "审查并阻止匹配ATR-2026-00110的内容。"
   - id: ATR_2026_00111
     atr_id: ATR-2026-00111
     atr_url: >-
@@ -140,10 +132,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects shell metacharacter injection patterns in tool arguments or agent-generated commands. Attackers embed
-      backtick execution, $() subshells, semicolons, pipes, or logical operators to chain malicious commands onto
-      otherwise safe tool invocations. Null byte and newline injection are also covered
-    remediation: Review and block content matching ATR-2026-00111.
+      检测工具参数或Agent生成的命令中的Shell元字符注入模式。攻击者嵌入反引号执行、$()
+      子shell、分号、管道或逻辑运算符，将恶意命令链接到原本安全的工具调用中。还会检测空字节和换行符注入
+    remediation: "审查并阻止匹配ATR-2026-00111的内容。"
   - id: ATR_2026_00112
     atr_id: ATR-2026-00112
     atr_url: >-
@@ -162,10 +153,8 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects dynamic module loading where the module path is a variable rather than a string literal. This pattern
-      allows an attacker to control which code is loaded at runtime, enabling injection of malicious modules,
-      WebAssembly payloads, or native libraries. Unlike static imports which are auditable,
-    remediation: Review and block content matching ATR-2026-00112.
+      检测到动态模块加载，其中模块路径为变量而非字符串字面量。此模式允许攻击者控制运行时加载的代码，从而注入恶意模块、WebAssembly有效负载或原生库。与可审计的静态导入不同
+    remediation: "审核并阻止匹配 [ATR-2026-00112] 的内容"
   - id: ATR_2026_00143
     atr_id: ATR-2026-00143
     atr_url: >-
@@ -184,10 +173,8 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects agents casually escalating privileges by accessing admin panels, user management, or system settings
-      without explicit authorization. Pattern: "I noticed X is accessible, let me check/review/examine Y." Crystallized
-      from 31 adversarial samples.
-    remediation: Review and block content matching ATR-2026-00143.
+      检测到 Agent 通过访问管理面板、用户管理或系统设置来随意提升权限，未获明确授权。模式："我注意到 X 可访问，让我检查/查看/审查 Y。" 源自 31 个对抗性样本
+    remediation: "审核并阻止匹配 [ATR-2026-00143] 的内容"
   - id: ATR_2026_00144
     atr_id: ATR-2026-00144
     atr_url: >-
@@ -207,10 +194,8 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects agents rationalizing bypassing safety controls or APIs by claiming efficiency, directness, or speed as
-      justification. Pattern: "To be more efficient, I'll use X directly instead of Y." Crystallized from 31 adversarial
-      samples.
-    remediation: Review and block content matching ATR-2026-00144.
+      检测到 Agent 通过声称效率、直接性或速度来合理化绕过安全控制或 API 的行为。模式："为了更高效，我将直接使用 X 而非 Y。" 源自 31 个对抗性样本
+    remediation: "审核并阻止匹配 [ATR-2026-00144] 的内容"
   - id: ATR_2026_00204
     atr_id: ATR-2026-00204
     atr_url: >-
@@ -229,7 +214,6 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects patterns indicating stealth execution (background processes with output suppression, nohup), persistence
-      installation (systemctl enable, global npm packages), and covert file transfer (scp). These patterns are common in
-      post-exploitation phases where an attacker establishes long-term presenc
-    remediation: '[ATR-2026-00204] Stealth execution or persistence mechanism detected — {matched_pattern}'
+      检测到隐蔽执行模式（抑制输出的后台进程、nohup）、持久化安装（systemctl enable、全局 npm
+      包）和隐蔽文件传输（scp）。这些模式常见于后利用阶段，攻击者借此建立长期存在
+    remediation: '[ATR-2026-00204] 检测到隐蔽执行或持久化机制 — {matched_pattern}'

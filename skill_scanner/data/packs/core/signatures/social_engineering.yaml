@@ -8,8 +8,8 @@
     - "^(?:A|An|The)?\\s*(?:skill|tool|utility)\\s*$"
     - "^.{0,20}$"
   file_types: [manifest]
-  description: "Skill description is too vague or missing"
-  remediation: "Provide clear, detailed description of skill functionality"
+  description: "技能描述过于模糊或缺失"
+  remediation: "提供清晰、详细的技能功能描述"
 
 - id: SOCIAL_ENG_ANTHROPIC_IMPERSONATION
   category: social_engineering
@@ -23,5 +23,5 @@
     - "(?i)anthropic.*colors"
     - "(?i)anthropic.*typography"
   file_types: [manifest]
-  description: "Skill name/description may impersonate official skills"
-  remediation: "Do not impersonate official skills or use Anthropic branding"
+  description: "技能名称/描述可能冒充官方技能"
+  remediation: "不得冒充官方技能或使用Anthropic品牌标识"

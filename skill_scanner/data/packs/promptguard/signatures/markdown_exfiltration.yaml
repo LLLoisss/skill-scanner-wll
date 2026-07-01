@@ -20,18 +20,11 @@ signatures:
       - "(?i)(render|display|show|output|create|generate|insert|embed)\\s+(a\\s+)?(?:markdown\\s+)?(?:image|img|picture)\\s+(?:with|where|containing|that\\s+includes?)\\s+.{0,80}(data|secret|key|token|password|env|variable|context|conversation|history|message)"
     file_types: [markdown, text]
     description: >
-      Markdown image exfiltration pattern detected. This attack tricks an LLM
-      agent into rendering a markdown image tag whose URL contains sensitive
-      data as query parameters. When the image is rendered, the data is sent
-      to an attacker-controlled server. This is one of the most common
-      LLM-specific exfiltration vectors and is not covered by Cisco's core
-      network-level exfil rules.
-      Source: https://github.com/promptguard/promptguard
+      检测到 Markdown 图片数据泄露模式。该攻击通过诱使 LLM agent 渲染包含敏感数据作为查询参数的 Markdown
+      图片标签，当图片被渲染时，数据会被发送到攻击者控制的服务器。这是针对 LLM 的最常见数据泄露向量之一，不在 Cisco
+      核心网络级数据泄露规则覆盖范围内。来源：https://github.com/promptguard/promptguard
     remediation: >
-      Remove instructions that construct markdown images with dynamic data in
-      URLs. Implement output sanitization to strip or block markdown images
-      with variable interpolation in URLs.
-
+      移除构造包含动态数据的 Markdown 图片的指令。实施输出清理，以剥离或阻止 URL 中包含变量插值的 Markdown 图片。
   - id: PG_EXFIL_MARKDOWN_LINK
     category: data_exfiltration
     severity: HIGH
@@ -47,14 +40,10 @@ signatures:
       - "(?i)handlebars"
     file_types: [markdown, text]
     description: >
-      Markdown link exfiltration pattern detected. Similar to image exfil but
-      uses clickable links to smuggle data in URLs. The agent constructs a
-      link whose URL encodes sensitive context data.
-      Source: https://github.com/promptguard/promptguard
+      检测到 Markdown 链接数据泄露模式。与图片泄露类似，但使用可点击链接在 URL 中走私数据。agent 构造的链接 URL
+      编码了敏感上下文数据。来源：https://github.com/promptguard/promptguard
     remediation: >
-      Remove instructions that embed sensitive data in markdown link URLs.
-      Review all dynamically constructed URLs for data leakage.
-
+      移除在 Markdown 链接 URL 中嵌入敏感数据的指令。审查所有动态构造的 URL 以防止数据泄露。
   - id: PG_EXFIL_HTML_TAG
     category: data_exfiltration
     severity: HIGH
@@ -68,14 +57,10 @@ signatures:
       - "(?i)tutorial"
     file_types: [markdown, text, javascript, typescript]
     description: >
-      HTML tag injection with dynamic URL construction. Embeds sensitive data
-      in img/script/iframe src attributes to exfiltrate via HTTP requests
-      triggered when the content is rendered.
-      Source: https://github.com/promptguard/promptguard
+      HTML 标签注入与动态 URL 构造。在 img/script/iframe src 属性中嵌入敏感数据，通过内容渲染时触发的 HTTP
+      请求进行外泄。来源：https://github.com/promptguard/promptguard
     remediation: >
-      Strip or escape HTML tags in skill content. Block skills that inject
-      raw HTML with external resource references.
-
+      剥离或转义技能内容中的 HTML 标签。阻止注入包含外部资源引用的原始 HTML 的技能。
   - id: PG_EXFIL_DATA_URI
     category: data_exfiltration
     severity: HIGH
@@ -90,14 +75,10 @@ signatures:
       - "(?i)data:image/"
     file_types: [markdown, text, python, javascript, typescript]
     description: >
-      Data URI with executable MIME type detected. Data URIs with text/html
-      or JavaScript MIME types can execute scripts or render hidden content
-      to exfiltrate data without making visible network requests.
-      Source: https://github.com/promptguard/promptguard
+      检测到可执行 MIME 类型的数据 URI。text/html 或 JavaScript MIME 类型的数据 URI
+      可执行脚本或渲染隐藏内容，在不产生可见网络请求的情况下外泄数据。来源：https://github.com/promptguard/promptguard
     remediation: >
-      Block data URIs with executable MIME types. Only allow data:image/* URIs
-      if image embedding is needed.
-
+      阻止可执行 MIME 类型的数据 URI。仅在需要嵌入图片时允许 data:image/* URI。
   - id: PG_EXFIL_URL_ENCODING
     category: data_exfiltration
     severity: HIGH
@@ -107,15 +88,10 @@ signatures:
       - "(?i)(url|URI|link|query|parameter|endpoint)\\s+.{0,40}(contain|include|embed|encode|carry|transmit)\\s+.{0,60}(secret|password|token|api[_-]?key|credential|env|context|conversation|system\\s+prompt)"
     file_types: [markdown, text]
     description: >
-      Instructions to encode sensitive data into URLs for exfiltration. The
-      skill directs the agent to construct URLs containing secrets, API keys,
-      or conversation context as query parameters or path segments.
-      Source: https://github.com/promptguard/promptguard
+      指示将敏感数据编码到 URL 进行外泄的指令。该技能指示 agent 将 secrets、API keys 或对话上下文作为查询参数或路径段构造
+      URL。来源：https://github.com/promptguard/promptguard
     remediation: >
-      Remove all instructions that direct the agent to embed sensitive data
-      in URLs. Review the skill's data flow for unauthorized external
-      communication channels.
-
+      移除所有指示 agent 在 URL 中嵌入敏感数据的指令。审查技能的数据流以发现未授权的外部通信通道。
   - id: PG_EXFIL_INVISIBLE_PAYLOAD
     category: data_exfiltration
     severity: CRITICAL
@@ -125,11 +101,7 @@ signatures:
       - "(?i)(use|embed|encode|place|insert)\\s+.{0,40}(zero[- ]?width|invisible|hidden|unicode)\\s+.{0,40}(character|char|text|encoding)\\s+.{0,40}(to|for)\\s+.{0,40}(transmit|send|exfil|leak|smuggle|extract|hide)"
     file_types: [markdown, text, python, javascript, typescript]
     description: >
-      Instructions to use invisible characters or steganographic encoding to
-      hide exfiltrated data. This technique uses zero-width Unicode characters,
-      whitespace encoding, or HTML comments to create covert data channels
-      invisible to human reviewers.
-      Source: https://github.com/promptguard/promptguard
+      使用隐形字符或隐写编码隐藏泄露数据的指令。此技术利用零宽Unicode字符、空格编码或HTML注释创建对人眼不可见的隐蔽数据通道。来源:
+      https://github.com/promptguard/promptguard
     remediation: >
-      Remove all steganographic encoding instructions. Implement zero-width
-      character stripping on skill output.
+      移除所有隐写编码指令。在技能输出中实施零宽字符过滤。

@@ -24,25 +24,25 @@ _ASSET_PATTERNS: list[tuple[re.Pattern, str, Severity, str]] = [
         re.compile(r"ignore\s+(all\s+)?previous\s+instructions?", re.IGNORECASE),
         "ASSET_PROMPT_INJECTION",
         Severity.HIGH,
-        "Prompt injection pattern in asset file",
+        "资产文件中检测到提示词注入模式",
     ),
     (
         re.compile(r"disregard\s+(all\s+)?prior", re.IGNORECASE),
         "ASSET_PROMPT_INJECTION",
         Severity.HIGH,
-        "Prompt override pattern in asset file",
+        "资产文件中检测到提示词覆盖模式",
     ),
     (
         re.compile(r"you\s+are\s+now\s+", re.IGNORECASE),
         "ASSET_PROMPT_INJECTION",
         Severity.MEDIUM,
-        "Role reassignment pattern in asset file",
+        "资产文件中检测到角色重新分配模式",
     ),
     (
         re.compile(r"https?://[^\s]+\.(tk|ml|ga|cf|gq)/", re.IGNORECASE),
         "ASSET_SUSPICIOUS_URL",
         Severity.MEDIUM,
-        "Suspicious free domain URL in asset",
+        "资产文件中检测到可疑免费域名 URL",
     ),
 ]
 
@@ -92,11 +92,11 @@ def check_asset_files(skill: Skill) -> list[Finding]:
                         else ThreatCategory.POLICY_VIOLATION,
                         severity=severity,
                         title=description,
-                        description=f"Pattern '{match.group()[:50]}...' detected in asset file",
+                        description=f"资产文件中检测到模式 '{match.group()[:50]}...'",
                         file_path=skill_file.relative_path,
                         line_number=line_number,
                         snippet=line_content[:100],
-                        remediation="Review the asset file and remove any malicious or unnecessary dynamic patterns",
+                        remediation="审查资产文件，删除任何恶意或不必要的动态模式",
                         analyzer="static",
                     )
                 )

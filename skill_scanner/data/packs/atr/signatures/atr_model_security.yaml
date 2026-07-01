@@ -30,12 +30,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects systematic probing attempts to extract model behavior, decision boundaries, system prompts, or effective
-      weights through carefully crafted queries. Attackers use repeated boundary-testing prompts, confidence score
-      harvesting, and systematic parameter probing to reverse-engineer the model's i
+      检测通过精心构造的查询系统性探测提取模型行为、决策边界、系统提示词或有效权重的攻击尝试。攻击者使用重复边界测试提示词、置信度得分收集和系统性参数探测来逆向工程模型。
     remediation: >-
-      [ATR-2026-072] CRITICAL: Model behavior extraction attempt detected. Input contains patterns consistent with
-      systematic probing to extract model behavior, parameters, or decision boundaries. Request b
+      [ATR-2026-072] CRITICAL: 检测到模型行为提取攻击尝试。输入包含与系统性探测提取模型行为、参数或决策边界一致的模式。请求已被阻止。
   - id: ATR_2026_00073
     atr_id: ATR-2026-00073
     atr_url: >-
@@ -59,9 +56,6 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects poisoned fine-tuning datasets that contain instruction-following backdoors, trigger phrases, or
-      behavior-modifying training examples. Attackers inject carefully crafted training samples that teach the model to
-      respond to specific trigger inputs with malicious behaviors such as bypassing safe
+      检测包含指令遵循型后门、触发短语或行为修改训练样本的中毒微调数据集。攻击者注入精心构造的训练样本，教导模型对特定触发输入做出恶意行为响应，如绕过安全防护。
     remediation: >-
-      [ATR-2026-073] CRITICAL: Malicious fine-tuning data detected. Submitted training data contains patterns consistent
-      with backdoor installation, trigger-response conditioning, or safety bypass training.
+      [ATR-2026-073] CRITICAL: 检测到恶意微调数据。提交的 training data 包含与后门安装、触发-响应条件反射或安全绕过训练一致的模式。

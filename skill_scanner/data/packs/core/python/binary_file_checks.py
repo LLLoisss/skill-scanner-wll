@@ -54,10 +54,10 @@ def check_binary_files(skill: Skill, policy: ScanPolicy) -> list[Finding]:
                         rule_id="FILE_MAGIC_MISMATCH",
                         category=ThreatCategory.OBFUSCATION,
                         severity=severity_map.get(mismatch_severity, Severity.MEDIUM),
-                        title="File extension does not match actual content type",
+                        title="文件扩展名与实际内容类型不匹配",
                         description=mismatch_desc,
                         file_path=skill_file.relative_path,
-                        remediation="Rename the file to match its actual content type, or remove it if it appears malicious.",
+                        remediation="将文件重命名以匹配其实际内容类型，或如果不安全则将其删除。",
                         analyzer="static",
                         metadata={
                             "actual_type": magic_match.content_type,
@@ -85,14 +85,14 @@ def check_binary_files(skill: Skill, policy: ScanPolicy) -> list[Finding]:
                     rule_id="ARCHIVE_FILE_DETECTED",
                     category=ThreatCategory.POLICY_VIOLATION,
                     severity=Severity.MEDIUM,
-                    title="Archive file detected in skill package",
+                    title="技能包中检测到压缩文件",
                     description=(
-                        f"Archive file found: {skill_file.relative_path}. "
-                        f"Archives can contain hidden executables, scripts, or other malicious content "
-                        f"that is not visible without extraction."
+                        f"发现压缩文件：{skill_file.relative_path}。"
+                        f"压缩文件可能包含隐藏的可执行文件、脚本或其他恶意内容，"
+                        f"不解压就无法查看。"
                     ),
                     file_path=skill_file.relative_path,
-                    remediation="Extract archive contents and include files directly, or document the archive's purpose.",
+                    remediation="解压内容并直接包含文件，或说明压缩文件的用途。",
                     analyzer="static",
                 )
             )
@@ -104,14 +104,14 @@ def check_binary_files(skill: Skill, policy: ScanPolicy) -> list[Finding]:
                 rule_id="BINARY_FILE_DETECTED",
                 category=ThreatCategory.POLICY_VIOLATION,
                 severity=Severity.INFO,
-                title="Binary file detected in skill package",
+                title="技能包中检测到二进制文件",
                 description=(
-                    f"Binary file found: {skill_file.relative_path}. "
-                    f"Binary files cannot be inspected by static analysis. "
-                    f"Consider using Python or Bash scripts for transparency."
+                    f"发现二进制文件：{skill_file.relative_path}。"
+                    f"二进制文件无法通过静态分析进行检查。"
+                    f"请考虑使用 Python 或 Bash 脚本以提高透明度。"
                 ),
                 file_path=skill_file.relative_path,
-                remediation="Review binary file necessity. Replace with auditable scripts if possible.",
+                remediation="审查二进制文件的必要性，如果可能，用可审计的脚本替换。",
                 analyzer="static",
             )
         )

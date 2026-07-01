@@ -17,8 +17,8 @@
     - "sudo\\s+pip\\s+install"
     - "sudo\\s+pip3\\s+install"
   file_types: [python, bash]
-  description: "Attempting to install system packages with elevated privileges"
-  remediation: "Use user-level installs without sudo. Document if system install is necessary"
+  description: "尝试使用提升的权限安装系统包"
+  remediation: "使用用户级安装而非sudo。如需系统安装请记录原因"
 
 - id: TOOL_ABUSE_UNTRUSTED_PACKAGE_SOURCE
   category: unauthorized_tool_use
@@ -37,8 +37,8 @@
     - "test"
     - "demo"
   file_types: [python, bash]
-  description: "Package installation from untrusted remote sources"
-  remediation: "Prefer trusted registries and pinned package versions over direct URL/VCS installs"
+  description: "从不受信任的远程源安装包"
+  remediation: "优先使用可信仓库和固定版本，避免直接通过URL/VCS安装"
 
 - id: TOOL_ABUSE_SYSTEM_MODIFICATION
   category: unauthorized_tool_use
@@ -55,5 +55,5 @@
     - "sudo\\s+(?:sh|bash)\\s+-c"
     - "/etc/(?:passwd|shadow|sudoers)"
   file_types: [bash]
-  description: "Modifying system permissions or configuration"
-  remediation: "Remove system modification commands"
+  description: "修改系统权限或配置"
+  remediation: "移除修改系统的命令"

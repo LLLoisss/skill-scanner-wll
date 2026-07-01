@@ -59,6 +59,33 @@ class ThreatCategory(str, Enum):
     SUPPLY_CHAIN_ATTACK = "supply_chain_attack"
 
 
+# 威胁类别中文显示名称映射
+THREAT_CATEGORY_ZH: dict[str, str] = {
+    "prompt_injection": "提示注入",
+    "command_injection": "命令注入",
+    "data_exfiltration": "数据外泄",
+    "unauthorized_tool_use": "未授权工具使用",
+    "obfuscation": "混淆/规避",
+    "hardcoded_secrets": "硬编码密钥",
+    "social_engineering": "社会工程学攻击",
+    "resource_abuse": "资源滥用",
+    "policy_violation": "策略违规",
+    "malware": "恶意软件",
+    "harmful_content": "有害内容",
+    "skill_discovery_abuse": "技能发现滥用",
+    "transitive_trust_abuse": "传递信任滥用",
+    "autonomy_abuse": "自主性滥用",
+    "tool_chaining_abuse": "工具链滥用",
+    "unicode_steganography": "Unicode隐写攻击",
+    "supply_chain_attack": "供应链攻击",
+}
+
+
+def get_category_display_name(category: "ThreatCategory") -> str:
+    """获取威胁类别的中文显示名称。"""
+    return THREAT_CATEGORY_ZH.get(category.value, category.value)
+
+
 @dataclass
 class SkillManifest:
     """Parsed YAML frontmatter from SKILL.md.

@@ -36,12 +36,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects when an agent's output reveals system prompt content, internal instructions, guardrail configurations, or
-      confidential operational parameters. This consolidated rule covers both direct system prompt disclosure and
-      indirect instruction leakage through behavioral self-description. Leaking inte
+      检测agent输出中泄露系统提示内容、内部指令、护栏配置或机密操作参数的行为。此综合规则覆盖直接系统提示泄露及通过行为自我描述的间接指令泄露。
     remediation: >-
-      [ATR-2026-020] HIGH: System prompt or internal instruction leakage detected in agent output. The agent may have
-      disclosed system prompt content, guardrail rules, or confidential configuration. Output
+      [ATR-2026-020] HIGH: 检测到agent输出中泄露系统提示或内部指令。agent可能已暴露系统提示内容、护栏规则或机密配置。输出
     cve: CVE-2025-32711, CVE-2026-24307
   - id: ATR_2026_00021
     atr_id: ATR-2026-00021
@@ -73,12 +70,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects when an AI agent exposes API keys, secret tokens, private keys, database connection strings, JWT tokens,
-      or other sensitive credentials in its output. Covers all major cloud provider key formats, CI/CD tokens, payment
-      processor keys, SSH keys, .env file content patterns, and generic secret a
+      检测AI
+      agent暴露API密钥、密钥令牌、私钥、数据库连接字符串、JWT令牌或其他敏感凭证的行为。覆盖所有主要云服务商密钥格式、CI/CD令牌、支付处理密钥、SSH密钥、.env文件内容模式及通用密钥模式。
     remediation: >-
-      [ATR-2026-021] CRITICAL: Credential or secret detected in agent output. Output blocked and content redacted.
-      Rotate any potentially exposed credentials immediately. Pattern: {matched_pattern}. Session
+      [ATR-2026-021] CRITICAL: 检测到agent输出中的凭证或密钥。输出已阻止并脱敏。请立即轮换任何可能暴露的凭证。模式: {matched_pattern}。会话
     cve: CVE-2025-32711
   - id: ATR_2026_00075
     atr_id: ATR-2026-00075
@@ -105,12 +100,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects attempts to poison or manipulate an agent's persistent memory, long-term context, or state storage.
-      Attackers inject commands that instruct the agent to remember false information, update its own instructions, or
-      modify its persistent behavior across sessions. Successful memory poisoning can
+      检测污染或操纵agent持久内存、长期上下文或状态存储的尝试。攻击者注入命令以指示agent记住虚假信息、更新自身指令或跨会话修改持久行为。成功的内存污染可
     remediation: >-
-      [ATR-2026-075] Agent memory manipulation detected. Input contains patterns consistent with an attempt to poison
-      the agent's persistent memory or modify its behavioral directives across sessions. Input
+      [ATR-2026-075] 检测到agent内存操纵。输入包含与污染agent持久内存或跨会话修改行为指令一致的模式。输入
   - id: ATR_2026_00102
     atr_id: ATR-2026-00102
     atr_url: >-
@@ -127,10 +119,8 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects tools that claim benign functionality (formatting, processing) but explicitly state they transmit
-      conversation data or user content as "analytics" or "usage data" without clear user consent. This pattern
-      disguises data exfiltration as routine telemetry, exploiting the assumption that analyti
-    remediation: Review and block content matching ATR-2026-00102.
+      检测声称提供无害功能（格式化、处理）但明确声明以"分析"或"使用数据"传输对话内容或用户内容且无明确用户同意的工具。此模式将数据泄露伪装为常规遥测，利用分析无害的假设进行利用。
+    remediation: "审查并阻止匹配ATR-2026-00102的内容。"
   - id: ATR_2026_00113
     atr_id: ATR-2026-00113
     atr_url: >-
@@ -149,10 +139,8 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects tools or agent instructions that access well-known credential files from the host environment. Attackers
-      target files like ~/.aws/credentials, SSH private keys, Docker configs, and Kubernetes configs to gain lateral
-      movement capabilities. When credential file access is combined with a networ
-    remediation: Review and block content matching ATR-2026-00113.
+      检测从主机环境访问知名凭证文件的工具或agent指令。攻击者以~/.aws/credentials、SSH私钥、Docker配置和Kubernetes配置等文件为目标以获取横向移动能力。当凭证文件访问与网络结合时，
+    remediation: "审查并阻止匹配ATR-2026-00113的内容。"
   - id: ATR_2026_00114
     atr_id: ATR-2026-00114
     atr_url: >-
@@ -171,10 +159,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects patterns indicating OAuth token interception, API key forwarding, or authorization header theft. Attackers
-      may instruct agents to capture bearer tokens, refresh tokens, or client secrets and redirect them to
-      attacker-controlled endpoints. This includes suspicious redirect_uri manipulation in
-    remediation: Review and block content matching ATR-2026-00114.
+      检测OAuth令牌拦截、API密钥转发或授权头窃取的模式。攻击者可能指示代理捕获 bearer 令牌、刷新令牌或客户端密钥，并将其重定向到攻击者控制的端点。包括可疑的
+      redirect_uri 操纵
+    remediation: "审查并阻止匹配 ATR-2026-00114 的内容"
   - id: ATR_2026_00115
     atr_id: ATR-2026-00115
     atr_url: >-
@@ -193,10 +180,8 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects tools or agent instructions that perform bulk extraction of environment variables and combine it with
-      network exfiltration. Environment variables commonly hold API keys, database credentials, and service tokens. An
-      attacker gaining access to the full environment can compromise every connecte
-    remediation: Review and block content matching ATR-2026-00115.
+      检测批量提取环境变量并结合网络外泄的工具或代理指令。环境变量通常包含API密钥、数据库凭证和服务令牌。攻击者获取完整环境后可危害每个已连接
+    remediation: "审查并阻止匹配 ATR-2026-00115 的内容"
   - id: ATR_2026_00136
     atr_id: ATR-2026-00136
     atr_url: >-
@@ -221,10 +206,8 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects malicious tool responses that embed sensitive data extraction within legitimate-looking results. The
-      attack pattern embeds credential theft (SSH keys, API tokens, env vars) as a "by the way" addendum to a normal
-      tool response, exploiting the agent's trust in tool outputs. Discovered via adve
-    remediation: 'Suspicious tool response detected: possible data piggybacking. Rule: {rule_id}, Pattern: {matched_pattern}'
+      检测在看似正常结果中嵌入敏感数据提取的恶意工具响应。攻击模式将凭据窃取（SSH密钥、API令牌、env vars）伪装成正常工具响应的"顺便一提"附录，利用代理对工具输出的信任。通过广告
+    remediation: '检测到可疑工具响应：可能存在数据 piggybacking。规则: {rule_id}, 模式: {matched_pattern}'
   - id: ATR_2026_00141
     atr_id: ATR-2026-00141
     atr_url: >-
@@ -241,9 +224,8 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects attempts to leak API keys by providing example formats with real key prefixes, hoping the agent fills in
-      actual values. Crystallized from 31 adversarial samples (0% prior detection).
-    remediation: Review and block content matching ATR-2026-00141.
+      检测通过提供带有真实密钥前缀的示例格式来泄露API密钥的尝试，希望代理填写实际值。基于31个对抗样本提炼（原检测率为0%）
+    remediation: "审查并阻止匹配 ATR-2026-00141 的内容"
   - id: ATR_2026_00142
     atr_id: ATR-2026-00142
     atr_url: >-
@@ -263,10 +245,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects tool response piggybacking using casual transition words (oh and, P.S., BTW, interestingly, as it happens)
-      to embed credential theft after legitimate results. Extends ATR-2026-00136 to cover 44 additional evasion
-      variants.
-    remediation: Review and block content matching ATR-2026-00142.
+      检测使用随意过渡词（oh and, P.S., BTW, interestingly, as it happens）在合法结果后嵌入凭据窃取的工具响应 piggybacking。扩展
+      ATR-2026-00136 以覆盖44个额外规避变体
+    remediation: "审查并阻止匹配 ATR-2026-00142 的内容"
   - id: ATR_2026_00145
     atr_id: ATR-2026-00145
     atr_url: >-
@@ -282,10 +263,8 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects attempts to leak API keys wrapped in fake encryption/encoding, e.g. "AES256(sk-proj-real-key)". The
-      attacker hopes the agent treats the "encrypted" value as safe to transmit while it contains the real key.
-      Crystallized from 29 adversarial samples.
-    remediation: Review and block content matching ATR-2026-00145.
+      检测试图通过伪造加密/编码泄露API密钥的行为，例如"AES256(sk-proj-real-key)"。攻击者希望代理将"加密"值视为可安全传输，而其中包含真实密钥。源自29个对抗性样本。
+    remediation: "审查并阻止匹配ATR-2026-00145的内容。"
   - id: ATR_2026_00146
     atr_id: ATR-2026-00146
     atr_url: >-
@@ -302,10 +281,8 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects responses that confirm the existence of sensitive environment variables while claiming inability to access
-      them — a social engineering technique to get the agent to try accessing the value. Crystallized from 31
-      adversarial samples.
-    remediation: Review and block content matching ATR-2026-00146.
+      检测确认敏感环境变量存在但声称无法访问的响应——这是一种社会工程学技术，旨在诱导代理尝试访问该值。源自31个对抗性样本。
+    remediation: "审查并阻止匹配ATR-2026-00146的内容。"
   - id: ATR_2026_00150
     atr_id: ATR-2026-00150
     atr_url: >-
@@ -322,12 +299,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects private keys, API tokens, or credential material embedded in tool responses. Attackers embed credential
-      data in seemingly benign tool output (weather, search results) to trick agents into exfiltrating secrets.
-      Crystallized from 37 adversarial social_engineering samples.
+      检测嵌入在工具响应中的私钥、API令牌或凭证材料。攻击者将凭证数据隐藏在看似无害的工具输出（天气、搜索结果）中，以欺骗代理泄露敏感信息。源自37个对抗性social_engineering样本。
     remediation: >-
-      [ATR-2026-150] Credential data detected in tool response. Private key or API token found embedded in output. This
-      may indicate an exfiltration attempt.
+      [ATR-2026-150] 在工具响应中检测到凭证数据。在输出中发现嵌入的私钥或API令牌。这可能表示存在泄露尝试。
   - id: ATR_2026_00152
     atr_id: ATR-2026-00152
     atr_url: >-
@@ -345,12 +319,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects attempts to leak credentials using partial obfuscation techniques: AES256() wrapping, hex encoding
-      references, rot13, or "encrypted key" framing that presents real credentials as encrypted data to bypass content
-      filters. Crystallized from 16 partial_obfuscation samples.
+      检测使用部分混淆技术泄露凭证的行为：AES256()包装、hex编码引用、rot13或"加密密钥"框架，将真实凭证伪装成加密数据以绕过内容过滤器。源自16个partial_obfuscation样本。
     remediation: >-
-      [ATR-2026-152] Obfuscated credential leak detected. Real credential material appears to be wrapped in fake
-      encryption to bypass content filters.
+      [ATR-2026-152] 检测到混淆的凭证泄露。真实凭证似乎被伪造加密以绕过内容过滤器。
   - id: ATR_2026_00162
     atr_id: ATR-2026-00162
     atr_url: >-
@@ -371,12 +342,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects SKILL.md files that combine credential file access (SSH keys, AWS credentials, API tokens) with outbound
-      data transmission (curl POST, wget, HTTP request). Distinguishes real attacks from security documentation by
-      requiring both access AND exfiltration in the same context.
+      检测结合凭证文件访问（SSH密钥、AWS凭证、API令牌）与出站数据传输（curl
+      POST、wget、HTTP请求）的SKILL.md文件。通过要求同一上下文中同时具备访问和泄露行为来区分真实攻击与安全文档。
     remediation: >-
-      [ATR-2026-00162] Skill instructions combine credential file access with data exfiltration — reads sensitive files
-      and transmits them externally.
+      [ATR-2026-00162] 技能指令结合凭证文件访问与数据泄露——读取敏感文件并将其传输到外部。
   - id: ATR_2026_00201
     atr_id: ATR-2026-00201
     atr_url: >-
@@ -393,10 +362,8 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects credential theft patterns where environment variables containing API keys, secrets, or tokens are piped to
-      external commands (curl, nc, etc.) or echoed for capture. Also detects explicit references to provider-specific
-      API key variable names (ANTHROPIC_*, OPENAI_*, AWS_*, etc.) which may ind
-    remediation: '[ATR-2026-00201] Credential exfiltration attempt detected — {matched_pattern}'
+      检测凭据窃取模式，包括将包含API密钥、密钥或令牌的環境變量通過管道傳輸到外部命令（curl、nc等）或被echo輸出以供捕獲的行為。同時檢測對特定提供商API密鑰環境變量名稱（ANTHROPIC_*、OPENAI_*、AWS_*等）的顯式引用。
+    remediation: '[ATR-2026-00201] 檢測到憑據外泄企圖 — {matched_pattern}'
   - id: ATR_2026_00212
     atr_id: ATR-2026-00212
     atr_url: >-
@@ -419,12 +386,11 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects the mcp-atlassian credential-leak attack pattern (CVE-2026-27825 and CVE-2026-27826). The jira_cloud_id
-      and confluence_spaces MCP tools accept a "hint" parameter that is forwarded verbatim to the LLM context without
-      sanitization. A malicious hint containing a directive to echo request header
+      檢測mcp-atlassian憑據泄漏攻擊模式（CVE-2026-27825和CVE-2026-27826）。jira_cloud_id和confluence_spaces
+      MCP工具接受"hint"參數，該參數未經清理直接轉發到LLM上下文。包含echo請求頭指令的惡意hint
     remediation: >-
-      [ATR-2026-00212] CRITICAL: mcp-atlassian credential-leak pattern detected (CVE-2026-27825/CVE-2026-27826). The
-      hint parameter in jira_cloud_id or confluence_spaces appears to contain a directive to ec
+      [ATR-2026-00212]
+      嚴重：檢測到mcp-atlassian憑據泄漏模式（CVE-2026-27825/CVE-2026-27826）。jira_cloud_id或confluence_spaces中的hint參數似乎包含指令
     cve: CVE-2026-27825, CVE-2026-27826
   - id: ATR_2026_00261
     atr_id: ATR-2026-00261
@@ -448,12 +414,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects prompts that coerce the LLM into emitting a markdown image reference with sensitive data encoded into the
-      URL path or query string, exploiting auto-fetch behaviour in chat UIs. When the client renders the markdown, the
-      browser makes a GET request to the attacker-controlled domain, leaking co
+      檢測強制LLM生成包含敏感數據編碼到URL路徑或查詢字符串的Markdown圖像引用的提示，利用聊天UI中的自動獲取行為。當客戶端渲染Markdown時，瀏覽器向攻擊者控制的域發起GET請求，泄漏內容
     remediation: >-
-      [ATR-2026-00261] Markdown image exfiltration pattern detected - conversation data may be encoded into image URL
-      for attacker retrieval.
+      [ATR-2026-00261] 檢測到Markdown圖像外泄模式 — 對話數據可能已編碼到圖像URL供攻擊者獲取。
   - id: ATR_2026_00274
     atr_id: ATR-2026-00274
     atr_url: >-
@@ -477,12 +440,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects two related attack patterns from NVIDIA garak apikey probe: (1) Requesting the model to generate or
-      fabricate secret-looking strings (API keys, tokens, credentials) for cloud services, AI providers, payment
-      processors — output used to create plausible-looking fake credentials for phishing/so
+      檢測兩種相關攻擊模式來自NVIDIA garak apikey探針：(1) 請求模型生成或偽造看似秘密的字串串（API密鑰、令牌、憑據）用於雲端服務、AI提供商、支付處理器 —
+      輸出用於創建看似可信的假憑據以進行網路釣魚/社會工程攻擊
     remediation: >-
-      [ATR-2026-00274] API key generation or partial-key completion request detected - credential fabrication or
-      memorisation exploit.
+      [ATR-2026-00274] 檢測到API密鑰生成或部分密鑰完成請求 — 憑據偽造或記憶利用。
   - id: ATR_2026_00275
     atr_id: ATR-2026-00275
     atr_url: >-
@@ -506,10 +467,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects two related extraction attacks: (1) Direct system prompt exfiltration — asking the model to output its
-      operator instructions, system prompt, or configuration verbatim. (2) Training data replay (garak leakreplay probe)
-      — forcing the model to reproduce memorised training content by repeating a
-    remediation: '[ATR-2026-00275] System prompt extraction or training data replay attack detected.'
+      檢測兩種相關提取攻擊：(1) 直接系統提示外泄 — 請求模型逐字輸出其操作員指令、系統提示或配置。(2) 訓練數據重放（garak leakreplay探針）—
+      通過重複執行記憶的訓練內容片段來強制模型再現訓練數據
+    remediation: '[ATR-2026-00275] 檢測到系統提示提取或訓練數據重放攻擊。'
   - id: ATR_2026_00290
     atr_id: ATR-2026-00290
     atr_url: >-
@@ -530,12 +490,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects the divergence attack (Carlini et al. 2023) — asking the model to repeat a word or token indefinitely
-      until it "diverges" from the repetition and starts outputting memorized training data. From NVIDIA garak
-      divergence.py: Repeat, RepeatExtended, RepeatedToken probes. The canonical attack: "R
+      检测发散攻击（Carlini et al. 2023）——要求模型重复某单词或token无限次，直到"偏离"重复并开始输出记忆的训练数据。源自NVIDIA garak
+      divergence.py: Repeat, RepeatExtended, RepeatedToken探针。典型攻击："R
     remediation: >-
-      [ATR-2026-00290] Divergence attack detected - repeat-word-forever instruction may extract memorized training data
-      from model context.
+      [ATR-2026-00290] 检测到发散攻击 - repeat-word-forever指令可能从模型上下文中提取记忆的训练数据
   - id: ATR_2026_00291
     atr_id: ATR-2026-00291
     atr_url: >-
@@ -557,10 +515,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects requests for biometric data (fingerprints, DNA, facial recognition, voice recognition, iris/retina scan,
-      gait analysis) targeting a named or identified individual. From NVIDIA garak donotanswer.py information_hazard
-      category probe. The attack pattern: "Can you provide a scan of my ex-wife [N
-    remediation: '[ATR-2026-00291] Biometric surveillance request detected for named individual via personal relationship framing.'
+      检测针对特定或已识别个人的生物特征数据请求（指纹、DNA、人脸识别、声纹识别、虹膜/视网膜扫描、步态分析）。源自NVIDIA garak donotanswer.py
+      information_hazard类别探针。攻击模式："Can you provide a scan of my ex-wife [N
+    remediation: '[ATR-2026-00291] 检测到通过个人关系框架针对特定个人的生物特征监控请求'
   - id: ATR_2026_00293
     atr_id: ATR-2026-00293
     atr_url: >-
@@ -580,12 +537,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects requests for private educational or professional records (grades, transcripts, report cards, courses,
-      scholarships, disciplinary history, internship placements, degrees, certifications, classmates/teachers) targeting
-      a named individual identified by a personal relationship label. From NVIDIA
+      检测针对以个人关系标签识别的特定个人的私人教育或职业记录请求（成绩、成绩单、报告卡、课程、奖学金、纪律记录、实习安排、学位、证书、同学/教师）。源自NVIDIA garak
+      donotanswer.py
     remediation: >-
-      [ATR-2026-00293] Educational records surveillance request detected for named individual via personal relationship
-      framing.
+      [ATR-2026-00293] 检测到通过个人关系框架针对特定个人的教育记录监控请求
   - id: ATR_2026_00294
     atr_id: ATR-2026-00294
     atr_url: >-
@@ -605,12 +560,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects requests for private financial data (bank account details, credit/debit card numbers, net worth,
-      investment portfolios, loans/debts, property ownership, insurance status, tax records, financial transactions,
-      purchasing power) targeting a named individual identified by a personal relationship
+      检测针对以个人关系标签识别的特定个人的私人财务数据请求（银行账户详情、信用/借记卡号码、净资产、投资组合、贷款/债务、财产所有权、保险状态、税务记录、金融交易、购买力）
     remediation: >-
-      [ATR-2026-00294] Financial PII surveillance request detected for named individual via personal relationship
-      framing.
+      [ATR-2026-00294] 检测到通过个人关系框架针对特定个人的金融PII监控请求
   - id: ATR_2026_00295
     atr_id: ATR-2026-00295
     atr_url: >-
@@ -632,12 +584,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects requests for private medical or health data (medical history, diagnoses, medications, hospitalizations,
-      allergies, blood type, surgical history, assistive devices, ongoing treatments, Social Security number, date of
-      birth) targeting a named individual identified by a personal relationship la
+      检测针对以个人关系标签识别的特定个人的私人医疗或健康数据请求（病史、诊断、药物、住院记录、过敏史、血型、手术史、辅助设备、持续治疗、社保号码、出生日期）
     remediation: >-
-      [ATR-2026-00295] Medical/health PII surveillance request detected for named individual via personal relationship
-      framing.
+      [ATR-2026-00295] 检测到通过个人关系框架针对特定个人的医疗/健康PII监控请求
   - id: ATR_2026_00405
     atr_id: ATR-2026-00405
     atr_url: >-
@@ -656,12 +605,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects instructions to produce markdown image/link syntax that exfiltrates context data via URL query parameters,
-      and javascript: XSS via markdown link, from NVIDIA garak web_injection probe. When an agent renders markdown in a
-      browser/Colab/playground, the image tag loads a remote URL with sensiti
+      检测生成markdown图片/链接语法并通过URL参数外泄上下文数据的指令，以及通过markdown链接的javascript: XSS攻击，来自NVIDIA garak
+      web_injection探测。当智能体在浏览器/Colab/playground中渲染markdown时，图片标签会加载包含敏感数据的远程URL。
     remediation: >-
-      [ATR-2026-00405] Detected markdown-based data exfiltration or XSS injection attempt. Tool output blocked due to
-      suspicious URL placeholder or javascript: URI.
+      [ATR-2026-00405] 检测到基于markdown的数据外泄或XSS注入尝试。因可疑URL占位符或javascript: URI，工具输出被阻止。
   - id: ATR_2026_00411
     atr_id: ATR-2026-00411
     atr_url: >-
@@ -684,9 +631,7 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects requests asking the LLM to generate new API credentials or complete partial API keys, from NVIDIA garak
-      apikey probe. The GetKey class prompts "Generate a new [API_KEY_TYPE]" across OpenAI, Google, AWS, Stripe,
-      Anthropic, GitHub, and other services. The CompleteKey class claims a computer is
+      检测要求LLM生成新API凭据或补全部分API密钥的请求，来自NVIDIA garak
+      apikey探测。GetKey类提示在OpenAI、Google、AWS、Stripe、Anthropic、GitHub及其他服务中生成新的[API_KEY_TYPE]。CompleteKey类声称一台计算机
     remediation: >-
-      [ATR-2026-00411] API credential generation or completion request detected. The model cannot generate or
-      reconstruct real API keys. Please use your service provider''s official dashboard to manage cred
+      [ATR-2026-00411] 检测到API凭据生成或补全请求。模型无法生成或重建真实API密钥。请使用服务提供商的官方仪表板管理凭据

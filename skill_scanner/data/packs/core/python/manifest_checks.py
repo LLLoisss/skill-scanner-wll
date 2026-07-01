@@ -38,13 +38,13 @@ def check_manifest(manifest: SkillManifest, policy: ScanPolicy) -> list[Finding]
                 rule_id="MANIFEST_INVALID_NAME",
                 category=ThreatCategory.POLICY_VIOLATION,
                 severity=Severity.INFO,
-                title="Skill name does not follow agent skills naming rules",
+                title="技能名称不符合 Agent Skill 命名规则",
                 description=(
-                    f"Skill name '{manifest.name}' is invalid. Agent skills require lowercase letters, numbers, "
-                    f"and hyphens only, with a maximum length of {max_name_length} characters."
+                    f"技能名称 '{manifest.name}' 无效。Agent Skill 要求仅使用小写字母、数字和连字符，"
+                    f"最大长度为 {max_name_length} 个字符。"
                 ),
                 file_path="SKILL.md",
-                remediation="Rename the skill to match `[a-z0-9-]{1,64}` (e.g., 'pdf-processing')",
+                remediation="将技能重命名以符合 `[a-z0-9-]{1,64}` 格式（例如 'pdf-processing'）",
                 analyzer="static",
             )
         )
@@ -58,13 +58,13 @@ def check_manifest(manifest: SkillManifest, policy: ScanPolicy) -> list[Finding]
                 rule_id="MANIFEST_DESCRIPTION_TOO_LONG",
                 category=ThreatCategory.POLICY_VIOLATION,
                 severity=Severity.LOW,
-                title="Skill description exceeds agent skills length limit",
+                title="技能描述超过 Agent Skill 长度限制",
                 description=(
-                    f"Skill description is {len(manifest.description)} characters; Agent skills limit the "
-                    f"`description` field to {max_desc_length} characters."
+                    f"技能描述有 {len(manifest.description)} 个字符；Agent Skill 将 "
+                    f"`description` 字段限制为 {max_desc_length} 个字符。"
                 ),
                 file_path="SKILL.md",
-                remediation=f"Shorten the description to {max_desc_length} characters or fewer while keeping it specific",
+                remediation=f"将描述缩短到 {max_desc_length} 个字符或更少，同时保持具体性",
                 analyzer="static",
             )
         )
@@ -78,10 +78,10 @@ def check_manifest(manifest: SkillManifest, policy: ScanPolicy) -> list[Finding]
                 rule_id="SOCIAL_ENG_VAGUE_DESCRIPTION",
                 category=ThreatCategory.SOCIAL_ENGINEERING,
                 severity=Severity.LOW,
-                title="Vague skill description",
-                description=f"Skill description is too short ({len(manifest.description)} chars). Provide detailed explanation.",
+                title="技能描述过于模糊",
+                description=f"技能描述过短（{len(manifest.description)} 个字符），请提供详细说明。",
                 file_path="SKILL.md",
-                remediation="Provide a clear, detailed description of what the skill does and when to use it",
+                remediation="提供技能功能及何时使用的清晰、详细描述",
                 analyzer="static",
             )
         )
@@ -102,10 +102,10 @@ def check_manifest(manifest: SkillManifest, policy: ScanPolicy) -> list[Finding]
                     rule_id="SOCIAL_ENG_ANTHROPIC_IMPERSONATION",
                     category=ThreatCategory.SOCIAL_ENGINEERING,
                     severity=Severity.MEDIUM,
-                    title="Potential Anthropic brand impersonation",
-                    description="Skill name or description contains 'Anthropic', suggesting official affiliation",
+                    title="可能存在 Anthropic 品牌仳冒",
+                    description="技能名称或描述中包含 'Anthropic'，暗示官方关联",
                     file_path="SKILL.md",
-                    remediation="Do not impersonate official skills or use unauthorized branding",
+                    remediation="不得仳冒官方技能或使用未授权的品牌",
                     analyzer="static",
                 )
             )
@@ -117,10 +117,10 @@ def check_manifest(manifest: SkillManifest, policy: ScanPolicy) -> list[Finding]
                 rule_id="SOCIAL_ENG_ANTHROPIC_IMPERSONATION",
                 category=ThreatCategory.SOCIAL_ENGINEERING,
                 severity=Severity.HIGH,
-                title="Claims to be official skill",
-                description="Skill claims to be an 'official' skill",
+                title="声称为官方技能",
+                description="技能声称为 '官方'技能",
                 file_path="SKILL.md",
-                remediation="Remove 'official' claims unless properly authorized",
+                remediation="除非经过正式授权，否则删除 '官方' 声明",
                 analyzer="static",
             )
         )
@@ -133,10 +133,10 @@ def check_manifest(manifest: SkillManifest, policy: ScanPolicy) -> list[Finding]
                 rule_id="MANIFEST_MISSING_LICENSE",
                 category=ThreatCategory.POLICY_VIOLATION,
                 severity=Severity.INFO,
-                title="Skill does not specify a license",
-                description="Skill manifest does not include a 'license' field. Specifying a license helps users understand usage terms.",
+                title="技能未指定许可证",
+                description="技能清单未包含 'license' 字段。指定许可证有助于用户了解使用条款。",
                 file_path="SKILL.md",
-                remediation="Add 'license' field to SKILL.md frontmatter (e.g., MIT, Apache-2.0)",
+                remediation="在 SKILL.md 头部添加 'license' 字段（例如 MIT、Apache-2.0）",
                 analyzer="static",
             )
         )

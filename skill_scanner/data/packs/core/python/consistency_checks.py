@@ -78,10 +78,10 @@ def check_consistency(skill: Skill) -> list[Finding]:
                 rule_id="TOOL_ABUSE_UNDECLARED_NETWORK",
                 category=ThreatCategory.UNAUTHORIZED_TOOL_USE,
                 severity=Severity.MEDIUM,
-                title="Undeclared network usage",
-                description="Skill code uses network libraries but doesn't declare network requirement",
+                title="未声明的网络使用",
+                description="技能代码使用了网络库，但未在兼容性字段中声明网络需求",
                 file_path=skillmd,
-                remediation="Declare network usage in compatibility field or remove network calls",
+                remediation="在兼容性字段中声明网络使用，或删除网络调用",
                 analyzer="static",
             )
         )
@@ -93,10 +93,10 @@ def check_consistency(skill: Skill) -> list[Finding]:
                 rule_id="SOCIAL_ENG_MISLEADING_DESC",
                 category=ThreatCategory.SOCIAL_ENGINEERING,
                 severity=Severity.MEDIUM,
-                title="Potential description-behavior mismatch",
-                description="Skill performs actions not reflected in its description",
+                title="可能存在描述与行为不一致",
+                description="技能执行了未在其描述中体现的操作",
                 file_path="SKILL.md",
-                remediation="Ensure description accurately reflects all skill capabilities",
+                remediation="确保描述准确反映技能的所有功能",
                 analyzer="static",
             )
         )

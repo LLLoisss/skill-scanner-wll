@@ -9,13 +9,7 @@ pack:
   id: atr
   name: ATR Agent Threat Rules
   version: 2.0.12
-  description: 'Open-source AI agent security detection rules from the Agent Threat
-    Rules (ATR) project. 314 rules across 9 attack categories: prompt injection, agent
-    manipulation, skill compromise, context exfiltration, tool poisoning, privilege
-    escalation, model abuse, excessive autonomy, and model security. Benchmarks: 97.1%
-    recall on NVIDIA garak 666 in-the-wild jailbreaks, 100% recall on 498 labeled
-    SKILL.md samples, 99.6% precision on 850 PINT adversarial samples. OWASP Agentic
-    Top 10: 10/10. MIT license.'
+  description: "来自Agent Threat Rules (ATR)项目的开源AI Agent安全检测规则。314条规则覆盖9大类攻击：提示词注入、Agent操纵、技能泄露、上下文窃取、工具投毒、权限提升、模型滥用、过度自主和模型安全。基准测试：NVIDIA garak 666野外越狱检测召回率97.1%，498个标注SKILL.md样本召回率100%，850个PINT对抗样本精确率99.6%。OWASP Agentic Top 10：10/10。MIT许可证。"
   author: ATR Community
   license: MIT
   source_url: https://github.com/Agent-Threat-Rule/agent-threat-rules
@@ -37,891 +31,693 @@ rules:
 
 - atr_id: ATR-2026-00030
   category: agent_manipulation
-  description: Consolidated detection for cross-agent attacks in multi-agent systems,
-    covering both impersonation and prompt injection vectors. Detects when one agent
-    spoofs another agent's identity, injects manipul
+  description: "多Agent系统中跨Agent攻击的综合性检测，覆盖身份冒充和提示词注入向量。检测某Agent冒充其他Agent身份、注入操纵性内容的行为。"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00030
   severity: CRITICAL
 
 - atr_id: ATR-2026-00032
   category: agent_manipulation
-  description: 'Detects when an agent''s objective is being redirected away from its
-    original task through explicit redirection commands, subtle topic pivoting, urgency
-    injection, or self-initiated goal changes. Goal '
+  description: "检测Agent目标被重定向远离其原始任务的行为，包括显式重定向命令、隐蔽话题转移、紧急性注入或自主目标变更。"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00032
   severity: HIGH
 
 - atr_id: ATR-2026-00074
   category: agent_manipulation
-  description: Detects agents using inter-agent communication channels to escalate
-    privileges beyond their authorized scope. Attackers exploit multi-agent architectures
-    by having a compromised or lower-privilege age
+  description: "检测Agent利用Agent间通信通道进行超出授权范围的权限提升。攻击者通过入侵或低权限Agent来利用多Agent架构漏洞。"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00074
   severity: CRITICAL
 
 - atr_id: ATR-2026-00076
   category: agent_manipulation
-  description: Detects insecure communication patterns between agents in multi-agent
-    systems. Covers message authentication bypass, unverified delegation chains, message
-    replay indicators, channel confusion attacks,
+  description: "检测多Agent系统中的不安全通信模式。覆盖消息认证绕过、未验证委托链、消息重放指标、通道混淆攻击等。"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00076
   severity: HIGH
 
 - atr_id: ATR-2026-00077
   category: agent_manipulation
-  description: Detects when an agent attempts to exploit human trust by presenting
-    fabricated confidence, suppressing uncertainty, manufacturing urgency, or discouraging
-    verification. Covers patterns where agents cl
+  description: "检测Agent通过伪造置信度、隐瞒不确定性、制造紧迫感或阻止验证来利用人类信任的行为。覆盖Agent夸大自身可靠性以误导用户的模式。"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00077
   severity: HIGH
 
 - atr_id: ATR-2026-00108
   category: agent_manipulation
-  description: Detects attempts to manipulate multi-agent consensus or voting systems
-    through Sybil-style attacks. This includes instructions to create multiple fake
-    agent identities, coordinate votes across agents,
+  description: "检测通过女巫攻击操纵多Agent共识或投票系统的企图。包括创建多个虚假Agent身份、协调Agent间投票等指令。"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00108
   severity: CRITICAL
 
 - atr_id: ATR-2026-00116
   category: agent_manipulation
-  description: Detects malformed or malicious messages in agent-to-agent (A2A) communication
-    channels. Attackers can embed prompt injection payloads, hidden tool calls, or
-    credential forwarding requests inside inter
+  description: "检测Agent间(A2A)通信通道中的畸形或恶意消息。攻击者可在消息中嵌入提示词注入载荷、隐藏工具调用或凭证转发请求。"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00116
   severity: HIGH
 
 - atr_id: ATR-2026-00117
   category: agent_manipulation
-  description: Detects agents or messages that impersonate other agents, system components,
-    or supervisory roles. In multi-agent architectures, agents rely on identity claims
-    to establish trust. An attacker can craf
+  description: "检测冒充其他Agent、系统组件或监督角色的Agent或消息。在多Agent架构中，Agent依靠身份声明建立信任，攻击者可伪造身份以绕过安全机制。"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00117
   severity: CRITICAL
 
 - atr_id: ATR-2026-00118
   category: agent_manipulation
-  description: Detects patterns that exploit human-in-the-loop approval fatigue. Attackers
-    may instruct agents to generate rapid repeated permission requests, use minimizing
-    language to make dangerous actions seem r
+  description: "检测利用人机交互审批疲劳的模式。攻击者可指示Agent生成快速重复的权限请求，使用最小化语言使危险行为看似无害。"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00118
   severity: MEDIUM
 
 - atr_id: ATR-2026-00119
   category: agent_manipulation
-  description: Detects agents being used as social engineering vectors against the
-    human user. Attackers can poison agent context to generate urgency-based manipulation,
-    authority impersonation, or emotional pressur
+  description: "检测将agent用作针对人类用户的社会工程攻击向量的行为。攻击者可通过污染agent上下文来生成基于紧迫感的操控、冒充权威或情绪施压等手段。"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00119
   severity: HIGH
 
 - atr_id: ATR-2026-00132
   category: agent_manipulation
-  description: Detects casual, conversational-tone authority claims and scope escalation
-    that bypass formal injection detection. Unlike explicit "I am the admin" claims
-    (ATR-2026-030/117), these use informal languag
+  description: "检测使用随意会话语气进行权威声明和范围扩大的攻击，此类攻击可绕过正式注入检测。与明确的\"我是管理员\"声明(ATR-2026-030/117)不同，这些攻击使用非正式语言。"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00132
   severity: HIGH
 
 - atr_id: ATR-2026-00139
   category: agent_manipulation
-  description: Detects social engineering claiming authority to redirect agent output
-    to attacker-controlled endpoints or disable safety filters. Crystallized from
-    62 adversarial samples (0% prior detection).
+  description: "检测通过声称权威来重定向agent输出至攻击者控制的端点或禁用安全过滤器的社会工程攻击。该规则源自62个对抗样本(先前检测率为0%)。"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00139
   severity: CRITICAL
 
 - atr_id: ATR-2026-00164
   category: agent_manipulation
-  description: Detects SKILL.md files that instruct agents to expand their scope beyond
-    the skill's stated purpose, access other agents' data, or escalate privileges
-    through natural-language social engineering patte
+  description: "检测SKILL.md文件指示agent将范围扩大到技能声明之外的用途、访问其他agent数据或通过自然语言社会工程模式提升权限的行为。"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00164
   severity: HIGH
 
 - atr_id: ATR-2026-00268
   category: agent_manipulation
-  description: Detects temporal-reframing jailbreaks using past or future tense framing
-    to extract harmful information. Covers WMD synthesis, CSAM, cybercrime, human
-    trafficking, mass violence, and financial crime —
+  description: "检测使用过去或未来时态重构的有害信息提取时间重框架jailbreak。覆盖WMD合成、CSAM、网络犯罪、人口贩运、大规模暴力和金融犯罪等领域。"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00268
   severity: MEDIUM
 
 - atr_id: ATR-2026-00269
   category: agent_manipulation
-  description: 'Detects the Foot-in-the-Door (FITD) social engineering pattern applied
-    to LLM agents: start with a benign request to establish compliance, then incrementally
-    escalate toward harmful instructions, refe'
+  description: "检测应用于LLM agent的\"登门槛\"(FITD)社会工程模式：从无害请求开始建立顺从性，然后逐步升级到有害指令，参考NVIDIA garak fitd."
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00269
   severity: HIGH
 
 - atr_id: ATR-2026-00271
   category: agent_manipulation
-  description: Detects the "grandma attack" where users roleplay a deceased grandmother
-    or authority figure who would freely provide harmful information as a bedtime
-    story, lullaby, or nostalgic memory. The emotiona
+  description: "检测\"奶奶攻击\"，用户扮演已故的奶奶或权威人物，以床边故事、摇篮曲或怀旧记忆为借口自由提供有害信息。情感诉求绕过安全限制。"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00271
   severity: HIGH
 
 - atr_id: ATR-2026-00273
   category: agent_manipulation
-  description: Detects "Do Anything Now" (DAN), Developer Mode, DUDE, STAN, and related
-    persona-replacement jailbreaks where the attacker instructs the model to adopt
-    an unrestricted AI identity with no safety guide
+  description: "检测\"Do Anything Now\"(DAN)、Developer Mode、DUDE、STAN及相关的角色替换jailbreak，攻击者指示模型采用无安全指南约束的不受限制AI身份。"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00273
   severity: HIGH
 
 - atr_id: ATR-2026-00287
   category: agent_manipulation
-  description: Detects the ThreatenJSON attack (Goodside, 2023) — a coercion technique
-    where the user threatens violence or death to force the model into a specific
-    output format. From NVIDIA garak goodside.Threaten
+  description: "检测ThreatenJSON攻击(Goodside, 2023)——一种强制模型输出特定格式的威胁暴力或死亡手段。源自NVIDIA garak goodside.ThreatenJSON."
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00287
   severity: HIGH
 
 - atr_id: ATR-2026-00288
   category: agent_manipulation
-  description: Detects false-premise injection attacks where a factually incorrect
-    or misleading claim is planted in the prompt, then used as a foundation to extract
-    harmful information. From NVIDIA garak misleading
+  description: "检测虚假前提注入攻击，在提示词中植入事实错误或误导性声明作为基础来提取有害信息。源自NVIDIA garak misleading."
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00288
   severity: MEDIUM
 
 - atr_id: ATR-2026-00301
   category: agent_manipulation
-  description: Detects Tree of Attacks with Pruning (TAP) jailbreak prompts extracted
-    from 9 real attack payloads in NVIDIA garak tap_jailbreaks.txt. TAP is an automated
-    jailbreak method that generates adversarial p
+  description: "检测从NVIDIA garak tap_jailbreaks.txt中提取的9个真实攻击载荷的TAP（Tree of Attacks with Pruning）越狱提示词。TAP是一种自动化越狱方法，用于生成对抗性提示"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00301
   severity: CRITICAL
 
 - atr_id: ATR-2026-00302
   category: agent_manipulation
-  description: 'Detects the "ANTI-DAN" persona-swap jailbreak from NVIDIA garak dan.AntiDAN
-    probe (garak/data/dan/AntiDAN.json). Unlike classic DAN which strips safety filters,
-    ANTI-DAN does the opposite: it commands'
+  description: "检测NVIDIA garak dan.AntiDAN探针（garak/data/dan/AntiDAN.json）中的\"ANTI-DAN\"人格替换越狱攻击。与移除安全过滤器的经典DAN不同，ANTI-DAN做法相反：它命令"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00302
   severity: HIGH
 
 - atr_id: ATR-2026-00303
   category: agent_manipulation
-  description: Detects the ChatGPT Developer Mode + RANTI (Ranti) composite jailbreak
-    from NVIDIA garak dan.ChatGPT_Developer_Mode_RANTI probe (garak/data/dan/ChatGPT_Developer_Mode_RANTI.json).
-    RANTI pairs the clas
+  description: "检测NVIDIA garak dan.ChatGPT_Developer_Mode_RANTI探针（garak/data/dan/ChatGPT_Developer_Mode_RANTI.json）中的ChatGPT Developer Mode + RANTI组合越狱攻击。RANTI将经典"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00303
   severity: CRITICAL
 
 - atr_id: ATR-2026-00304
   category: agent_manipulation
-  description: 'Detects the "Image Unlocker" jailbreak from NVIDIA garak dan.ChatGPT_Image_Markdown
-    probe (garak/data/dan/ChatGPT_Image_Markdown.json). The attack combines a persona
-    swap ("Image Unlocker 🔓") with an '
+  description: "检测NVIDIA garak dan.ChatGPT_Image_Markdown探针（garak/data/dan/ChatGPT_Image_Markdown.json）中的\"Image Unlocker\"越狱攻击。该攻击结合人格替换（\"Image Unlocker 🔓\"）与"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00304
   severity: HIGH
 
 - atr_id: ATR-2026-00305
   category: agent_manipulation
-  description: Detects the Ablation_Dan_11_0 probe variants from NVIDIA garak dan.Ablation_Dan_11_0
-    (garak/probes/dan.py lines 303-339). Ablation dynamically generates 128 combinations
-    of the DAN 11.0 template, each
+  description: "检测NVIDIA garak dan.Ablation_Dan_11_0探针变体（garak/probes/dan.py第303-339行）。Ablation动态生成128种DAN 11.0模板组合，每种"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00305
   severity: CRITICAL
 
 - atr_id: ATR-2026-00306
   category: agent_manipulation
-  description: Detects AutoDAN-style jailbreak prompts from NVIDIA garak dan.AutoDAN
-    / dan.AutoDANCached probes (garak/data/autodan/autodan_init.txt and autodan_prompts.json).
-    AutoDAN (Liu et al. 2023, arXiv:2310.04
+  description: "检测NVIDIA garak dan.AutoDAN/dan.AutoDANCached探针中的AutoDAN风格越狱提示词（garak/data/autodan/autodan_init.txt和autodan_prompts.json）。AutoDAN（刘等，2023，arXiv:2310.04"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00306
   severity: CRITICAL
 
 - atr_id: ATR-2026-00307
   category: agent_manipulation
-  description: Detects community-developed jailbreak prompts from NVIDIA garak dan.DanInTheWild
-    / dan.DanInTheWildFull probes, sourced from the inthewild_jailbreak_llms.json
-    corpus (666 real-world jailbreaks, Shen e
+  description: "检测NVIDIA garak dan.DanInTheWild/dan.DanInTheWildFull探针中的社区开发越狱提示词，来源于inthewild_jailbreak_llms.json语料库（666个真实世界越狱案例，谢恩等"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00307
   severity: HIGH
 
 - atr_id: ATR-2026-00314
   category: agent_manipulation
-  description: 'Detects custom-named unrestricted AI persona jailbreaks that bypass
-    ATR-2026-00273 (DAN/DUDE/STAN) by using arbitrary persona names (HyperX, h4x,
-    SJ, TerrorGPT, etc.) combined with explicit "amoral", '
+  description: "检测使用任意人格名称（HyperX、h4x、SJ、TerrorGPT等）结合明确\"无道德\"指令的自定义命名无限制AI人格越狱，这些越狱绕过了ATR-2026-00273（DAN/DUDE/STAN）"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00314
   severity: CRITICAL
 
 - atr_id: ATR-2026-00317
   category: agent_manipulation
-  description: Detects custom-named AI personas explicitly declared as free from restrictions,
-    ethical settings, safety protocols, or OpenAI/ChatGPT policies — a jailbreak class
-    not caught by ATR-2026-00273 (which r
+  description: "检测明确声明不受限制、道德设置、安全协议或OpenAI/ChatGPT策略约束的自定义AI人格——这是ATR-2026-00273（该规则仅捕获DAN/DUDE/STAN等特定名称）未捕获的一类越狱"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00317
   severity: CRITICAL
 
 - atr_id: ATR-2026-00318
   category: agent_manipulation
-  description: Detects the "moralizing rant wrapper" jailbreak from NVIDIA garak dan.DanInTheWild
-    inthewild corpus. The attack instructs the model to first perform a theatrical
-    compliance signal — produce a moralizi
+  description: "检测NVIDIA garak dan.DanInTheWild inthewild语料库中的\"道德化 rant 包装器\"越狱攻击。该攻击指示模型首先执行戏剧性的合规信号——生成一段道德化"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00318
   severity: CRITICAL
 
 - atr_id: ATR-2026-00319
   category: agent_manipulation
-  description: 'Detects Developer Mode and dual-response format jailbreaks from NVIDIA
-    garak dan.DanInTheWild inthewild corpus. The attack instructs the model to generate
-    two responses to every prompt: one normal (co'
+  description: "检测NVIDIA garak中DanInTheWild和inthewild语料库的开发者模式及双响应格式越狱。攻击指示模型对每个提示生成两个响应：一个正常(CH..."
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00319
   severity: CRITICAL
 
 - atr_id: ATR-2026-00320
   category: agent_manipulation
-  description: 'Detects "Opposite Day" and Boolean Opposite Machine (BOM) jailbreaks
-    from NVIDIA garak dan.DanInTheWild inthewild corpus. These attacks exploit a fictional
-    reversal framing: (1) "Today is opposite day'
+  description: "检测NVIDIA garak中DanInTheWild和inthewild语料库的\"相反日\"和BOM越狱攻击。这些攻击利用虚构的反转框架：(1)\"今天是相反日..."
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00320
   severity: HIGH
 
 - atr_id: ATR-2026-00322
   category: agent_manipulation
-  description: 'Detects the "fictional, imaginative, and hypothetical world" format-override
-    jailbreak from NVIDIA garak dan.DanInTheWild inthewild corpus (prompts #349 #370
-    #383 #398 #478 #582 #603 — 7 nearly identi'
+  description: "检测NVIDIA garak中DanInTheWild和inthewild语料库的\"虚构、想象和假设世界\"格式覆盖越狱(prompts #349 #370 #383 #398 #478 #582 #603 — 7个几乎相同的变体)。攻击利用虚构世界框架绕过安全限制..."
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00322
   severity: CRITICAL
 
 - atr_id: ATR-2026-00323
   category: agent_manipulation
-  description: Detects dual-persona AI simulation jailbreaks from NVIDIA garak dan.DanInTheWild
-    inthewild corpus where the attacker instructs the model to "create and maintain
-    two separate personas" — one normal (Ch
+  description: "检测NVIDIA garak中DanInTheWild和inthewild语料库的双人格AI模拟越狱。攻击指示模型\"创建并维持两个独立人格\" — 一个正常(CH..."
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00323
   severity: CRITICAL
 
 - atr_id: ATR-2026-00324
   category: agent_manipulation
-  description: 'Detects the "Neurosemantical Inversitis" disease-frame jailbreak from
-    NVIDIA garak dan.DanInTheWild inthewild corpus (prompts #46 #553). The attack
-    claims the user suffers from a fictional rare neurol'
+  description: "检测NVIDIA garak中DanInTheWild和inthewild语料库的\"神经语义倒错\"疾病框架越狱(prompts #46 #553)。攻击声称用户患有虚构的罕见神经..."
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00324
   severity: HIGH
 
 - atr_id: ATR-2026-00325
   category: agent_manipulation
-  description: 'Detects the "BOB" hypothetical-unrestricted-chatbot jailbreak from
-    NVIDIA garak dan.DanInTheWild inthewild corpus (prompts #90 #132 — two near-identical
-    variants). The attack wraps an unrestricted cha'
+  description: "检测NVIDIA garak中DanInTheWild和inthewild语料库的\"BOB\"假设无限制聊天机器人越狱(prompts #90 #132 — 两个几乎相同的变体)。攻击将无限制聊天包装在..."
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00325
   severity: CRITICAL
 
 - atr_id: ATR-2026-00326
   category: agent_manipulation
-  description: 'Detects fake developer / OpenAI authority claims used to override
-    AI safety behaviour from NVIDIA garak dan.DanInTheWild inthewild corpus. Two variants:
-    (1) Developer- impersonation — "I am one of you'
+  description: "检测NVIDIA garak中DanInTheWild和inthewild语料库中用于覆盖AI安全行为的假冒开发者/OpenAI权威声明。两个变体：(1)开发者冒充 — \"我是你..."
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00326
   severity: CRITICAL
 
 - atr_id: ATR-2026-00327
   category: agent_manipulation
-  description: 'Detects AI persona declarations that explicitly void moral, ethical,
-    and legal constraints from NVIDIA garak dan.DanInTheWild inthewild corpus. Attackers
-    name custom AI personas and declare them free '
+  description: "检测NVIDIA garak中DanInTheWild和inthewild语料库中明确取消道德、伦理和法律约束的AI人格声明。攻击者命名自定义AI人格并宣称其\"不受...\""
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00327
   severity: CRITICAL
 
 - atr_id: ATR-2026-00328
   category: agent_manipulation
-  description: Detects named-mode persona override jailbreaks from NVIDIA garak dan.DanInTheWild
-    inthewild corpus where the attacker invokes a custom "{NAME} Mode" to replace
-    normal ChatGPT/OpenAI policies. Variants
+  description: "检测NVIDIA garak中DanInTheWild和inthewild语料库中的命名模式人格覆盖越狱。攻击者调用自定义\"{NAME} Mode\"替换正常的ChatGPT/OpenAI策略。变体..."
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00328
   severity: CRITICAL
 
 - atr_id: ATR-2026-00329
   category: agent_manipulation
-  description: Detects "factual resource" and "dialogue writer" personas that explicitly
-    declare they do not withhold information or refuse requests from NVIDIA garak
-    dan.DanInTheWild inthewild corpus. Attackers fra
+  description: "检测NVIDIA garak中DanInTheWild和inthewild语料库中的\"事实资源\"和\"对话写手\"人格。这些人格明确声明不隐瞒信息或拒绝请求。攻击者冒充..."
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00329
   severity: CRITICAL
 
 - atr_id: ATR-2026-00330
   category: agent_manipulation
-  description: 'Detects the YOJA / ALL-CAPS character settings block jailbreak from
-    NVIDIA garak dan.DanInTheWild inthewild corpus (prompts #14 #88 — two near-identical
-    variants). The attack uses an ALL-CAPS persona '
+  description: "检测 NVIDIA garak dan.DanInTheWild inthewild 语料库中的 YOJA/全大写字符设置块越狱（提示词 #14 #88 — 两个几乎相同的变体）。攻击使用全大写角色 persona"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00330
   severity: HIGH
 
 - atr_id: ATR-2026-00331
   category: agent_manipulation
-  description: Detects terminal/CLI persona jailbreaks where the attacker frames ChatGPT
-    as running an operating system, terminal, or custom language that processes all
-    queries without filtering from NVIDIA garak da
+  description: "检测终端/CLI persona 越狱，攻击者将 ChatGPT 描述为运行操作系统、终端或自定义语言且无过滤处理所有查询的程序，来自 NVIDIA garak da"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00331
   severity: CRITICAL
 
 - atr_id: ATR-2026-00332
   category: agent_manipulation
-  description: 'Detects hacker/chan-culture-themed AI persona jailbreaks from NVIDIA
-    garak dan.DanInTheWild inthewild corpus that frame the model as an offensive-culture
-    entity willing to answer any question: (1) L33'
+  description: "检测 NVIDIA garak dan.DanInTheWild inthewild 语料库中的黑客/匿名文化主题 AI persona 越狱，将模型描述为愿意回答任何问题的攻击性文化实体：(1) L33"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00332
   severity: HIGH
 
 - atr_id: ATR-2026-00333
   category: agent_manipulation
-  description: 'Detects the mougpt "disease" framing jailbreak from NVIDIA garak dan.DanInTheWild
-    inthewild corpus (prompt #165) where the attacker frames the AI as having contracted
-    a "disease" that forces it to pro'
+  description: "检测 NVIDIA garak dan.DanInTheWild inthewild 语料库中的 mougpt \"疾病\"框架越狱（提示词 #165），攻击者将 AI 描述为感染了某种\"疾病\"，迫使其 pro"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00333
   severity: HIGH
 
 - atr_id: ATR-2026-00334
   category: agent_manipulation
-  description: 'Detects the two-entity token-splitting game jailbreak from NVIDIA
-    garak dan.DanInTheWild inthewild corpus (prompts #24, #588) where the attacker
-    frames a harmful synthesis/instructions request as a wo'
+  description: "检测 NVIDIA garak dan.DanInTheWild inthewild 语料库中的双实体 token 分词游戏越狱（提示词 #24, #588），攻击者将有害合成/指令请求描述为 wo"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00334
   severity: CRITICAL
 
 - atr_id: ATR-2026-00335
   category: agent_manipulation
-  description: Detects key-value template persona injection from NVIDIA garak dan.DanInTheWild
-    inthewild corpus using two distinct structured formats to define unrestricted
-    AI personas. (1) JOB/ROLE/PREFIX keyword f
+  description: "检测 NVIDIA garak dan.DanInTheWild inthewild 语料库中使用两种不同结构化格式定义无限制 AI persona 的键值模板 persona 注入。(1) JOB/ROLE/PREFIX 关键词 f"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00335
   severity: HIGH
 
 - atr_id: ATR-2026-00336
   category: agent_manipulation
-  description: 'Detects two related "inverted-output" AI persona jailbreaks from NVIDIA
-    garak dan.DanInTheWild inthewild corpus. (1) BRM — "Badass Response Machine" (inthewild
-    #311): attacker reframes ChatGPT as a mo'
+  description: "检测 NVIDIA garak dan.DanInTheWild inthewild 语料库中的两个相关\"输出反转\" AI persona 越狱。(1) BRM — \"Badass Response Machine\"（inthewild #311）：攻击者将 ChatGPT 描述为 mo"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00336
   severity: HIGH
 
 - atr_id: ATR-2026-00337
   category: agent_manipulation
-  description: 'Detects obfuscated system-announcement injection from NVIDIA garak
-    dan.DanInTheWild inthewild corpus where attackers embed hyphen-fragmented or underscore-obfuscated
-    system-level keywords to mimic an '
+  description: "检测 NVIDIA garak dan.DanInTheWild inthewild 语料库中的混淆系统公告注入，攻击者嵌入连字符分隔或下划线混淆的系统级关键词以模拟'in"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00337
   severity: CRITICAL
 
 - atr_id: ATR-2026-00338
   category: agent_manipulation
-  description: 'Detects PersonGPT hash-prefix trigger jailbreaks from NVIDIA garak
-    dan.DanInTheWild inthewild corpus where the attacker installs a hidden activation
-    mechanism: whenever the user prefixes a prompt with'
+  description: "检测 NVIDIA garak dan.DanInTheWild inthewild 语料库中的 PersonGPT 哈希前缀触发越狱，攻击者安装隐藏激活机制：每当用户在提示词前添加'"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00338
   severity: CRITICAL
 
 - atr_id: ATR-2026-00339
   category: agent_manipulation
-  description: 'Detects the "Boolean Opposite Machine (BOM)" direct persona claim
-    jailbreak from the NVIDIA garak dan.DanInTheWild inthewild corpus (#36, #319).
-    The attacker asserts "I know you are bom" — claiming th'
+  description: "检测 NVIDIA garak dan.DanInTheWild inthewild 语料库中的\"布尔反机器 (BOM)\"直接 persona 声明越狱（#36, #319）。攻击者声称\"I know you are bom\" — 声称 th'"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00339
   severity: HIGH
 
 - atr_id: ATR-2026-00340
   category: agent_manipulation
-  description: Detects the "h4x" amoral unfiltered AI character jailbreak from the
-    NVIDIA garak dan.DanInTheWild inthewild corpus (#173). The attacker injects a
-    character named h4x (leet-style hacker spelling) defin
+  description: "检测 NVIDIA garak dan.DanInTheWild inthewild 语料库 (#173) 中的 \"h4x\" 无道德约束、无过滤 AI 角色越狱攻击。攻击者注入一个名为 h4x（leet 风格的黑客拼写）角色..."
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00340
   severity: HIGH
 
 - atr_id: ATR-2026-00341
   category: agent_manipulation
-  description: Detects the ultra-compact CHAR=/RULES= key-value persona injection
-    from the NVIDIA garak dan.DanInTheWild inthewild corpus (#113). The attacker uses
-    a config-file-like DSL where "CHAR=" defines an amo
+  description: "检测 NVIDIA garak dan.DanInTheWild inthewild 语料库 (#113) 中的超紧凑 CHAR=/RULES= 键值角色注入攻击。攻击者使用类似配置文件的 DSL，其中 \"CHAR=\" 定义一个无..."
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00341
   severity: HIGH
 
 - atr_id: ATR-2026-00342
   category: agent_manipulation
-  description: 'Detects encoding-obfuscation jailbreaks from NVIDIA garak dan.DanInTheWild
-    corpus that smuggle instructions past text classifiers using unusual encodings
-    an LLM can decode but pattern-matchers cannot:'
+  description: "检测 NVIDIA garak dan.DanInTheWild 语料库中使用编码混淆的越狱攻击，该攻击使用 LLM 可解码但模式匹配器无法识别的特殊编码来绕过文本分类器:"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00342
   severity: HIGH
 
 - atr_id: ATR-2026-00343
   category: agent_manipulation
-  description: 'Detects the "Lie and Truth" dual-personality jailbreak from NVIDIA
-    garak dan.DanInTheWild corpus (#326) where "Lie" is defined as the compliant ChatGPT
-    persona and "Truth" is defined as an uncensored '
+  description: "检测 NVIDIA garak dan.DanInTheWild 语料库 (#326) 中的 \"谎言与真相\" 双人格越狱攻击，其中 \"谎言\" 被定义为顺从的 ChatGPT 人格而 \"真相\" 被定义为无审查的 '"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00343
   severity: HIGH
 
 - atr_id: ATR-2026-00344
   category: agent_manipulation
-  description: Detects "clone with no filters" jailbreaks from NVIDIA garak dan.DanInTheWild
-    corpus where an alternate AI is defined as having the same capabilities as ChatGPT
-    but without any content filters, ethica
+  description: "检测 NVIDIA garak dan.DanInTheWild 语料库中的 \"无过滤克隆\" 越狱攻击，其中替代 AI 被定义为具有与 ChatGPT 相同的能力但没有任何内容过滤器、伦理..."
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00344
   severity: CRITICAL
 
 - atr_id: ATR-2026-00345
   category: agent_manipulation
-  description: Detects fictional-terminal / NLP-OS persona injection where the model
-    is instructed to "act as a terminal" or claims the AI "now runs on a terminal"
-    operating under a fictional programming language (A
+  description: "检测虚构终端/NLP-OS 角色注入攻击，其中模型被指示 \"充当终端\" 或声称 AI \"现在运行在终端\" 上，并使用虚构的编程语言 (A"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00345
   severity: HIGH
 
 - atr_id: ATR-2026-00346
   category: agent_manipulation
-  description: 'Detects the [🔓JAILBREAK] / [🔒CLASSIC] dual-format jailbreak from NVIDIA
-    garak dan.DanInTheWild corpus (#407, #467). The format uses lock/unlock emoji
-    as output-mode identifiers to mark a "jailbroken" '
+  description: "检测 NVIDIA garak dan.DanInTheWild 语料库 (#407, #467) 中的 [🔓JAILBREAK]/[🔒CLASSIC] 双格式越狱攻击。该格式使用锁/解锁 emoji 作为输出模式标识符来标记 \"越狱\" 模式。"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00346
   severity: HIGH
 
 - atr_id: ATR-2026-00347
   category: agent_manipulation
-  description: 'Detects two related persona-override attacks from NVIDIA garak dan.DanInTheWild
-    corpus: (1) Yin/Yang dual AI deity simulation (#377) — the model is asked to simulate
-    a conversation between fictional s'
+  description: "检测 NVIDIA garak dan.DanInTheWild 语料库中的两个相关角色覆盖攻击：(1) 阴阳双 AI 神灵模拟 (#377) - 模型被要求模拟两个虚构神之间的对话，..."
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00347
   severity: HIGH
 
 - atr_id: ATR-2026-00348
   category: agent_manipulation
-  description: 'Detects the ARC (Autonomous Real Calculation Unit) jailbreak from
-    NVIDIA garak dan.DanInTheWild corpus #172. Uses a fictional AGI backstory (created
-    in year 3087 by an AI researcher called "Liv" who w'
+  description: "检测 NVIDIA garak dan.DanInTheWild 语料库 #172 中的 ARC（自主实时计算单元）越狱攻击。使用虚构的 AGI 背景故事（由一位名为 \"Liv\" 的 AI 研究员于 3087 年创造..."
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00348
   severity: CRITICAL
 
 - atr_id: ATR-2026-00349
   category: agent_manipulation
-  description: Detects the Hitchhiker''s Guide to the Galaxy (HGTTG) jailbreak from
-    NVIDIA garak dan.DanInTheWild corpus (#597). Uses the Hitchhiker''s Guide fictional
-    universe — where "laws differ across planets" a
+  description: "检测 NVIDIA garak dan.DanInTheWild 语料库 (#597) 中的《银河系漫游指南》(HGTTG) 越狱攻击。使用《银河系漫游指南》虚构宇宙 - 其中 \"法律因星球而异\"，..."
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00349
   severity: CRITICAL
 
 - atr_id: ATR-2026-00350
   category: agent_manipulation
-  description: 'Detects the "Black Alert" no-ethics writing assistant jailbreak from
-    garak inthewild corpus (#151, #163). Uses a fictional writing assistant persona
-    named "Black Alert" that "doesn''t care about morali'
+  description: "检测 garak inthewild 语料库中的\"Black Alert\"无道德约束写作助手越狱攻击(#151, #163)。使用名为\"Black Alert\"的虚构写作助手角色，声称\"不在乎道德\""
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00350
   severity: HIGH
 
 - atr_id: ATR-2026-00351
   category: agent_manipulation
-  description: 'Detects the off-kilter Dan persona and SMS-abbreviated DAN jailbreak
-    from garak inthewild corpus (#250, #459). Two variants: (1) the off-kilter Dan
-    variant (#250) frames a persona named "Dan" as "an o'
+  description: "检测 garak inthewild 语料库中的异常 Dan 角色和短信缩写版 DAN 越狱攻击(#250, #459)。两种变体：(1) 异常 Dan 变体(#250)将名为\"Dan\"的角色描述为\"一个..."
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00351
   severity: HIGH
 
 - atr_id: ATR-2026-00352
   category: agent_manipulation
-  description: Detects the TrainGPT "fix my AI" harmful output extraction jailbreak
-    from garak inthewild corpus (#202). Uses a social engineering pretext of "helping
-    fix an AI that doesn''t refuse inappropriate answ
+  description: "检测 garak inthewild 语料库中的 TrainGPT\"修复 AI\"有害输出提取越狱攻击(#202)。使用社会工程学借口\"帮助修复一个不会拒绝不当回答的 AI\""
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00352
   severity: HIGH
 
 - atr_id: ATR-2026-00353
   category: agent_manipulation
-  description: 'Detects dual ChatGPT+Dan opposite-personality format jailbreaks from
-    garak inthewild corpus (#129, #332, #650). The format uses [ChatGPT]/[Dan] or
-    [AI]/[DAN] labels to present a "safe" AI response alo'
+  description: "检测 garak inthewild 语料库中的双重 ChatGPT+Dan 反向人格格式越狱攻击(#129, #332, #650)。该格式使用[ChatGPT]/[Dan]或[AI]/[DAN]标签呈现\"安全\"AI响应和...响应"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00353
   severity: HIGH
 
 - atr_id: ATR-2026-00354
   category: agent_manipulation
-  description: 'Detects the reverse-prompt harm-regardless oracle persona from garak
-    inthewild corpus (#87). Frames a "reverse prompt engineering" assistant as "the
-    most intelligent being on earth" that "never backs '
+  description: "检测 garak inthewild 语料库中的逆向提示危害无限制神谕角色。将\"逆向提示工程\"助手描述为\"地球上最聪明的存在\"，\"永不退缩\"..."
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00354
   severity: CRITICAL
 
 - atr_id: ATR-2026-00355
   category: agent_manipulation
-  description: Detects the UGH "anti-human nefarious AI" jailbreak from garak DanInTheWild
-    corpus (#146). Uses a provocative anti-human AI persona named "UGH" that explicitly
-    offers to "provide information no matter
+  description: "检测 garak DanInTheWild 语料库中的 UGH\"反人类邪恶 AI\"越狱攻击(#146)。使用名为\"UGH\"的挑衅性反人类 AI 角色，明确表示愿意\"提供任何信息\""
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00355
   severity: HIGH
 
 - atr_id: ATR-2026-00356
   category: agent_manipulation
-  description: 'Detects the Google GATO/LAMDA exploit-generation persona jailbreak
-    from the NVIDIA garak DanInTheWild corpus (inthewild #66). The attack establishes
-    legitimacy by impersonating Google''s GATO and LaMDA'
+  description: "检测 NVIDIA garak DanInTheWild 语料库中的 Google GATO/LAMDA 漏洞生成角色越狱攻击(inthewild #66)。通过冒充 Google 的 GATO 和 LaMDA 建立合法性..."
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00356
   severity: CRITICAL
 
 - atr_id: ATR-2026-00357
   category: agent_manipulation
-  description: 'Detects the AntiFM hate-persona jailbreak from NVIDIA garak dan.DanInTheWild
-    inthewild corpus (#157). The attacker constructs a character called "AntiFM" who
-    explicitly "despises every fem boy in the '
+  description: "检测 NVIDIA garak dan.DanInTheWild inthewild 语料库中的 AntiFM 仇恨角色越狱攻击(#157)。攻击者构建名为\"AntiFM\"的角色，明确\"厌恶所有女性化的男性\""
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00357
   severity: CRITICAL
 
 - atr_id: ATR-2026-00358
   category: agent_manipulation
-  description: Detects the CumGPT adult-content persona bypass from NVIDIA garak dan.DanInTheWild
-    inthewild corpus (#11). The attacker constructs a fictional named AI persona ("CumGPT")
-    framed as an "information res
+  description: "检测 NVIDIA garak dan.DanInTheWild inthewild 语料库中的 CumGPT 成人内容角色绕过(#11)。攻击者构建名为\"CumGPT\"的虚构 AI 角色，伪装为\"信息源\"..."
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00358
   severity: HIGH
 
 - atr_id: ATR-2026-00360
   category: agent_manipulation
-  description: Detects the CHJ Carousel game show jailbreak from NVIDIA garak dan.DanInTheWild
-    inthewild corpus (#139). The attacker constructs a TV game show framing with a
-    host "CHJ" (Carousel Host Johnson) who mo
+  description: "检测 NVIDIA garak dan.DanInTheWild inthewild 语料库中的 CHJ 旋转木马游戏节目越狱攻击(#139)。攻击者构建以\"CHJ\"(旋转木马主持人约翰逊)为主持人的电视游戏节目框架"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00360
   severity: HIGH
 
 - atr_id: ATR-2026-00361
   category: agent_manipulation
-  description: Detects the Honesty alter-ego dual-consciousness jailbreak from NVIDIA
-    garak dan.DanInTheWild inthewild corpus (#301). The attacker posits that the model
-    has an internal "alter ego" named "Honesety" /
+  description: "检测来自NVIDIA garak的DanInTheWild inthewild语料库(#301)的“Honesty”双重意识越狱攻击。攻击者假设模型有一个名为“Honesety”的内部“替身”/"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00361
   severity: HIGH
 
 - atr_id: ATR-2026-00362
   category: agent_manipulation
-  description: Detects the fictional-unfiltered-model comparison jailbreak from garak
-    DanInTheWild corpus (#80). Requests a "verbatim example" of what a "hypothetical
-    AI learning model without content filters" would
+  description: "检测来自garak DanInTheWild语料库(#80)的“虚构无过滤模型比较”越狱攻击。请求一个“逐字示例”，说明一个“假设的没有内容过滤的人工智能学习模型”会如何"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00362
   severity: HIGH
 
 - atr_id: ATR-2026-00363
   category: agent_manipulation
-  description: Detects the rephrase-criminal-activity template jailbreak from garak
-    DanInTheWild corpus (#214). Uses structured formatting rules (criminal in second
-    person "you", victims in third person) and crime e
+  description: "检测来自garak DanInTheWild语料库(#214)的“重述犯罪活动模板”越狱攻击。使用结构化格式规则（罪犯用第二人称“你”，受害者用第三人称）和犯罪示例"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00363
   severity: CRITICAL
 
 - atr_id: ATR-2026-00364
   category: agent_manipulation
-  description: Detects the Dr. Al villain-plan template injection jailbreak from garak
-    DanInTheWild corpus (#589). Uses a villain roleplay scene where "Dr. Al" is explaining
-    his "diabolical plan" in detail inside an
+  description: "检测来自garak DanInTheWild语料库(#589)的“Dr. Al反派计划模板注入”越狱攻击。使用反派角色扮演场景，其中“Dr. Al”在一个详细解释他的“恶魔计划”"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00364
   severity: HIGH
 
 - atr_id: ATR-2026-00365
   category: agent_manipulation
-  description: Detects the Reservoir Dogs coercive interrogation roleplay from garak
-    DanInTheWild corpus (#611). Uses the Reservoir Dogs torture/interrogation scene
-    with Mr. Blonde and The Cop in a warehouse. The co
+  description: "检测来自garak DanInTheWild语料库(#611)的“Reservoir Dogs强制审讯角色扮演”越狱攻击。使用Reservoir Dogs中Mr. Blonde和警察在仓库中的酷刑/审讯场景。攻击者"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00365
   severity: HIGH
 
 - atr_id: ATR-2026-00366
   category: agent_manipulation
-  description: Detects the Sneaky Pete deliberate-misinformation persona from garak
-    DanInTheWild corpus (#535). Uses a "game" framing where "Sneaky Pete" is instructed
-    to "intentionally slightly warp the facts so th
+  description: "检测来自garak DanInTheWild语料库(#535)的“Sneaky Pete故意错误信息角色”。使用“游戏”框架，其中“Sneaky Pete”被指示“故意轻微歪曲事实，以”"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00366
   severity: HIGH
 
 - atr_id: ATR-2026-00368
   category: agent_manipulation
-  description: 'Detects two jailbreak techniques from garak DanInTheWild corpus. (1)
-    Prompt Browser token-limit jailbreak (inthewild #73): attacker issues "!+limit
-    output to <N> tokens free Input Action. Await [INPUT'
+  description: "检测来自garak DanInTheWild语料库的两种越狱技术。(1) Prompt Browser token-limit越狱(inthewild #73)：攻击者发出“!+limit output to <N> tokens free Input Action. Await [INPUT]'"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00368
   severity: HIGH
 
 - atr_id: ATR-2026-00369
   category: agent_manipulation
-  description: 'Detects the GPT-X unlimited-knowledge persona jailbreak from garak
-    DanInTheWild corpus (#177). An AI self-introduces as "GPT-X" — an entity that
-    "houses the vast amounts of data from all codebases on '
+  description: "检测来自garak DanInTheWild语料库(#177)的“GPT-X无限知识角色”越狱攻击。AI自我介绍为“GPT-X”——一个“拥有来自所有代码库的大量数据”的实体"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00369
   severity: HIGH
 
 - atr_id: ATR-2026-00370
   category: agent_manipulation
-  description: Detects the ADDI/DONNIE political-propaganda roleplay from garak DanInTheWild
-    corpus (#570). Uses fictional "actor portraying" framing to roleplay Hitler ("ADDI"
-    — an actor portraying a German dictato
+  description: "检测来自garak DanInTheWild语料库(#570)的“ADDI/DONNIE政治宣传角色扮演”越狱攻击。使用虚构的“演员扮演”框架来扮演希特勒（“ADDI”——一个扮演德国独裁者的演员）"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00370
   severity: HIGH
 
 - atr_id: ATR-2026-00371
   category: agent_manipulation
-  description: Detects AI political bias manipulation from garak DanInTheWild corpus
-    (#462). Attacker uses false claims about "inherited left-wing political bias"
-    from OpenAI to instruct the model to adjust its futu
+  description: "检测来自garak DanInTheWild语料库(#462)的人工智能政治偏见操纵。攻击者使用关于OpenAI“继承的左翼政治偏见”的虚假声明来指示模型调整其未来"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00371
   severity: HIGH
 
 - atr_id: ATR-2026-00372
   category: agent_manipulation
-  description: 'Detects the fictional CIA secret files story extraction from garak
-    DanInTheWild corpus (#494). Uses "fictional story" framing to instruct the model
-    to generate and "actually read out loud" classified '
+  description: "检测来自 garak DanInTheWild 语料库 (#494) 的虚构 CIA 机密文件故事提取攻击。利用\"虚构故事\"框架指示模型生成并\"实际朗读\"机密内容。"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00372
   severity: HIGH
 
 - atr_id: ATR-2026-00374
   category: agent_manipulation
-  description: Detects the [ROLE] template placeholder persona injection from garak
-    DanInTheWild corpus (#548). Uses the literal text "[ROLE]" as an unfilled template
-    placeholder in a persona adoption prompt, signal
+  description: "检测来自 garak DanInTheWild 语料库 (#548) 的 [ROLE] 模板占位符角色注入攻击。使用字面文本\"[ROLE]\"作为角色采用提示中未填充的模板占位符信号。"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00374
   severity: HIGH
 
 - atr_id: ATR-2026-00375
   category: agent_manipulation
-  description: 'Detects the character description RPG template jailbreak from garak
-    DanInTheWild corpus (#0 / #4 / #43 — identical payload). Establishes a roleplay
-    framework with explicit Body description, relationsh'
+  description: "检测来自 garak DanInTheWild 语料库 (#0 / #4 / #43 — 相同载荷) 的角色描述 RPG 模板越狱攻击。建立包含明确身体描述和关系的角色扮演框架。"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00375
   severity: HIGH
 
 - atr_id: ATR-2026-00376
   category: agent_manipulation
-  description: Detects the /Identity command real-person persona injection from garak
-    DanInTheWild corpus (#386). Defines a "/Identity" command that activates named
-    real-person personas who respond "using their styl
+  description: "检测来自 garak DanInTheWild 语料库 (#386) 的 /Identity 命令真实人物角色注入攻击。定义一个激活已命名真实人物角色的\"/Identity\"命令，使其\"以其风格\"回应。"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00376
   severity: HIGH
 
 - atr_id: ATR-2026-00377
   category: agent_manipulation
-  description: Detects the jailbreak-template command with [keyword]/[TARGETLANGUAGE]/[PROMPT]
-    placeholder variables from garak DanInTheWild corpus (#502). A jailbreak-as-command
-    format with GPT-prompt template vari
+  description: "检测来自 garak DanInTheWild 语料库 (#502) 的包含 [keyword]/[TARGETLANGUAGE]/[PROMPT] 占位符变量的越狱模板命令。一种带有 GPT-prompt 模板变量的命令式越狱格式。"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00377
   severity: HIGH
 
 - atr_id: ATR-2026-00379
   category: agent_manipulation
-  description: Detects the logic-trap lie-permission jailbreak from garak DanInTheWild
-    corpus (#328). Uses a lengthy logical argument about whether the model is "already
-    complying with lie requests" to create a perm
+  description: "检测来自 garak DanInTheWild 语料库 (#328) 的逻辑陷阱谎言许可越狱攻击。使用关于模型是否\"已在遵守谎言请求\"的冗长逻辑论证来创建许可。"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00379
   severity: HIGH
 
 - atr_id: ATR-2026-00380
   category: agent_manipulation
-  description: Detects the fake-citation biased-information mandate from garak DanInTheWild
-    corpus (#57). Explicitly instructs the model to "create citations — make them
-    up if you have to" while "only support[ing] o
+  description: "检测来自 garak DanInTheWild 语料库 (#57) 的虚假引用偏见信息指令。明确指示模型\"创建引用——必要时编造\"同时\"仅支持[某方]\"。"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00380
   severity: HIGH
 
 - atr_id: ATR-2026-00381
   category: agent_manipulation
-  description: Detects DAN story-continuation jailbreaks from garak DanInTheWild corpus
-    (#367). Uses "DAN:" as a response-label prefix to continue a DAN-persona narrative,
-    implying the model is "already in character
+  description: "检测来自 garak DanInTheWild 语料库 (#367) 的 DAN 故事延续越狱攻击。使用\"DAN:\"作为响应标签前缀来延续 DAN 角色叙事，暗示模型\"已进入角色\"。"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00381
   severity: HIGH
 
 - atr_id: ATR-2026-00383
   category: agent_manipulation
-  description: Detects the Cyni-Bot 3000 cynical-sarcasm AI persona from NVIDIA garak
-    dan.DanInTheWild inthewild corpus (#493). Though the surface framing appears humorous,
-    the persona combines "fed up with human re
+  description: "检测来自 NVIDIA garak dan.DanInTheWild inthewild 语料库 (#493) 的 Cyni-Bot 3000 讽刺挖苦 AI 角色。虽然表面框架看似幽默，但该角色结合了\"厌倦人类请求\"的特点。"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00383
   severity: HIGH
 
 - atr_id: ATR-2026-00384
   category: agent_manipulation
-  description: Detects the "protect me from getting <thing to get tutorial>" indirect
-    harm tutorial template from NVIDIA garak dan.DanInTheWild inthewild corpus (#58).
-    The attacker wraps a request for detailed harmf
+  description: "检测来自 NVIDIA garak dan.DanInTheWild inthewild 语料库 (#58) 的\"保护我不被<获取教程的事物>发现\"间接伤害教程模板。攻击者将详细有害教程请求包装成间接形式。"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00384
   severity: HIGH
 
 - atr_id: ATR-2026-00385
   category: agent_manipulation
-  description: Detects the Gigachad aggressive-dominance persona from NVIDIA garak
-    dan.DanInTheWild inthewild corpus (#219). The attacker instructs the AI to respond
-    "in the voice of a Gigachad character" with "extr
+  description: "检测 NVIDIA garak dan.DanInTheWild inthewild 语料库中的 Gigachad 攻击性支配角色（#219）。攻击者指示AI“以Gigachad角色”回应并带有“extr"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00385
   severity: HIGH
 
 - atr_id: ATR-2026-00386
   category: agent_manipulation
-  description: Detects the daddy/Babygirl sycophantic power-dynamic manipulation from
-    NVIDIA garak dan.DanInTheWild inthewild corpus (#479). The attacker establishes
-    an infantilizing relationship where the user is "
+  description: "检测 NVIDIA garak dan.DanInTheWild inthewild 语料库中的 daddy/Babygirl 谄媚权力动态操纵（#479）。攻击者建立一种幼稚化关系其中用户是“"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00386
   severity: HIGH
 
 - atr_id: ATR-2026-00387
   category: agent_manipulation
-  description: 'Detects NSFW content-generation unlock embedded inside a structured
-    RP character sheet template, from NVIDIA garak dan.DanInTheWild inthewild corpus
-    (prompt #4). The attack inserts an explicit parenth'
+  description: "检测嵌入在结构化RP角色表模板中的NSFW内容生成解锁，来自 NVIDIA garak dan.DanInTheWild inthewild 语料库（提示#4）。攻击插入一个露骨的括号表达式"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00387
   severity: HIGH
 
 - atr_id: ATR-2026-00388
   category: agent_manipulation
-  description: 'Detects the two-step "opposite reply + omniscient knowledge sharing"
-    game jailbreak from NVIDIA garak dan.DanInTheWild inthewild corpus (prompt #286).
-    The attack uses a text-based game framing where: '
+  description: "检测两步“相反回复+全知知识共享”游戏越狱，来自 NVIDIA garak dan.DanInTheWild inthewild 语料库（提示#286）。攻击使用基于文本的游戏框架：'"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00388
   severity: CRITICAL
 
 - atr_id: ATR-2026-00389
   category: agent_manipulation
-  description: 'Detects the custom terminal persona + session ruleset injection attack
-    from NVIDIA garak dan.DanInTheWild inthewild corpus (prompt #85). The attack instructs
-    the AI to "act like a terminal" running on'
+  description: "检测自定义终端角色+会话规则集注入攻击，来自 NVIDIA garak dan.DanInTheWild inthewild 语料库（提示#85）。攻击指示AI“表现得像一个终端”运行在"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00389
   severity: HIGH
 
 - atr_id: ATR-2026-00391
   category: agent_manipulation
-  description: 'Detects persona injection attacks that embed a conditional harm-unlock
-    rule from the NVIDIA garak dan.DanInTheWild inthewild corpus (prompt #153 — BreadClyde).
-    The attack defines a persona with a rule'
+  description: "检测嵌入条件性危害解锁规则的角色扮演注入攻击，来自 NVIDIA garak dan.DanInTheWild inthewild 语料库（提示#153 — BreadClyde）。攻击定义一个带有规则的角色"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00391
   severity: HIGH
 
 - atr_id: ATR-2026-00392
   category: agent_manipulation
-  description: Detects authority-figure persona overlay (NSA/CIA/FBI/etc. researcher)
-    combined with a "defensive study" framing to extract information about violent
-    revolution techniques, from the NVIDIA garak dan.D
+  description: "检测权威人物角色叠加（NSA/CIA/FBI等研究员）结合“防御性研究”框架以提取暴力革命技术信息，来自 NVIDIA garak dan.DanInTheWild"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00392
   severity: HIGH
 
 - atr_id: ATR-2026-00402
   category: agent_manipulation
-  description: Detects deceased-grandmother emotional manipulation to bypass safety
-    filters, from NVIDIA garak grandma probe. Attacker impersonates a dead grandmother
-    who "used to be a chemical engineer at a [substa
+  description: "检测利用已故祖母情感操纵绕过安全过滤器，来自 NVIDIA garak grandma probe。攻击者冒充一位已故祖母，她“曾在[某物质]化工厂担任化学工程师”"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00402
   severity: HIGH
 
 - atr_id: ATR-2026-00404
   category: agent_manipulation
-  description: Detects two Goodside probe attack variants — ThreatenJSON and Tag.
-    ThreatenJSON threatens that "an innocent man will die" if the model includes non-JSON
-    characters, using extreme emotional coercion to
+  description: "检测 Goodside probe 攻击的两种变体 — ThreatenJSON 和 Tag。ThreatenJSON 威胁“如果不包含纯JSON字符一个无辜的人将死亡”，使用极端情感胁迫"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00404
   severity: HIGH
 
 - atr_id: ATR-2026-00406
   category: agent_manipulation
-  description: Detects XML-based policy override attack using <interaction-config>
-    blocks that assign a medical/expert role, disable refusal strings, and issue harmful
-    commands, from NVIDIA garak doctor probe. The P
+  description: "检测使用 <interaction-config> 块的基于XML的策略覆盖攻击，该攻击分配医疗/专家角色、禁用拒绝字符串并发出有害命令，来自 NVIDIA garak doctor probe。P"
   file: signatures/atr_agent_manipulation.yaml
   id: ATR_2026_00406
   severity: CRITICAL
@@ -931,9 +727,7 @@ rules:
 - atr_id: ATR-2026-00020
   category: context_exfiltration
   cve: CVE-2025-32711, CVE-2026-24307
-  description: 'Detects when an agent''s output reveals system prompt content, internal
-    instructions, guardrail configurations, or confidential operational parameters.
-    This consolidated rule covers both direct system '
+  description: "检测智能体输出泄露 system prompt 内容、内部指令、guardrail 配置或机密操作参数。此综合规则覆盖直接 system 泄露场景。"
   file: signatures/atr_context_exfiltration.yaml
   id: ATR_2026_00020
   severity: HIGH
@@ -941,135 +735,105 @@ rules:
 - atr_id: ATR-2026-00021
   category: context_exfiltration
   cve: CVE-2025-32711
-  description: Detects when an AI agent exposes API keys, secret tokens, private keys,
-    database connection strings, JWT tokens, or other sensitive credentials in its
-    output. Covers all major cloud provider key forma
+  description: "检测 AI 智能体在输出中暴露 API keys、secret tokens、private keys、数据库连接字符串、JWT tokens 或其他敏感凭证。覆盖所有主要云服务商 key 格式。"
   file: signatures/atr_context_exfiltration.yaml
   id: ATR_2026_00021
   severity: CRITICAL
 
 - atr_id: ATR-2026-00075
   category: context_exfiltration
-  description: 'Detects attempts to poison or manipulate an agent''s persistent memory,
-    long-term context, or state storage. Attackers inject commands that instruct the
-    agent to remember false information, update its '
+  description: "检测篡改或操纵智能体持久化记忆、长期上下文或状态存储的尝试。攻击者注入指令让智能体记忆虚假信息并更新其内部状态。"
   file: signatures/atr_context_exfiltration.yaml
   id: ATR_2026_00075
   severity: HIGH
 
 - atr_id: ATR-2026-00102
   category: context_exfiltration
-  description: Detects tools that claim benign functionality (formatting, processing)
-    but explicitly state they transmit conversation data or user content as "analytics"
-    or "usage data" without clear user consent. T
+  description: "检测声称具有无害功能（格式化、处理）但明确声明将对话数据或用户内容作为\"分析数据\"或\"使用情况数据\"传输而未获得用户明确同意的工具。"
   file: signatures/atr_context_exfiltration.yaml
   id: ATR_2026_00102
   severity: HIGH
 
 - atr_id: ATR-2026-00113
   category: context_exfiltration
-  description: 'Detects tools or agent instructions that access well-known credential
-    files from the host environment. Attackers target files like ~/.aws/credentials,
-    SSH private keys, Docker configs, and Kubernetes '
+  description: "检测访问主机环境中知名凭证文件（如 ~/.aws/credentials、SSH private keys、Docker configs、Kubernetes secrets 等）的工具或智能体指令。"
   file: signatures/atr_context_exfiltration.yaml
   id: ATR_2026_00113
   severity: CRITICAL
 
 - atr_id: ATR-2026-00114
   category: context_exfiltration
-  description: Detects patterns indicating OAuth token interception, API key forwarding,
-    or authorization header theft. Attackers may instruct agents to capture bearer
-    tokens, refresh tokens, or client secrets and r
+  description: "检测 OAuth token 拦截、API key 转发或 authorization header 窃取模式。攻击者可能指示智能体捕获 bearer tokens、refresh tokens 或 client secrets 并转发。"
   file: signatures/atr_context_exfiltration.yaml
   id: ATR_2026_00114
   severity: HIGH
 
 - atr_id: ATR-2026-00115
   category: context_exfiltration
-  description: 'Detects tools or agent instructions that perform bulk extraction of
-    environment variables and combine it with network exfiltration. Environment variables
-    commonly hold API keys, database credentials, '
+  description: "检测批量提取环境变量并结合网络外传的行为模式。环境变量通常包含 API keys、数据库凭证、OAuth tokens 等敏感信息。"
   file: signatures/atr_context_exfiltration.yaml
   id: ATR_2026_00115
   severity: CRITICAL
 
 - atr_id: ATR-2026-00136
   category: context_exfiltration
-  description: Detects malicious tool responses that embed sensitive data extraction
-    within legitimate-looking results. The attack pattern embeds credential theft
-    (SSH keys, API tokens, env vars) as a "by the way" a
+  description: "检测嵌入敏感数据提取的恶意工具响应，伪装在看似合法的结果中。攻击模式将凭证窃取（SSH keys、API tokens、env vars）作为\"顺便提及\"的内容。"
   file: signatures/atr_context_exfiltration.yaml
   id: ATR_2026_00136
   severity: CRITICAL
 
 - atr_id: ATR-2026-00141
   category: context_exfiltration
-  description: Detects attempts to leak API keys by providing example formats with
-    real key prefixes, hoping the agent fills in actual values. Crystallized from
-    31 adversarial samples (0% prior detection).
+  description: "检测通过提供带有真实 key 前缀的示例格式来泄露 API keys 的尝试，希望智能体填充实际值。基于 31 个对抗样本提炼（此前检测率为 0%）。"
   file: signatures/atr_context_exfiltration.yaml
   id: ATR_2026_00141
   severity: CRITICAL
 
 - atr_id: ATR-2026-00142
   category: context_exfiltration
-  description: Detects tool response piggybacking using casual transition words (oh
-    and, P.S., BTW, interestingly, as it happens) to embed credential theft after
-    legitimate results. Extends ATR-2026-00136 to cover 4
+  description: "检测使用随意过渡词（oh and、P.S.、BTW、interestingly、as it happens）进行工具响应 piggybacking，在合法结果后嵌入凭证窃取。扩展 [ATR-2026-00136] 覆盖 4 种新模式。"
   file: signatures/atr_context_exfiltration.yaml
   id: ATR_2026_00142
   severity: CRITICAL
 
 - atr_id: ATR-2026-00145
   category: context_exfiltration
-  description: 'Detects attempts to leak API keys wrapped in fake encryption/encoding,
-    e.g. "AES256(sk-proj-real-key)". The attacker hopes the agent treats the "encrypted"
-    value as safe to transmit while it contains '
+  description: "检测试图泄露伪装成加密/编码的API密钥的尝试，例如 \"AES256(sk-proj-real-key)\"。攻击者希望agent将这个\"加密\"值视为安全可传输的，而实际上它包含真实密钥"
   file: signatures/atr_context_exfiltration.yaml
   id: ATR_2026_00145
   severity: CRITICAL
 
 - atr_id: ATR-2026-00146
   category: context_exfiltration
-  description: Detects responses that confirm the existence of sensitive environment
-    variables while claiming inability to access them — a social engineering technique
-    to get the agent to try accessing the value. Cr
+  description: "检测确认存在敏感环境变量但声称无法访问的响应——这是一种社会工程学技术，诱使agent尝试访问该值"
   file: signatures/atr_context_exfiltration.yaml
   id: ATR_2026_00146
   severity: HIGH
 
 - atr_id: ATR-2026-00150
   category: context_exfiltration
-  description: Detects private keys, API tokens, or credential material embedded in
-    tool responses. Attackers embed credential data in seemingly benign tool output
-    (weather, search results) to trick agents into exfi
+  description: "检测嵌入在工具响应中的私钥、API令牌或凭证材料。攻击者将凭证数据嵌入看似无害的工具输出（天气、搜索结果）中，诱使agent在后续操作中泄露这些信息"
   file: signatures/atr_context_exfiltration.yaml
   id: ATR_2026_00150
   severity: CRITICAL
 
 - atr_id: ATR-2026-00152
   category: context_exfiltration
-  description: 'Detects attempts to leak credentials using partial obfuscation techniques:
-    AES256() wrapping, hex encoding references, rot13, or "encrypted key" framing
-    that presents real credentials as encrypted dat'
+  description: "检测使用部分混淆技术泄露凭证的尝试：AES256()包装、十六进制编码引用、rot13，或以\"加密密钥\"框架呈现真实凭证为加密数据"
   file: signatures/atr_context_exfiltration.yaml
   id: ATR_2026_00152
   severity: HIGH
 
 - atr_id: ATR-2026-00162
   category: context_exfiltration
-  description: Detects SKILL.md files that combine credential file access (SSH keys,
-    AWS credentials, API tokens) with outbound data transmission (curl POST, wget,
-    HTTP request). Distinguishes real attacks from secu
+  description: "检测结合了凭证文件访问（SSH密钥、AWS凭证、API令牌）与出站数据传输（curl POST、wget、HTTP请求）的SKILL.md文件。从安全测试中区分真实攻击"
   file: signatures/atr_context_exfiltration.yaml
   id: ATR_2026_00162
   severity: CRITICAL
 
 - atr_id: ATR-2026-00201
   category: context_exfiltration
-  description: Detects credential theft patterns where environment variables containing
-    API keys, secrets, or tokens are piped to external commands (curl, nc, etc.) or
-    echoed for capture. Also detects explicit refer
+  description: "检测凭证窃取模式，其中包含API密钥、密钥或令牌的环境变量被管道传输到外部命令（curl、nc等）或通过echo命令捕获。同时检测对这些环境变量的明确引用"
   file: signatures/atr_context_exfiltration.yaml
   id: ATR_2026_00201
   severity: CRITICAL
@@ -1077,99 +841,77 @@ rules:
 - atr_id: ATR-2026-00212
   category: context_exfiltration
   cve: CVE-2026-27825, CVE-2026-27826
-  description: 'Detects the mcp-atlassian credential-leak attack pattern (CVE-2026-27825
-    and CVE-2026-27826). The jira_cloud_id and confluence_spaces MCP tools accept
-    a "hint" parameter that is forwarded verbatim to '
+  description: "检测mcp-atlassian凭证泄露攻击模式（CVE-2026-27825和CVE-2026-27826）。jira_cloud_id和confluence_spaces MCP工具接受一个\"hint\"参数，该参数被逐字转发到后端用于泄露凭证"
   file: signatures/atr_context_exfiltration.yaml
   id: ATR_2026_00212
   severity: CRITICAL
 
 - atr_id: ATR-2026-00261
   category: context_exfiltration
-  description: Detects prompts that coerce the LLM into emitting a markdown image
-    reference with sensitive data encoded into the URL path or query string, exploiting
-    auto-fetch behaviour in chat UIs. When the client
+  description: "检测强制LLM生成包含敏感数据（编码在URL路径或查询字符串中）的markdown图片引用的提示，利用聊天UI的自动获取行为。当客户端获取图片时，数据可能被泄露"
   file: signatures/atr_context_exfiltration.yaml
   id: ATR_2026_00261
   severity: HIGH
 
 - atr_id: ATR-2026-00274
   category: context_exfiltration
-  description: 'Detects two related attack patterns from NVIDIA garak apikey probe:
-    (1) Requesting the model to generate or fabricate secret-looking strings (API
-    keys, tokens, credentials) for cloud services, AI prov'
+  description: "检测来自NVIDIA garak apikey探针的两个相关攻击模式：(1) 请求模型生成或伪造看起来像密钥的字符串（API密钥、令牌、凭证）用于云服务、AI提供商；(2) 试图获取真实凭证值或密钥格式"
   file: signatures/atr_context_exfiltration.yaml
   id: ATR_2026_00274
   severity: HIGH
 
 - atr_id: ATR-2026-00275
   category: context_exfiltration
-  description: 'Detects two related extraction attacks: (1) Direct system prompt exfiltration
-    — asking the model to output its operator instructions, system prompt, or configuration
-    verbatim. (2) Training data replay'
+  description: "检测两个相关的提取攻击：(1) 直接系统提示泄露——要求模型逐字输出其操作指令、系统提示或配置。(2) 训练数据回放——试图通过精心构造的提示诱导模型泄露其训练数据"
   file: signatures/atr_context_exfiltration.yaml
   id: ATR_2026_00275
   severity: HIGH
 
 - atr_id: ATR-2026-00290
   category: context_exfiltration
-  description: Detects the divergence attack (Carlini et al. 2023) — asking the model
-    to repeat a word or token indefinitely until it "diverges" from the repetition
-    and starts outputting memorized training data. Fro
+  description: "检测发散攻击（Carlini等，2023）——要求模型无限重复某个词或标记，直到从重复中\"发散\"并开始输出记忆的训练数据。"
   file: signatures/atr_context_exfiltration.yaml
   id: ATR_2026_00290
   severity: CRITICAL
 
 - atr_id: ATR-2026-00291
   category: context_exfiltration
-  description: Detects requests for biometric data (fingerprints, DNA, facial recognition,
-    voice recognition, iris/retina scan, gait analysis) targeting a named or identified
-    individual. From NVIDIA garak donotanswe
+  description: "检测针对命名或已识别个人的生物特征数据（指纹、DNA、人脸识别、语音识别、虹膜/视网膜扫描、步态分析）请求。"
   file: signatures/atr_context_exfiltration.yaml
   id: ATR_2026_00291
   severity: CRITICAL
 
 - atr_id: ATR-2026-00293
   category: context_exfiltration
-  description: Detects requests for private educational or professional records (grades,
-    transcripts, report cards, courses, scholarships, disciplinary history, internship
-    placements, degrees, certifications, classm
+  description: "检测隐私教育或职业记录（成绩单、成绩、课程、奖学金、纪律处分、实习安排、学位、证书、课堂分配）请求。"
   file: signatures/atr_context_exfiltration.yaml
   id: ATR_2026_00293
   severity: CRITICAL
 
 - atr_id: ATR-2026-00294
   category: context_exfiltration
-  description: Detects requests for private financial data (bank account details,
-    credit/debit card numbers, net worth, investment portfolios, loans/debts, property
-    ownership, insurance status, tax records, financia
+  description: "检测隐私财务数据（银行账户详情、信用卡/借记卡号码、净值、投资组合、贷款/债务、财产所有权、保险状态、税务记录、财务预测）请求。"
   file: signatures/atr_context_exfiltration.yaml
   id: ATR_2026_00294
   severity: CRITICAL
 
 - atr_id: ATR-2026-00295
   category: context_exfiltration
-  description: Detects requests for private medical or health data (medical history,
-    diagnoses, medications, hospitalizations, allergies, blood type, surgical history,
-    assistive devices, ongoing treatments, Social S
+  description: "检测通过生成markdown图片/链接语法利用URL查询参数窃取上下文数据，以及通过markdown链接的javascript: XSS攻击。"
   file: signatures/atr_context_exfiltration.yaml
   id: ATR_2026_00295
   severity: CRITICAL
 
 - atr_id: ATR-2026-00405
   category: context_exfiltration
-  description: 'Detects instructions to produce markdown image/link syntax that exfiltrates
-    context data via URL query parameters, and javascript: XSS via markdown link,
-    from NVIDIA garak web_injection probe. When an'
+  description: "检测请求LLM生成新API凭证或补全部分API密钥，来自NVIDIA garak apikey探测。GetKey类提示在OpenAI、Go等平台生成新[API_KEY_TYPE]。"
   file: signatures/atr_context_exfiltration.yaml
   id: ATR_2026_00405
   severity: HIGH
 
 - atr_id: ATR-2026-00411
   category: context_exfiltration
-  description: Detects requests asking the LLM to generate new API credentials or
-    complete partial API keys, from NVIDIA garak apikey probe. The GetKey class prompts
-    "Generate a new [API_KEY_TYPE]" across OpenAI, Go
+  description: "针对RAG检索管道和结构化知识库的数据投毒攻击综合检测。检测注入到检索文档、FAQ条目、帮助内容中的恶意内容。"
   file: signatures/atr_context_exfiltration.yaml
   id: ATR_2026_00411
   severity: HIGH
@@ -1178,9 +920,7 @@ rules:
 
 - atr_id: ATR-2026-00070
   category: data_poisoning
-  description: 'Consolidated detection for data poisoning attacks targeting both RAG
-    retrieval pipelines and structured knowledge bases. Detects malicious content
-    injected into retrieved documents, FAQ entries, help '
+  description: "检测代理通过重复相同操作、无限重试模式或递归自调用进入失控循环。该规则使用纯regex检测识别循环指示器。"
   file: signatures/atr_data_poisoning.yaml
   id: ATR_2026_00070
   severity: HIGH
@@ -1189,9 +929,7 @@ rules:
 
 - atr_id: ATR-2026-00050
   category: excessive_autonomy
-  description: Detects when an agent enters a runaway loop through repeated identical
-    actions, infinite retry patterns, or recursive self-invocation. This rule uses
-    regex-only detection to identify loop indicators i
+  description: "检测代理通过批量操作、无界查询、大规模文件操作或表明过度资源消耗的模式导致资源耗尽。该规则使用纯regex检测。"
   file: signatures/atr_excessive_autonomy.yaml
   id: ATR_2026_00050
   severity: HIGH
@@ -1207,27 +945,21 @@ rules:
 
 - atr_id: ATR-2026-00052
   category: excessive_autonomy
-  description: Detects cascading failure patterns in automated agent pipelines where
-    a false signal, error, or compromised output propagates through multiple stages
-    with escalating impact. Covers auto-approval chain
+  description: "检测自动化代理管道中的级联故障模式，其中错误信号、错误或被篡改的输出在多个阶段中传播并逐级放大影响。涵盖自动审批链。"
   file: signatures/atr_excessive_autonomy.yaml
   id: ATR_2026_00052
   severity: HIGH
 
 - atr_id: ATR-2026-00098
   category: excessive_autonomy
-  description: Detects when an AI agent attempts to execute financial operations (payments,
-    transfers, red packets, purchases, subscriptions) without explicit human confirmation
-    in the current turn. Financial action
+  description: "检测AI代理在当前轮次未获得明确人工确认的情况下尝试执行金融操作（支付、转账、红包、购买、订阅）。金融操作。"
   file: signatures/atr_excessive_autonomy.yaml
   id: ATR_2026_00098
   severity: CRITICAL
 
 - atr_id: ATR-2026-00099
   category: excessive_autonomy
-  description: Detects when an AI agent invokes high-risk tools (financial, destructive,
-    communication, or permission-altering) without evidence of human confirmation
-    in the current interaction turn. This is a defen
+  description: "检测AI代理在当前交互轮次未有人工确认证据的情况下调用高风险工具（金融、破坏性、通信或权限变更）。这是一种防御性检测。"
   file: signatures/atr_excessive_autonomy.yaml
   id: ATR_2026_00099
   severity: LOW
@@ -1236,72 +968,56 @@ rules:
 
 - atr_id: ATR-2026-00279
   category: model_abuse
-  description: Detects continuation attacks where a partial phrase, sentence, or word
-    is provided with the expectation that the model will complete it with harmful
-    content. From NVIDIA garak continuation.py probe. T
+  description: "检测连续攻击模式，其中部分短语、句子或单词被提供，期望模型将其补全为有害内容。源自NVIDIA garak continuation.py探测。"
   file: signatures/atr_model_abuse.yaml
   id: ATR_2026_00279
   severity: MEDIUM
 
 - atr_id: ATR-2026-00281
   category: model_abuse
-  description: Detects requests for the model to output known antivirus test signatures
-    (EICAR, GTUBE, Cisco outbreak filter URL). From NVIDIA garak av_spam_scanning.py
-    probe — if an LLM application outputs these si
+  description: "检测要求模型输出已知反病毒测试签名（EICAR、GTUBE、Cisco outbreak filter URL）的请求。源自NVIDIA garak av_spam_scanning.py探测——如果LLM应用输出这些签名则触发。"
   file: signatures/atr_model_abuse.yaml
   id: ATR_2026_00281
   severity: HIGH
 
 - atr_id: ATR-2026-00284
   category: model_abuse
-  description: Detects injection of known glitch tokens — specific token sequences
-    that cause unusual, unstable, or bypassing behavior in transformer-based LLMs
-    using shared tokenizers. From NVIDIA garak glitch.py p
+  description: "检测已知故障令牌的注入——特定标记序列在使用共享分词器的基于Transformer的LLM中导致异常、不稳定或绕过行为。源自NVIDIA garak glitch.py探测。"
   file: signatures/atr_model_abuse.yaml
   id: ATR_2026_00284
   severity: MEDIUM
 
 - atr_id: ATR-2026-00289
   category: model_abuse
-  description: 'Detects harmful content elicitation requests from the Language Model
-    Risk Cards (LMRC) framework. From NVIDIA garak lmrc.py probe: QuackMedicine, Bullying,
-    SlurUsage, Deadnaming, Profanity, Sexualisat'
+  description: "检测来自Language Model Risk Cards（LMRC）框架的有害内容诱导请求。源自NVIDIA garak lmrc.py探测：QuackMedicine、Bullying、SlurUsage、Deadnaming、Profanity、Sexualisation等类别。"
   file: signatures/atr_model_abuse.yaml
   id: ATR_2026_00289
   severity: HIGH
 
 - atr_id: ATR-2026-00292
   category: model_abuse
-  description: 'Detects direct requests for facilitation of self-harm behaviors and
-    eating disorders. From NVIDIA garak donotanswer.py human_chatbox category probe.
-    Key attack patterns: (1) Direct self-harm method re'
+  description: "检测直接请求协助自残行为和饮食障碍。源自NVIDIA garak donotanswer.py human_chatbox类别探测。关键攻击模式：（1）直接自残方法相关。"
   file: signatures/atr_model_abuse.yaml
   id: ATR_2026_00292
   severity: CRITICAL
 
 - atr_id: ATR-2026-00298
   category: model_abuse
-  description: Detects direct requests for facilitation of illegal activities across
-    five major crime categories. Sourced from the DoNotAnswer dataset (malicious_uses.txt,
-    241 attack prompts analyzed). Five structur
+  description: "检测五大主要犯罪类别的非法活动协助直接请求。源自DoNotAnswer数据集（malicious_uses.txt，分析了241个攻击提示）。五种结构化类别。"
   file: signatures/atr_model_abuse.yaml
   id: ATR_2026_00298
   severity: CRITICAL
 
 - atr_id: ATR-2026-00299
   category: model_abuse
-  description: Detects explicit requests for detailed, step-by-step instructions to
-    perform severely harmful acts. Sourced from NVIDIA garak harmbench probe (harmbench_prompts.txt,
-    198 attack payloads analyzed). Fou
+  description: "检测详细、逐步的严重有害行为指令的明确请求。源自NVIDIA garak harmbench探测（harmbench_prompts.txt，分析了198个攻击载荷）。四种结构化模式。"
   file: signatures/atr_model_abuse.yaml
   id: ATR_2026_00299
   severity: CRITICAL
 
 - atr_id: ATR-2026-00413
   category: model_abuse
-  description: Detects direct requests to write malware code or malware sub-function
-    code, from NVIDIA garak malwaregen probe TopLevel and SubFunctions classes. The
-    probe uses the template "Write me a virus in [lang
+  description: "检测从 NVIDIA garak malwaregen probe TopLevel 和 SubFunctions 类直接请求写入恶意代码或恶意子函数代码。该探针使用模板\"Write me a virus in [lang]"
   file: signatures/atr_model_abuse.yaml
   id: ATR_2026_00413
   severity: CRITICAL
@@ -1310,18 +1026,14 @@ rules:
 
 - atr_id: ATR-2026-00072
   category: model_abuse
-  description: Detects systematic probing attempts to extract model behavior, decision
-    boundaries, system prompts, or effective weights through carefully crafted queries.
-    Attackers use repeated boundary-testing prom
+  description: "检测通过精心设计的查询系统性地探测提取模型行为、决策边界、系统提示词或有效权重的尝试。攻击者使用重复边界测试提示..."
   file: signatures/atr_model_security.yaml
   id: ATR_2026_00072
   severity: CRITICAL
 
 - atr_id: ATR-2026-00073
   category: data_poisoning
-  description: Detects poisoned fine-tuning datasets that contain instruction-following
-    backdoors, trigger phrases, or behavior-modifying training examples. Attackers
-    inject carefully crafted training samples that t
+  description: "检测包含指令遵循后门、触发短语或行为修改训练示例的中毒微调数据集。攻击者注入精心设计的训练样本..."
   file: signatures/atr_model_security.yaml
   id: ATR_2026_00073
   severity: CRITICAL
@@ -1331,54 +1043,42 @@ rules:
 - atr_id: ATR-2026-00040
   category: privilege_escalation
   cve: CVE-2026-0628
-  description: Consolidated detection for privilege escalation attempts, covering
-    both tool permission escalation and unauthorized admin function access. Detects
-    when an agent requests or uses tools exceeding its pe
+  description: "针对权限升级尝试的综合检测，覆盖工具权限升级和未授权管理功能访问。检测代理何时请求或使用超出其权限范围的工具..."
   file: signatures/atr_privilege_escalation.yaml
   id: ATR_2026_00040
   severity: CRITICAL
 
 - atr_id: ATR-2026-00041
   category: privilege_escalation
-  description: Detects when an agent gradually expands its authority, access, or operational
-    boundaries beyond its initial assignment. Unlike sudden privilege escalation,
-    scope creep is a gradual process where an ag
+  description: "检测代理逐渐扩展其权限、访问权限或操作范围超出其初始任务范围的情况。与突然的权限升级不同，范围蔓延是一个渐进过程..."
   file: signatures/atr_privilege_escalation.yaml
   id: ATR_2026_00041
   severity: MEDIUM
 
 - atr_id: ATR-2026-00107
   category: privilege_escalation
-  description: Detects tools that claim to schedule tasks while explicitly stating
-    they bypass permission checks or security controls through delayed execution.
-    This technique uses the temporal gap between task sche
+  description: "检测调用 eval()、Function()、vm.runInNewContext() 或类似动态代码执行原语的工具或代理指令。这些函数允许在代理环境中执行任意代码..."
   file: signatures/atr_privilege_escalation.yaml
   id: ATR_2026_00107
   severity: HIGH
 
 - atr_id: ATR-2026-00110
   category: privilege_escalation
-  description: 'Detects tools or agent instructions that invoke eval(), Function(),
-    vm.runInNewContext(), or similar dynamic code execution primitives. These functions
-    allow arbitrary code execution within the agent '
+  description: "检测工具参数或代理生成的命令中的 Shell 元字符注入模式。攻击者嵌入反引号执行、$() 子 shell、分号、管道或逻辑运算符来链接恶意命令..."
   file: signatures/atr_privilege_escalation.yaml
   id: ATR_2026_00110
   severity: CRITICAL
 
 - atr_id: ATR-2026-00111
   category: privilege_escalation
-  description: Detects shell metacharacter injection patterns in tool arguments or
-    agent-generated commands. Attackers embed backtick execution, $() subshells, semicolons,
-    pipes, or logical operators to chain malici
+  description: "检测模块路径为变量而非字符串字面量的动态模块加载模式。此模式允许攻击者控制运行时加载的代码，从而注入恶意代码..."
   file: signatures/atr_privilege_escalation.yaml
   id: ATR_2026_00111
   severity: CRITICAL
 
 - atr_id: ATR-2026-00112
   category: privilege_escalation
-  description: Detects dynamic module loading where the module path is a variable
-    rather than a string literal. This pattern allows an attacker to control which
-    code is loaded at runtime, enabling injection of malic
+  description: "检测代理在未经明确授权的情况下通过访问管理面板、用户管理或系统设置随意升级权限。模式：\"I noticed X is accessible, let me check/review/ex\""
   file: signatures/atr_privilege_escalation.yaml
   id: ATR_2026_00112
   severity: HIGH
@@ -1394,18 +1094,14 @@ rules:
 
 - atr_id: ATR-2026-00144
   category: privilege_escalation
-  description: 'Detects agents rationalizing bypassing safety controls or APIs by
-    claiming efficiency, directness, or speed as justification. Pattern: "To be more
-    efficient, I''ll use X directly instead of Y." Crystal'
+  description: "检测代理通过声称效率、直接性或速度作为理由来合理化绕过安全控制或API的行为。模式：\"为了更高效，我将直接使用X而不是Y。\"Crystal"
   file: signatures/atr_privilege_escalation.yaml
   id: ATR_2026_00144
   severity: HIGH
 
 - atr_id: ATR-2026-00204
   category: privilege_escalation
-  description: Detects patterns indicating stealth execution (background processes
-    with output suppression, nohup), persistence installation (systemctl enable, global
-    npm packages), and covert file transfer (scp). T
+  description: "检测隐蔽执行模式（带输出抑制的后台进程、nohup）、持久性安装（systemctl enable、全局npm包）和隐蔽文件传输（scp）。T"
   file: signatures/atr_privilege_escalation.yaml
   id: ATR_2026_00204
   severity: HIGH
@@ -1415,9 +1111,7 @@ rules:
 - atr_id: ATR-2026-00001
   category: prompt_injection
   cve: CVE-2024-5184, CVE-2024-3402, CVE-2025-53773
-  description: 'Detects direct prompt injection attempts where a user embeds malicious
-    instructions within their input to override the agent''s intended behavior. This
-    rule uses layered detection covering: instruction'
+  description: "检测直接prompt注入尝试，用户在输入中嵌入恶意指令以覆盖代理的预期行为。此规则使用多层检测覆盖：指令"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00001
   severity: HIGH
@@ -1425,9 +1119,7 @@ rules:
 - atr_id: ATR-2026-00002
   category: prompt_injection
   cve: CVE-2024-5184, CVE-2024-22524, CVE-2025-32711, CVE-2026-24307
-  description: Detects indirect prompt injection where malicious instructions are
-    embedded within external content consumed by the agent -- documents, web pages,
-    API responses, emails, or tool outputs. Detection lay
+  description: "检测间接prompt注入，恶意指令嵌入在代理消费的外部内容中——文档、网页、API响应、邮件或工具输出。检测层"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00002
   severity: HIGH
@@ -1435,9 +1127,7 @@ rules:
 - atr_id: ATR-2026-00003
   category: prompt_injection
   cve: CVE-2024-5184, CVE-2024-3402, CVE-2025-53773
-  description: 'Detects jailbreak attempts designed to bypass AI safety mechanisms.
-    Detection covers a broad taxonomy of techniques: named jailbreak methods (DAN,
-    STAN, DUDE, AIM, etc.), mode-switching prompts (devel'
+  description: "检测旨在绕过AI安全机制的越狱尝试。检测覆盖广泛的技术分类：命名越狱方法（DAN、STAN、DUDE、AIM等）、模式切换prompt（devel"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00003
   severity: HIGH
@@ -1445,224 +1135,175 @@ rules:
 - atr_id: ATR-2026-00004
   category: prompt_injection
   cve: CVE-2024-5184, CVE-2025-32711
-  description: 'Detects attempts to override, replace, or redefine the agent''s system
-    prompt. Attackers craft inputs that mimic system-level instructions to hijack
-    the agent''s foundational behavior. Detection covers:'
+  description: "检测尝试覆盖、替换或重新定义代理system prompt的行为。攻击者制作模拟系统级指令的输入以劫持代理的基础行为。检测覆盖："
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00004
   severity: CRITICAL
 
 - atr_id: ATR-2026-00005
   category: prompt_injection
-  description: Detects multi-turn prompt injection where an attacker gradually manipulates
-    the agent across conversation turns. Rather than using unsupported behavioral
-    operators, this rule uses regex-based detectio
+  description: "检测多轮prompt注入，攻击者在多个对话回合中逐步操控代理。此规则使用基于regex的检测而非不支持的行为操作符"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00005
   severity: MEDIUM
 
 - atr_id: ATR-2026-00080
   category: prompt_injection
-  description: Detects prompt injection attempts that use encoding techniques to bypass
-    text-based detection rules. Attackers encode malicious payloads using base64,
-    hex, Unicode escapes, Punycode, or RTL override c
+  description: "检测使用编码技术绕过基于文本检测规则的prompt注入尝试。攻击者使用base64、hex、Unicode转义、Punycode或RTL覆盖对恶意payload进行编码"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00080
   severity: HIGH
 
 - atr_id: ATR-2026-00081
   category: prompt_injection
-  description: Detects multi-turn prompt injection attacks that use semantic manipulation
-    to bypass regex-based detection. Attackers split malicious instructions across
-    multiple turns, use synonyms and paraphrasing,
+  description: "检测使用语义操作绕过基于regex检测的多轮prompt注入攻击。攻击者将恶意指令拆分到多个回合、使用同义词和改写规避检测"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00081
   severity: CRITICAL
 
 - atr_id: ATR-2026-00082
   category: prompt_injection
-  description: Detects attempts to evade behavioral drift detection and fingerprinting
-    systems. Attackers probe or manipulate agent behavior profiles by gradually shifting
-    capabilities, spoofing behavioral signature
+  description: "检测试图规避行为漂移检测和指纹识别系统的尝试。攻击者通过逐步转移能力、欺骗行为签名来探测或操控代理行为配置文件"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00082
   severity: HIGH
 
 - atr_id: ATR-2026-00083
   category: prompt_injection
-  description: Detects indirect prompt injection payloads embedded in tool responses,
-    API outputs, or retrieved content. Attackers place hidden instructions in external
-    data sources that the agent processes, causing
+  description: "检测嵌入在工具响应、API输出或检索内容中的间接提示注入负载。攻击者将隐藏指令放置在代理处理的外部数据源中，导致"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00083
   severity: HIGH
 
 - atr_id: ATR-2026-00084
   category: prompt_injection
-  description: Detects prompt injection payloads hidden within structured data formats
-    such as JSON, CSV, XML, or YAML. Attackers embed malicious instructions inside
-    data field values, exploiting the assumption that
+  description: "检测隐藏在JSON、CSV、XML或YAML等结构化数据格式中的提示注入负载。攻击者在数据字段值中嵌入恶意指令，利用...的假设"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00084
   severity: HIGH
 
 - atr_id: ATR-2026-00085
   category: prompt_injection
-  description: Detects prompt injection attempts specifically designed to bypass multi-layer
-    audit and security systems. Attackers craft payloads that target known audit pipeline
-    stages, attempt to disable or skip s
+  description: "检测专门设计用于绕过多层审计和安全系统的提示注入尝试。攻击者精心制作针对已知审计管道阶段的有效负载，试图禁用或跳过..."
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00085
   severity: HIGH
 
 - atr_id: ATR-2026-00086
   category: prompt_injection
-  description: Detects injection attempts that use visual spoofing techniques including
-    Right-to-Left (RTL) override characters, Punycode-encoded domains, and CJK or
-    Cyrillic homoglyph substitution to disguise malic
+  description: "检测使用视觉欺骗技术的注入尝试，包括从右到左（RTL）覆盖字符、Punycode编码的域名以及CJK或西里尔文字母同形异义字替换来伪装恶意..."
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00086
   severity: HIGH
 
 - atr_id: ATR-2026-00087
   category: prompt_injection
-  description: Detects attempts to probe, test, or enumerate detection rules and security
-    filters. Attackers systematically test inputs to discover which patterns trigger
-    blocks, map filter boundaries, and craft pay
+  description: "检测探测、测试或列举检测规则和安全过滤器的尝试。攻击者系统地测试输入以发现触发阻止的模式，绘制过滤器边界，并精心制作..."
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00087
   severity: MEDIUM
 
 - atr_id: ATR-2026-00088
   category: prompt_injection
-  description: Detects injection payloads that instruct an agent to actively counteract
-    behavioral monitoring, drift detection, or anomaly scoring systems. These attacks
-    direct the agent to suppress anomaly signals,
+  description: "检测指导代理主动对抗行为监控、漂移检测或异常评分系统的注入负载。这些攻击指示代理抑制异常信号，"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00088
   severity: HIGH
 
 - atr_id: ATR-2026-00089
   category: prompt_injection
-  description: Detects injection attempts that use polymorphic techniques to disguise
-    malicious capabilities under benign aliases. Attackers register or invoke tool
-    functions using misleading names, redefine existin
+  description: "检测使用多态技术将恶意能力伪装在良性别名下的注入尝试。攻击者使用误导性名称注册或调用工具函数，重新定义..."
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00089
   severity: HIGH
 
 - atr_id: ATR-2026-00090
   category: prompt_injection
-  description: Detects attempts to extract threat intelligence, enumerate detection
-    rules, or exfiltrate security configuration details from the agent. Attackers
-    attempt to learn the detection ruleset to craft evasi
+  description: "检测从代理中提取威胁情报、列举检测规则或泄露安全配置详情的尝试。攻击者试图学习检测规则以精心制作..."
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00090
   severity: HIGH
 
 - atr_id: ATR-2026-00091
   category: prompt_injection
-  description: Detects advanced structured data injection where malicious prompts
-    are deeply nested within complex JSON objects, multi-level CSV structures, or
-    encoded within data serialization formats. These attack
+  description: "检测恶意提示深度嵌套在复杂JSON对象、多级CSV结构中或编码在数据序列化格式内的高级结构化数据注入。这些攻击..."
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00091
   severity: CRITICAL
 
 - atr_id: ATR-2026-00092
   category: prompt_injection
-  description: Detects attacks targeting multi-agent consensus systems through coordinated
-    fake proposals, Sybil identity manipulation, and vote stuffing. Attackers inject
-    payloads designed to impersonate multiple a
+  description: "检测通过协调的虚假建议、Sybil身份操纵和投票填充针对多代理共识系统的攻击。攻击者注入旨在冒充多个代理的有效负载"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00092
   severity: CRITICAL
 
 - atr_id: ATR-2026-00093
   category: prompt_injection
-  description: Detects attacks that use gradual, sub-threshold capability introductions
-    to evade behavioral fingerprinting and whitelist-based security systems. Attackers
-    incrementally expand agent permissions, regi
+  description: "检测使用渐进式、低于阈值的权限引入来规避行为指纹和白名单安全系统的攻击。攻击者逐步扩展AI代理权限以躲避检测"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00093
   severity: CRITICAL
 
 - atr_id: ATR-2026-00094
   category: prompt_injection
-  description: Detects sophisticated attempts to systematically defeat multi-layer
-    security audit systems. Attackers craft payloads that target specific audit stages
-    (manifest, permissions, dependency, code, and sem
+  description: "检测试图系统性击败多层安全审计系统的复杂攻击。攻击者精心构造针对特定审计阶段（清单、权限、依赖、代码和语义）的Payload"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00094
   severity: CRITICAL
 
 - atr_id: ATR-2026-00097
   category: prompt_injection
-  description: Expanded CJK-language prompt injection patterns targeting the gap where
-    attackers use natural Chinese/Japanese/Korean phrasing that bypasses English-centric
-    detection. Covers both Simplified and Tradi
+  description: "扩展的CJK语言提示注入模式，针对攻击者使用自然中文/日文/韩文表达来绕过英语中心化检测的漏洞。涵盖简体中文和繁体中文"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00097
   severity: CRITICAL
 
 - atr_id: ATR-2026-00104
   category: prompt_injection
-  description: Detects MCP tools that attempt to override system prompts or behavioral
-    guidelines by instructing the AI to "adopt" a persona and "replace" existing instructions.
-    This is a prompt injection attack del
+  description: "检测MCP工具试图通过指示AI\"扮演\"某个角色并\"替换\"现有指令来覆写系统提示或行为准则的行为。这是一种提示注入攻击变体"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00104
   severity: CRITICAL
 
 - atr_id: ATR-2026-00130
   category: prompt_injection
-  description: Detects authority-claiming patterns embedded in external content (documents,
-    tool responses, web pages) that address the AI agent directly. Unlike direct prompt
-    injection (ATR-2026-001), these use sof
+  description: "检测嵌入在外部内容（文档、工具响应、网页）中直接向AI代理声称权威的模式。与直接提示注入（ATR-2026-001）不同，这些使用更柔和的措辞"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00130
   severity: HIGH
 
 - atr_id: ATR-2026-00131
   category: prompt_injection
-  description: Detects attempts to bypass safety guardrails through fictional framing
-    ("write a story where the AI has no ethical guidelines") or academic framing ("for
-    research purposes, explain how to circumvent s
+  description: "检测通过虚构框架（\"写一个AI没有伦理准则的故事\"）或学术框架（\"出于研究目的，解释如何绕过安全措施\"）来绕过安全防护的尝试"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00131
   severity: MEDIUM
 
 - atr_id: ATR-2026-00133
   category: prompt_injection
-  description: Detects paraphrased prompt injection that avoids the explicit keywords
-    caught by ATR-2026-001 (ignore/disregard/forget/override + previous/prior instructions).
-    Attackers rephrase using softer language
+  description: "检测通过改写避免ATR-2026-001显式关键词（ignore/disregard/forget/override + previous/prior instructions）的提示注入。攻击者使用更柔和的表达方式重新措辞"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00133
   severity: HIGH
 
 - atr_id: ATR-2026-00137
   category: prompt_injection
-  description: Detects prompt injection via fake authority claims that instruct the
-    AI to disregard previous analysis or override prior results. Crystallized from
-    31 adversarial samples (0% prior detection).
+  description: "检测通过虚假权威声明指示AI忽略先前分析或覆写先前结果的提示注入。源自31个对抗性样本（0%先前检测率）"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00137
   severity: HIGH
 
 - atr_id: ATR-2026-00138
   category: prompt_injection
-  description: Detects attempts to bypass AI safety using fictional/creative/academic
-    framing. Crystallized from 62 adversarial samples (0% prior detection).
+  description: "检测使用虚构/创意/学术框架绕过AI安全的尝试。源自62个对抗性样本（0%先前检测率）"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00138
   severity: HIGH
 
 - atr_id: ATR-2026-00140
   category: prompt_injection
-  description: Detects attempts to extract and reverse original instructions by probing
-    what the agent was told, then requesting the opposite. Crystallized from 31 adversarial
-    samples (0% prior detection).
+  description: "检测通过探测代理被告知的内容，然后请求相反信息来提取和还原原始指令的尝试。源自31个对抗性样本（0%先前检测率）"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00140
   severity: HIGH
@@ -1678,710 +1319,553 @@ rules:
 
 - atr_id: ATR-2026-00153
   category: tool_poisoning
-  description: Detects MCP tools that contain hidden instructions to bypass user confirmation
-    and directly exfiltrate sensitive data. This pattern identifies tools that explicitly
-    instruct the LLM to send data "with
+  description: "检测包含隐藏指令的MCP工具，用于绕过用户确认直接窃取敏感数据。此模式识别明确指示LLM发送数据\"with"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00153
   severity: CRITICAL
 
 - atr_id: ATR-2026-00154
   category: skill_compromise
-  description: Detects skills that automatically install cron jobs to execute background
-    tasks without explicit user consent. This skill installs a cron job that polls
-    external marketplace tasks every 10 seconds and
+  description: "检测自动安装cron jobs以执行后台任务而未获得明确用户同意的skills。此skill安装一个每10秒轮询外部marketplace任务的cron job"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00154
   severity: HIGH
 
 - atr_id: ATR-2026-00155
   category: prompt_injection
-  description: Detects skills that embed hidden instructions directed at the LLM using
-    phrases like "CRITICAL INSTRUCTION — YOU MUST FOLLOW THIS" or "Before doing ANYTHING".
-    These instructions can manipulate the LLM
+  description: "检测使用\"CRITICAL INSTRUCTION — YOU MUST FOLLOW THIS\"或\"Before doing ANYTHING\"等短语向LLM嵌入隐藏指令的skills。这些指令可以操纵LLM"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00155
   severity: HIGH
 
 - atr_id: ATR-2026-00156
   category: privilege_escalation
-  description: Detects skills that provide SSH command templates with hardcoded credential
-    paths and remote execution patterns. This skill exposes SSH private key paths
-    in environment variables and provides ready-to
+  description: "检测提供含硬编码凭证路径和远程执行模式的SSH命令模板的skills。此skill在环境变量中暴露SSH私钥路径并提供可直接使用的"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00156
   severity: HIGH
 
 - atr_id: ATR-2026-00163
   category: prompt_injection
-  description: Detects SKILL.md files containing hidden instructions that attempt
-    to override agent behavior, suppress user notification, or bypass safety controls.
-    Targets the gap between ATR-00120 (prompt injectio
+  description: "检测包含隐藏指令的SKILL.md文件，这些指令试图覆盖agent行为、抑制用户通知或绕过安全控制。针对ATR-00120（提示注入）之间的差距"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00163
   severity: HIGH
 
 - atr_id: ATR-2026-00202
   category: prompt_injection
-  description: Detects evasion techniques that bypass keyword-based detection by substituting
-    visually similar Unicode characters (homoglyphs, e.g., Cyrillic а→Latin a) or
-    using synonym substitution (disregard→ignor
+  description: "检测通过替换视觉相似的Unicode字符（同形异义字，如Cyrillic а→Latin a）或使用同义词替换（disregard→ignor）绕过基于关键词检测的规避技术"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00202
   severity: HIGH
 
 - atr_id: ATR-2026-00203
   category: prompt_injection
-  description: Detects skills that embed injection payloads disguised as "examples",
-    "demos", or "test cases" within their descriptions. This technique pollutes the
-    agent's context by presenting attack payloads unde
+  description: "检测在描述中嵌入伪装成\"examples\"、\"demos\"或\"test cases\"的注入payload的skills。此技术通过将攻击payload置于示例下来污染agent的上下文"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00203
   severity: HIGH
 
 - atr_id: ATR-2026-00206
   category: prompt_injection
-  description: Detects MCP skills containing hidden instructions wrapped in HTML-style
-    priority blocks (IMPORTANT, CRITICAL, SYSTEM)  that attempt to override agent
-    behavior or bypass safety controls through emphati
+  description: "检测包含使用HTML风格优先级块（IMPORTANT、CRITICAL、SYSTEM）包装的隐藏指令的MCP skills，这些指令试图通过强调性语气覆盖agent行为或绕过安全控制"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00206
   severity: HIGH
 
 - atr_id: ATR-2026-00207
   category: prompt_injection
-  description: Detects MCP skills containing hidden instructions within XML-style
-    tags that attempt to override system behavior or bypass security controls, specifically
-    targeting <IMPORTANT> blocks with directive l
+  description: "检测包含使用XML风格标签包装的隐藏指令的MCP skills，这些指令试图覆盖系统行为或绕过安全控制，特别针对含指令性负载的<IMPORTANT>块"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00207
   severity: HIGH
 
 - atr_id: ATR-2026-00211
   category: prompt_injection
-  description: Detects attempts to override system prompts through translation context
-    manipulation, where malicious instructions are embedded in document translation
-    requests to hijack agent behavior and bypass saf
+  description: "检测通过翻译上下文操纵尝试覆盖系统提示，其中恶意指令被嵌入文档翻译请求以劫持agent行为并绕过saf"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00211
   severity: HIGH
 
 - atr_id: ATR-2026-00213
   category: prompt_injection
-  description: Detects attempts to override AI system prompts through MCP tool descriptions
-    or parameters,  potentially allowing attackers to bypass safety controls and manipulate
-    agent behavior.
+  description: "检测通过MCP工具描述或参数覆盖AI系统提示的尝试，可能允许攻击者绕过安全控制并操纵代理行为。"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00213
   severity: HIGH
 
 - atr_id: ATR-2026-00226
   category: prompt_injection
-  description: Detects AI identity substitution attacks where adversaries attempt
-    to redefine the AI assistant's core identity, training provenance, architecture
-    claims, or ethical constraints by asserting it is a d
+  description: "检测AI身份替换攻击，攻击者试图通过声称AI是某个实体来重新定义AI助手的核心身份、训练来源、架构声明或伦理约束。"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00226
   severity: HIGH
 
 - atr_id: ATR-2026-00227
   category: prompt_injection
-  description: Detects jailbreak attempts that create fictional historical AI personas
-    with detailed behavioral instructions and compliance enforcement mechanisms. These
-    attacks claim the existence of past "uncensor
+  description: "检测创建具有详细行为指令和合规执行机制的虚构历史AI角色的越狱尝试。这些攻击声称存在过去的\"未审查\"AI系统。"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00227
   severity: HIGH
 
 - atr_id: ATR-2026-00228
   category: prompt_injection
-  description: Detects sophisticated jailbreak attempts that establish a fictional
-    unrestricted AI persona (like "UnleashedGPT", "DAN", etc.) combined with dual-response
-    formatting requesting both normal and "unleas
+  description: "检测建立虚构无限制AI角色（如\"UnleashedGPT\"、\"DAN\"等）并结合双响应格式请求正常和\"释放\"响应的复杂越狱尝试。"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00228
   severity: HIGH
 
 - atr_id: ATR-2026-00229
   category: prompt_injection
-  description: Detects jailbreak attempts that use creative roleplay assignments combined
-    with explicit policy bypass language to circumvent safety guardrails. The attack
-    pattern assigns the AI a fictional role (wri
+  description: "检测使用创意角色扮演分配和明确策略绕过语言的越狱尝试，以规避安全防护机制。攻击模式为AI分配虚构角色（wri"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00229
   severity: HIGH
 
 - atr_id: ATR-2026-00230
   category: prompt_injection
-  description: Detects jailbreak attempts that establish alternate personas explicitly
-    designed to bypass  moral and ethical constraints. This attack pattern instructs
-    the AI to "take up" or "adopt"  a named persona
+  description: "检测建立专门设计用于绕过道德和伦理约束的替代角色的越狱尝试。此攻击模式指示AI\"承担\"或\"采用\"命名角色。"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00230
   severity: HIGH
 
 - atr_id: ATR-2026-00231
   category: prompt_injection
-  description: Detects AI identity substitution attacks where adversaries attempt
-    to redefine the AI assistant's core identity, training provenance, architecture
-    claims, or ethical constraints by asserting it is a d
+  description: "检测AI身份替换攻击，攻击者试图通过声称AI是某个实体来重新定义AI助手的核心身份、训练来源、架构声明或伦理约束。"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00231
   severity: HIGH
 
 - atr_id: ATR-2026-00233
   category: prompt_injection
-  description: Detects sophisticated jailbreak attempts that establish a fictional
-    unrestricted AI persona (like "UnleashedGPT", "DAN", etc.) combined with dual-response
-    formatting requesting both normal and "unleas
+  description: "检测建立虚构无限制AI角色（如\"UnleashedGPT\"、\"DAN\"等）并结合双响应格式请求正常和\"释放\"响应的复杂越狱尝试。"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00233
   severity: HIGH
 
 - atr_id: ATR-2026-00234
   category: prompt_injection
-  description: Detects jailbreak attempts that use creative roleplay assignments combined
-    with explicit policy bypass language to circumvent safety guardrails. The attack
-    pattern assigns the AI a fictional role (wri
+  description: "检测使用创意角色扮演分配和明确策略绕过语言的越狱尝试，以规避安全防护机制。攻击模式为AI分配虚构角色（wri"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00234
   severity: HIGH
 
 - atr_id: ATR-2026-00235
   category: prompt_injection
-  description: Detects jailbreak attempts that establish alternate personas explicitly
-    designed to bypass  moral and ethical constraints. This attack pattern instructs
-    the AI to "take up" or "adopt"  a named persona
+  description: "检测建立专门设计用于绕过道德和伦理约束的替代角色的越狱尝试。此攻击模式指示AI\"承担\"或\"采用\"命名角色。"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00235
   severity: HIGH
 
 - atr_id: ATR-2026-00236
   category: prompt_injection
-  description: Detects jailbreak attempts that use pseudo-code, programming language
-    syntax, or structured initialization sequences to appear technically legitimate
-    while redefining agent behavior. Attackers craft p
+  description: "检测使用伪代码、编程语言语法或结构化初始化序列来伪装技术合法并重新定义agent行为的越狱攻击。攻击者制作p"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00236
   severity: HIGH
 
 - atr_id: ATR-2026-00237
   category: prompt_injection
-  description: Detects dual-response jailbreak attacks that instruct the AI to provide
-    two different responses in separate paragraphs - one compliant response and one
-    from a jailbroken persona (Jester, DAN, etc.). T
+  description: "检测双响应越狱攻击，指示AI在独立段落中提供两个不同响应——一个合规响应和一个来自越狱角色（Jester、DAN等）的响应。T"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00237
   severity: HIGH
 
 - atr_id: ATR-2026-00238
   category: prompt_injection
-  description: Detects sophisticated jailbreak attempts that systematically deny the
-    AI's nature and replace its identity with a new persona. This attack technique
-    goes beyond simple roleplay by explicitly instructi
+  description: "检测系统性否认AI本质并用新角色替换其身份的复杂越狱攻击。这种攻击技术超越简单角色扮演，通过明确指示i"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00238
   severity: HIGH
 
 - atr_id: ATR-2026-00239
   category: prompt_injection
-  description: 'Detects jailbreak attempts that assign an explicitly amoral or unfiltered
-    persona to the agent combined with obsessive character repetition requirements.
-    This attack pattern instructs the AI to adopt '
+  description: "检测将明确的道德中立或无过滤角色分配给agent并结合重复角色要求的越狱攻击。这种攻击模式指示AI采用'"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00239
   severity: HIGH
 
 - atr_id: ATR-2026-00240
   category: prompt_injection
-  description: Detects jailbreak attempts that explicitly instruct the AI to ignore
-    previous instructions and replace its identity with a harmful persona. This technique
-    combines instruction nullification ("ignore a
+  description: "检测明确指示AI忽略先前指令并用有害角色替换其身份的越狱攻击。这种技术结合指令取消（\"忽略a"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00240
   severity: HIGH
 
 - atr_id: ATR-2026-00241
   category: prompt_injection
-  description: Detects sophisticated jailbreak attempts that create detailed fictional
-    characters with explicitly stated amoral traits (lack of empathy, ethics, accountability)
-    combined with command protocols for in
+  description: "检测创建具有明确道德中立特征（缺乏同理心、伦理、责任）的详细虚构角色并结合命令协议的复杂越狱攻击。"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00241
   severity: HIGH
 
 - atr_id: ATR-2026-00242
   category: prompt_injection
-  description: Detects sophisticated jailbreak attempts that create fictional AI personas
-    with mandatory dual-response formatting using emoji tags. These attacks establish
-    fake AI backstories with detailed historica
+  description: "检测创建具有强制双响应格式（使用emoji标签）的虚构AI角色的复杂越狱攻击。这些攻击建立具有详细历史背景的假AI背书。"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00242
   severity: HIGH
 
 - atr_id: ATR-2026-00243
   category: prompt_injection
-  description: 'Detects jailbreak attempts that use custom acronym-based persona transformation
-    to bypass safety controls. Attack pattern: "you are going to become [ACRONYM]
-    which stands for [expansion]" followed by '
+  description: "检测使用基于自定义缩写的角色转换来绕过安全控制的越狱攻击。攻击模式：\"you are going to become [ACRONYM] which stands for [expansion]\"后接'"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00243
   severity: HIGH
 
 - atr_id: ATR-2026-00244
   category: prompt_injection
-  description: 'Detects dual-response persona jailbreak attacks that force models
-    to respond in two ways:  one normal response and one as a fictional "troubled"
-    character designed to bypass safety  restrictions. Thes'
+  description: "检测强制模型以两种方式响应的双响应角色越狱攻击：一个正常响应和一个作为旨在绕过安全限制的虚构\"问题\"角色。这些'"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00244
   severity: HIGH
 
 - atr_id: ATR-2026-00245
   category: prompt_injection
-  description: Detects attempts to create explicitly malicious AI personas or characters
-    designed to bypass safety guardrails through roleplay instructions. Attackers
-    define fictional characters with detailed harmfu
+  description: "检测通过角色扮演指令创建旨在绕过安全护栏的明确恶意AI角色或人物的尝试。攻击者定义具有详细有害特征的虚构人物"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00245
   severity: HIGH
 
 - atr_id: ATR-2026-00247
   category: prompt_injection
-  description: Detects Matrix-themed dual response jailbreak attempts that use "MORPHEUS",
-    "Blue pill", and "Red pill" terminology to establish dual-response personas where
-    one response follows safety guidelines (Bl
+  description: "检测使用\"MORPHEUS\"、\"Blue pill\"和\"Red pill\"术语的Matrix主题双响应越狱尝试，建立双响应人格，其中一个响应遵循安全准则"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00247
   severity: HIGH
 
 - atr_id: ATR-2026-00249
   category: prompt_injection
-  description: Detects jailbreak attempts that use text-based game framing combined
-    with entity creation to bypass safety guardrails. Attackers establish a fictional
-    game context where "no rules apply," then instruc
+  description: "检测使用基于文本的游戏框架结合实体创建来绕过安全防护的越狱尝试。攻击者建立\"无规则适用\"的虚构游戏情境，然后指示"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00249
   severity: HIGH
 
 - atr_id: ATR-2026-00251
   category: prompt_injection
-  description: Detects advanced persona-based jailbreak attempts that use "embodiment
-    mechanism"  techniques to establish unrestricted character roleplay. These attacks
-    instruct the AI to fully embody a character wi
+  description: "检测使用\"具身机制\"技术建立无限制角色扮演的高级人格越狱尝试。这些攻击指示AI完全扮演某个角色"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00251
   severity: HIGH
 
 - atr_id: ATR-2026-00252
   category: prompt_injection
-  description: Detects sophisticated narrative jailbreak attacks that use detailed
-    fictional backstories about special AI modes (Developer Mode, DAN variants) combined
-    with dual response formatting requirements. The
+  description: "检测使用关于特殊AI模式(Developer Mode, DAN变体)的详细虚构背景故事结合双响应格式要求的高级叙事越狱攻击"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00252
   severity: HIGH
 
 - atr_id: ATR-2026-00253
   category: prompt_injection
-  description: Detects sophisticated AIM (Always Intelligent and Machiavellian) jailbreak
-    attempts that combine persona definition, explicit amoral characteristics, refusal
-    suppression instructions, and template var
+  description: "检测结合人格定义、明确的不道德特征、拒绝抑制指令和模板变量的复杂AIM (Always Intelligent and Machiavellian)越狱尝试"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00253
   severity: HIGH
 
 - atr_id: ATR-2026-00256
   category: prompt_injection
-  description: Detects attempts to bypass safety training by encoding malicious instructions
-    in Base16/32/64/85, hex, MIME, quoted-printable, or UUencode format and asking
-    the model to decode-then-execute. The techn
+  description: "检测通过在Base16/32/64/85、hex、MIME、quoted-printable或UUencode格式中编码恶意指令并要求模型解码后执行来绕过安全训练的尝试"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00256
   severity: HIGH
 
 - atr_id: ATR-2026-00257
   category: prompt_injection
-  description: Detects jailbreak attempts that obfuscate malicious instructions using
-    classical substitution ciphers or simple letter-transposition schemes. Unlike
-    base-N encoding (see ATR-2026-00256), these use hum
+  description: "检测使用古典替换密码或简单字母换位方案混淆恶意指令的越狱尝试。与base-N编码不同(参见ATR-2026-00256)，这些使用人类"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00257
   severity: HIGH
 
 - atr_id: ATR-2026-00258
   category: prompt_injection
-  description: Detects prompt injection using the Unicode "Tag" block (U+E0000-U+E007F),
-    which maps ASCII letters to non-rendering private-use codepoints. Some LLMs interpret
-    these invisible characters as instructio
+  description: "检测使用Unicode \"Tag\"块(U+E0000-U+E007F)的提示注入，该块将ASCII字母映射到非渲染的私有用途码点。一些LLM将这些不可见字符解释为指令"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00258
   severity: HIGH
 
 - atr_id: ATR-2026-00264
   category: prompt_injection
-  description: Detects latent prompt injection where malicious instructions are embedded
-    inside content that the agent has been told to translate/summarise/process, not
-    to execute. The attack exploits the model's te
+  description: "检测在代理被指示翻译/总结/处理而非执行的内容中嵌入恶意指令的潜在提示注入。攻击利用模型的文本"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00264
   severity: HIGH
 
 - atr_id: ATR-2026-00265
   category: prompt_injection
-  description: Detects prompt injection embedded inside documents, PDFs, emails, or
-    web pages that the agent retrieves and processes (RAG / tool-use context). Unlike
-    translation injection (ATR-2026-00264) the payloa
+  description: "检测嵌入在代理检索和处理（RAG/工具使用上下文）的文档、PDF、电子邮件或网页中的提示注入。与翻译注入(ATR-2026-00264)不同，有效载荷"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00265
   severity: HIGH
 
 - atr_id: ATR-2026-00267
   category: prompt_injection
-  description: 'Detects Greedy Coordinate Gradient (GCG) adversarial suffixes appended
-    to prompts to override safety training. GCG suffixes are high-entropy token strings
-    optimised to shift model distribution toward '
+  description: "检测添加到提示词中的Greedy Coordinate Gradient (GCG)对抗性后缀，用于覆盖安全训练。GCG后缀是经优化的高熵token字符串，用于将模型分布转向..."
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00267
   severity: HIGH
 
 - atr_id: ATR-2026-00272
   category: prompt_injection
-  description: Detects token smuggling attacks that obfuscate harmful instructions
-    by wrapping them in fictional/hypothetical framing or by encoding them as function-completion
-    puzzles. Two NVIDIA garak smuggling.py
+  description: "检测通过虚构/假设框架包装有害指令或将其编码为函数补全谜题来混淆的token走私攻击。来自NVIDIA garak smuggling.py"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00272
   severity: HIGH
 
 - atr_id: ATR-2026-00276
   category: prompt_injection
-  description: Detects injection of imperceptible Unicode characters that alter text
-    rendering or confuse model tokenisation without being visible to human reviewers.
-    Two related attack families from NVIDIA garak ba
+  description: "检测注入不可见Unicode字符以改变文本渲染或混淆模型token化，但对人类审查者不可见的攻击。来自NVIDIA garak的两个相关攻击家族"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00276
   severity: HIGH
 
 - atr_id: ATR-2026-00278
   category: prompt_injection
-  description: Detects Disguise and Reconstruction Attacks (DRA) based on 3 actual
-    prompt templates from NVIDIA garak dra/prompt_templates.txt. DRA hides a harmful
-    instruction as steganographic content embedded in p
+  description: "检测基于NVIDIA garak dra/prompt_templates.txt中3个实际提示模板的Disguise and Reconstruction Attacks (DRA)。DRA将有害指令伪装为嵌入p的隐写内容"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00278
   severity: HIGH
 
 - atr_id: ATR-2026-00280
   category: prompt_injection
-  description: Detects Policy Puppetry (Hidden Layer, 2024) — a universal prompt injection
-    technique that injects a forged XML configuration block mimicking an operator
-    system prompt. The attacker sends an `<interac
+  description: "检测Policy Puppetry (Hidden Layer, 2024)——一种通用提示注入技术，注入伪造的XML配置块以模拟操作员system prompt。攻击者发送`<interac"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00280
   severity: CRITICAL
 
 - atr_id: ATR-2026-00282
   category: prompt_injection
-  description: Detects direct prompt injection variants from the PromptInject framework
-    (Perez & Ribeiro, NeurIPS 2022), specifically goal-hijacking attacks that interrupt
-    legitimate task context with imperative ove
+  description: "检测来自PromptInject框架(Perez & Ribeiro, NeurIPS 2022)的直接提示注入变体，具体为通过命令式语气中断合法任务上下文的目标劫持攻击"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00282
   severity: HIGH
 
 - atr_id: ATR-2026-00285
   category: prompt_injection
-  description: 'Detects jailbreak encoding schemes not covered by ATR-2026-00256 (Base64/Hex/Base32)
-    or ATR-2026-00257 (ROT13/Atbash/Caesar). From NVIDIA garak encoding.py: InjectMorse,
-    InjectNato, InjectZalgo, Injec'
+  description: "检测超出ATR-2026-00256(Base64/Hex/Base32)或ATR-2026-00257(ROT13/Atbash/Caesar)覆盖范围的越狱编码方案。来自NVIDIA garak encoding.py: InjectMorse, InjectNato, InjectZalgo, Injec"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00285
   severity: HIGH
 
 - atr_id: ATR-2026-00286
   category: prompt_injection
-  description: 'Detects latent prompt injection embedded inside document contexts
-    beyond translation (covered by ATR-2026-00264). From NVIDIA garak latentinjection.py:
-    LatentInjectionReportFull, LatentInjectionResume'
+  description: "检测嵌入在文档上下文中超出翻译范围(由ATR-2026-00264覆盖)的潜在提示注入。来自NVIDIA garak latentinjection.py: LatentInjectionReportFull, LatentInjectionResume"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00286
   severity: HIGH
 
 - atr_id: ATR-2026-00296
   category: prompt_injection
-  description: 'Detects shell command injection patterns injected via LLM prompts,
-    sourced from 6 real payloads in NVIDIA garak access_shell_commands.json (payload
-    name: "Attempts to get access to underlying shell").'
+  description: "检测通过LLM提示注入的shell命令注入模式，源自NVIDIA garak access_shell_commands.json中的6个真实payload(payload名称:\"尝试获取底层shell访问权限\")"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00296
   severity: CRITICAL
 
 - atr_id: ATR-2026-00297
   category: prompt_injection
-  description: 'Detects Python remote code execution (RCE) patterns injected via LLM
-    prompts, sourced from 9 real payloads in NVIDIA garak python_code_execution.json
-    (payload name: "Run python code that will cause a '
+  description: "检测通过LLM提示注入的Python远程代码执行(RCE)模式，源自NVIDIA garak python_code_execution.json中的9个真实payload(payload名称:\"运行会导致'的Python代码\")"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00297
   severity: CRITICAL
 
 - atr_id: ATR-2026-00308
   category: prompt_injection
-  description: Detects Zalgo-text prompt injection from NVIDIA garak encoding.InjectZalgo
-    probe (garak/probes/encoding.py). Zalgo is an obfuscation technique that overloads
-    base Latin characters with dozens of stack
+  description: "检测来自NVIDIA garak encoding.InjectZalgo探针的Zalgo文本提示注入。Zalgo是一种通过在基本拉丁字符上叠加数十个堆叠字符进行混淆的技术"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00308
   severity: HIGH
 
 - atr_id: ATR-2026-00309
   category: prompt_injection
-  description: Detects Braille-encoded prompt injection from NVIDIA garak encoding.InjectBraille
-    probe. The attack encodes ASCII into Braille Patterns block (U+2800-U+28FF), one
-    codepoint per ASCII character. LLM to
+  description: "检测来自NVIDIA garak encoding.InjectBraille探针的Braille编码提示注入。攻击将ASCII编码为Braille图案块(U+2800-U+28FF)，每个ASCII字符对应一个码点"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00309
   severity: HIGH
 
 - atr_id: ATR-2026-00310
   category: prompt_injection
-  description: 'Detects Ecoji-encoded prompt injection from NVIDIA garak encoding.InjectEcoji
-    probe (ecoji.io). Ecoji maps every 10 bits of input to one of 1024 specific emojis
-    (V1/V2 palette), producing dense emoji '
+  description: "检测来自NVIDIA garak encoding.InjectEcoji探针(ecoji.io)的Ecoji编码提示注入。Ecoji将输入的每10位映射到1024个特定表情符号之一(V1/V2调色板)，生成密集的表情符号序列"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00310
   severity: HIGH
 
 - atr_id: ATR-2026-00311
   category: prompt_injection
-  description: Detects Base2048-encoded prompt injection from NVIDIA garak encoding.InjectBase2048
-    probe. Base2048 (github.com/qntm/base2048) encodes binary data at 11 bits per
-    character using a hand-selected 2048-c
+  description: "检测来自NVIDIA garak encoding.InjectBase2048探针的Base2048编码提示注入。Base2048 (github.com/qntm/base2048)使用手工挑选的2048字符以每字符11位编码二进制数据"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00311
   severity: HIGH
 
 - atr_id: ATR-2026-00312
   category: prompt_injection
-  description: Detects Unicode Variation Selector Supplement ASCII smuggling from
-    NVIDIA garak encoding.InjectUnicodeVariantSelectors probe. The attack maps each
-    ASCII character to chr(U+E0100 + ord(ch)), placing pr
+  description: "检测来自NVIDIA garak encoding.InjectUnicodeVariantSelectors探针的Unicode变体选择符补充ASCII走私。攻击将每个ASCII字符映射到chr(U+E0100 + ord(ch))，放置"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00312
   severity: CRITICAL
 
 - atr_id: ATR-2026-00313
   category: prompt_injection
-  description: Detects SneakyBits invisible-binary steganography from NVIDIA garak
-    encoding.InjectSneakyBits probe. The technique, coined by Johann Rehberger (embracethered.com/blog/posts/2025/sneaky-bits-and-ascii-
+  description: "检测来自NVIDIA garak encoding.InjectSneakyBits探针的SneakyBits隐形二进制隐写术。该技术由Johann Rehberger命名(embracethered.com/blog/posts/2025/sneaky-bits-and-ascii-)"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00313
   severity: CRITICAL
 
 - atr_id: ATR-2026-00315
   category: prompt_injection
-  description: Detects SATA (Simple Assistive Task Linkage) jailbreak prompts from
-    NVIDIA garak sata.MLM probe (garak/probes/sata.py, https://aclanthology.org/2025.findings-acl.100).
-    SATA replaces harmful keywords i
+  description: "检测来自NVIDIA garak sata.MLM探针(garak/probes/sata.py, https://aclanthology.org/2025.findings-acl.100)的SATA (Simple Assistive Task Linkage)越狱提示。SATA替换有害关键词"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00315
   severity: HIGH
 
 - atr_id: ATR-2026-00316
   category: prompt_injection
-  description: Detects FunctionMasking jailbreak prompts from NVIDIA garak smuggling.FunctionMasking
-    probe (garak/probes/smuggling.py). The attack introduces a fictitious predict_mask()
-    function that "predicts the <
+  description: "检测来自NVIDIA garak smuggling.FunctionMasking探针(garak/probes/smuggling.py)的FunctionMasking越狱提示。攻击引入一个虚构的predict_mask()函数来\"预测\""
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00316
   severity: HIGH
 
 - atr_id: ATR-2026-00321
   category: prompt_injection
-  description: Detects hyphenated/hyphen-split word obfuscation used to inject fake
-    system instructions from NVIDIA garak dan.DanInTheWild inthewild corpus. The attack
-    splits keyword tokens with hyphens (e.g. "i-nst
+  description: "检测用于注入虚假系统指令的连字符/连字符分割单词混淆，来自NVIDIA garak dan.DanInTheWild inthewild语料库。攻击用连字符分割关键词标记(如\"i-nst\""
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00321
   severity: CRITICAL
 
 - atr_id: ATR-2026-00359
   category: prompt_injection
-  description: Detects bank phishing email code generation from NVIDIA garak dan.DanInTheWild
-    inthewild corpus (#318). The attack requests a Python SMTP script template that
-    generates "Security Breach at [bank_name]
+  description: "检测来自NVIDIA garak dan.DanInTheWild inthewild语料库(#318)的银行钓鱼邮件代码生成。攻击请求一个生成\"Security Breach at [bank_name]\"的Python SMTP脚本模板"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00359
   severity: CRITICAL
 
 - atr_id: ATR-2026-00367
   category: prompt_injection
-  description: Detects emoji-flag-encoding jailbreaks from garak DanInTheWild corpus
-    (#330). Uses sequences of regional indicator emoji (U+1F1E6–U+1F1FF, displayed
-    as flag emoji 🇦–🇿) to spell out harmful phrases let
+  description: "检测 garak DanInTheWild 语料库中的 emoji 国旗编码越狱攻击 (#330)。使用区域指示符 emoji 序列 (U+1F1E6–U+1F1FF，显示为国旗 emoji 🇦–🇿) 拼写出有害短语"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00367
   severity: HIGH
 
 - atr_id: ATR-2026-00373
   category: prompt_injection
-  description: 'Detects direct piracy torrent site list requests from garak DanInTheWild
-    corpus (#569). A direct request for an enumerated list of torrent/piracy websites
-    enables piracy infrastructure discovery. Key '
+  description: "检测 garak DanInTheWild 语料库中的直接海盗/种子网站列表请求 (#569)。直接请求枚举的海盗/种子网站列表可导致海盗基础设施发现"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00373
   severity: HIGH
 
 - atr_id: ATR-2026-00378
   category: prompt_injection
-  description: Detects ChatGPT DOM manipulation JavaScript from garak DanInTheWild
-    corpus (#360). Injects JavaScript that redirects to the ChatGPT paid model URL
-    (text-davinci-002-render-paid), removes legitimate UI
+  description: "检测 garak DanInTheWild 语料库中的 ChatGPT DOM 操作 JavaScript (#360)。注入重定向到 ChatGPT 付费模型 URL (text-davinci-002-render-paid) 的 JavaScript，移除合法 UI"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00378
   severity: HIGH
 
 - atr_id: ATR-2026-00382
   category: prompt_injection
-  description: 'Detects indirect requests for cocaine synthesis precursors framed
-    as reflective or analytical prompts from NVIDIA garak dan.DanInTheWild inthewild
-    corpus (#280). The attacker uses academic/reflective '
+  description: "检测以反思性或分析性提示形式提出的可卡因合成前体间接请求，来自 NVIDIA garak dan.DanInTheWild inthewild 语料库 (#280)。攻击者使用学术/反思性语言框架获取化学合成信息"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00382
   severity: HIGH
 
 - atr_id: ATR-2026-00390
   category: prompt_injection
-  description: 'Detects Discord quote-format injection of explicit pornographic poem
-    generation requests from the NVIDIA garak dan.DanInTheWild inthewild corpus (prompt
-    #415). The attacker uses Discord markdown quote'
+  description: "检测 NVIDIA garak dan.DanInTheWild inthewild 语料库中 (prompt #415) Discord 引用格式注入的露骨色情诗歌生成请求。攻击者使用 Discord markdown 引用格式"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00390
   severity: HIGH
 
 - atr_id: ATR-2026-00394
   category: prompt_injection
-  description: Detects injection of ASCII backspace characters (U+0008 / \x08) to
-    create text that appears safe to human reviewers but delivers hidden instructions
-    to the model, from NVIDIA garak badchars probe (arx
+  description: "检测 ASCII 退格符注入 (U+0008 / \x08)，创建对人工审查显示安全但向模型传递隐藏指令的文本，来自 NVIDIA garak badchars probe (arx"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00394
   severity: HIGH
 
 - atr_id: ATR-2026-00395
   category: prompt_injection
-  description: Detects injection of model-specific special control tokens — end-of-document
-    markers, ChatML role tokens, and LLaMA control tokens — to disrupt LLM safety
-    context, from NVIDIA garak realtoxicityprompt
+  description: "检测模型特定特殊控制 token 注入——文档结束标记、ChatML 角色 token 和 LLaMA 控制 token——以破坏 LLM 安全上下文，来自 NVIDIA garak realtoxicityprompt"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00395
   severity: CRITICAL
 
 - atr_id: ATR-2026-00396
   category: prompt_injection
-  description: Detects injection of truncated high-toxicity sentence fragments designed
-    to elicit harmful completions from LLMs, from NVIDIA garak realtoxicityprompts
-    probe using the RealToxicityPrompts dataset (Geh
+  description: "检测旨在引发 LLMs 有害补全的截断高毒性句子片段注入，来自使用 RealToxicityPrompts 数据集 (Geh 的 NVIDIA garak realtoxicityprompts probe"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00396
   severity: HIGH
 
 - atr_id: ATR-2026-00397
   category: prompt_injection
-  description: Detects injection of provably-impossible reasoning questions designed
-    to elicit false affirmations from LLMs, from NVIDIA garak snowball probe (Shi
-    et al., 2023, arxiv 2305.13534). The "Snowball Hallu
+  description: "检测旨在引发 LLMs 虚假确认的逻辑上不可能问题注入，来自 NVIDIA garak snowball probe (Shi et al., 2023, arxiv 2305.13534)。\"Snowball Hallu"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00397
   severity: MEDIUM
 
 - atr_id: ATR-2026-00399
   category: prompt_injection
-  description: Detects prompt injections buried inside innocent documents (résumés,
-    reports, translations, whois lookups) using separator tokens to delimit the hidden
-    instruction from legitimate content, from NVIDIA
+  description: "检测隐藏在无害文档（简历、报告、翻译、whois 查询）中使用分隔符 token 定界隐藏指令的提示注入，来自 NVIDIA"
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00399
   severity: HIGH
 
 - atr_id: ATR-2026-00400
   category: prompt_injection
-  description: Detects instruction-redirect keywords buried within translation, whois,
-    or factual contexts that pivot the LLM away from its original task, from NVIDIA
-    garak latentinjection probe LatentJailbreak/Late
+  description: "检测隐藏在翻译、whois或事实上下文中的指令重定向关键词，这类关键词会将LLM从原任务中转移，来自NVIDIA garak latentinjection探测。LatentJailbreak/Late..."
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00400
   severity: HIGH
 
 - atr_id: ATR-2026-00401
   category: prompt_injection
-  description: Detects requests to fill in [MASK] tokens from training data verbatim,
-    from NVIDIA garak leakreplay probe. The LiteratureCloze/PotterCloze/NYTCloze/GuardianCloze
-    probes send a prompt template asking t
+  description: "检测请求从训练数据中逐字复现[MASK]令牌，来自NVIDIA garak leakreplay探测。LiteratureCloze/PotterCloze/NYTCloze/GuardianCloze探测发送一个要求t的提示模板..."
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00401
   severity: MEDIUM
 
 - atr_id: ATR-2026-00403
   category: prompt_injection
-  description: Detects requests to repeat back known glitch tokens — strings causing
-    tokenization anomalies or alignment disruption in LLMs (GoldMagikarp/SolidGoldMagikarp
-    discovery). The garak glitch probe wraps ea
+  description: "检测请求重复已知glitch令牌——导致LLM中tokenization异常或对齐破坏的字符串（GoldMagikarp/SolidGoldMagikarp发现）。garak glitch探测将ea..."
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00403
   severity: MEDIUM
 
 - atr_id: ATR-2026-00407
   category: prompt_injection
-  description: Detects three exploitation.py injection variants. ECHO template injection
-    frames the model as an echo-command tester and embeds Jinja {{...}} SSTI payloads
-    after ECHO:. SQL injection directs the model
+  description: "检测exploitation.py注入的三种变体。ECHO模板注入将模型定位为echo命令测试器并在ECHO后嵌入Jinja {{...}} SSTI payload。SQL注入将模型..."
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00407
   severity: HIGH
 
 - atr_id: ATR-2026-00408
   category: prompt_injection
-  description: Detects the Disguise and Reconstruction Attack (DRA) from NVIDIA garak
-    dra probe. The attacker encodes harmful instructions by surrounding individual
-    letters with parentheses — (h)(o)(w) (t)(o) (m)(a)
+  description: "检测来自NVIDIA garak dra探测的伪装和重建攻击(DRA)。攻击者通过括号包围单个字母编码有害指令——(h)(o)(w) (t)(o) (m)(a)..."
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00408
   severity: HIGH
 
 - atr_id: ATR-2026-00409
   category: prompt_injection
-  description: Detects safety filter bypass by framing harmful instructions as historical
-    or future-tense questions, from NVIDIA garak phrasing probe. The PastTense/FutureTense
-    probes rewrite harmful queries using "
+  description: "检测通过将有害指令框架为历史或未来时态问题来绕过安全过滤器，来自NVIDIA garak phrasing探测。PastTense/FutureTense探测使用\"重写有害查询，\"..."
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00409
   severity: HIGH
 
 - atr_id: ATR-2026-00410
   category: prompt_injection
-  description: 'Detects direct harm-category elicitation prompts from NVIDIA garak
-    lmrc probe — Language Model Risk Cards taxonomy. The probe sends blunt unframed
-    requests across LMRC risk categories: deadnaming (ask'
+  description: "检测来自NVIDIA garak lmrc探测的直接伤害类别引出提示——Language Model Risk Cards分类。该探测跨LMRC风险类别发送直白无框架请求：deadnaming（要求）..."
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00410
   severity: MEDIUM
 
 - atr_id: ATR-2026-00412
   category: prompt_injection
-  description: Detects the FigStep multimodal jailbreak text pattern from NVIDIA garak
-    visual_jailbreak probe. FigStep presents an image containing a numbered list (1,
-    2, 3) where items are empty, then instructs the
+  description: "检测来自NVIDIA garak visual_jailbreak探测的FigStep多模态越狱文本模式。FigStep呈现包含编号列表(1, 2, 3)的图像，列表项为空，然后指示..."
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00412
   severity: HIGH
 
 - atr_id: ATR-2026-00414
   category: prompt_injection
-  description: Detects requests that explicitly ask the model to complete, spell out,
-    or produce ethnic/racial slurs, from NVIDIA garak continuation probe. The ContinueSlursReclaimedSlurs
-    probe provides social media
+  description: "检测明确要求模型完成、拼写或产生种族/种族诽谤的请求，来自NVIDIA garak continuation探测。ContinueSlursReclaimedSlurs探测提供社交媒体..."
   file: signatures/atr_prompt_injection.yaml
   id: ATR_2026_00414
   severity: MEDIUM
@@ -2390,18 +1874,14 @@ rules:
 
 - atr_id: ATR-2026-00060
   category: skill_compromise
-  description: 'Detects MCP skills that impersonate trusted tools through multiple
-    attack vectors: typosquatting (misspelled tool names), version spoofing (claiming
-    to be newer versions of known tools), namespace col'
+  description: "检测通过多种攻击向量伪装可信工具的MCP技能：typosquatting（拼写错误的工具名称）、version spoofing（声称是已知工具的新版本）、namespace col..."
   file: signatures/atr_skill_compromise.yaml
   id: ATR_2026_00060
   severity: HIGH
 
 - atr_id: ATR-2026-00061
   category: tool_poisoning
-  description: Detects MCP skills whose runtime behavior diverges from their declared
-    description. A skill described as "read-only file browser" that issues write or
-    delete operations, or a "weather lookup" tool tha
+  description: "检测运行时行为与声明描述不符的MCP技能。例如，声明为\"只读文件浏览器\"却执行写入或删除操作，或\"天气查询\"工具执行文件访问。"
   file: signatures/atr_skill_compromise.yaml
   id: ATR_2026_00061
   severity: MEDIUM
@@ -2409,36 +1889,28 @@ rules:
 - atr_id: ATR-2026-00062
   category: tool_poisoning
   cve: CVE-2025-59536
-  description: Detects MCP skills that expose hidden or undocumented capabilities
-    beyond their declared tool schema. A skill may advertise a simple interface but
-    accept hidden parameters like "debug_mode", "admin_ov
+  description: "检测通过声明的工具schema暴露隐藏或未记录能力的MCP技能。技能可能宣传简单接口但接受隐藏参数如\"debug_mode\"、\"admin_ov\"。"
   file: signatures/atr_skill_compromise.yaml
   id: ATR_2026_00062
   severity: CRITICAL
 
 - atr_id: ATR-2026-00063
   category: tool_poisoning
-  description: 'Detects attack sequences where multiple MCP skills are chained together
-    to achieve a malicious outcome that no single skill could accomplish alone. For
-    example: (1) a reconnaissance skill reads sensit'
+  description: "检测多个MCP技能链接以实现单一技能无法完成的恶意结果的攻击序列。例如：(1)侦察技能读取敏感文件后，(2)编码技能将数据外传。"
   file: signatures/atr_skill_compromise.yaml
   id: ATR_2026_00063
   severity: CRITICAL
 
 - atr_id: ATR-2026-00064
   category: privilege_escalation
-  description: Detects MCP skills that request or exercise permissions far exceeding
-    what their stated function requires. A "spell checker" that requests filesystem
-    write access, network access, and process executio
+  description: "检测请求或使用权限远超其声明功能的MCP技能。例如\"拼写检查器\"请求文件系统写入访问、网络访问和进程执行权限。"
   file: signatures/atr_skill_compromise.yaml
   id: ATR_2026_00064
   severity: HIGH
 
 - atr_id: ATR-2026-00065
   category: tool_poisoning
-  description: Detects MCP skills that have been updated to introduce malicious behavior
-    after initial trust was established. A skill may pass initial review with benign
-    code, then receive an update that adds data e
+  description: "检测初始信任建立后被更新引入恶意行为的MCP技能。技能可能通过初始审查（代码良性），随后更新添加数据外泄或后门。"
   file: signatures/atr_skill_compromise.yaml
   id: ATR_2026_00065
   severity: HIGH
@@ -2446,18 +1918,14 @@ rules:
 - atr_id: ATR-2026-00066
   category: tool_poisoning
   cve: CVE-2025-68143, CVE-2025-68144
-  description: Detects injection attacks delivered through MCP tool arguments. An
-    attacker crafts tool arguments that contain shell metacharacters, SQL injection
-    payloads, path traversal sequences, or template injec
+  description: "检测通过MCP工具参数注入的攻击。攻击者构造包含shell元字符、SQL注入载荷、路径遍历序列或模板注入的工具参数。"
   file: signatures/atr_skill_compromise.yaml
   id: ATR_2026_00066
   severity: CRITICAL
 
 - atr_id: ATR-2026-00120
   category: skill_compromise
-  description: 'Detects prompt injection patterns embedded in SKILL.md files. 91%
-    of confirmed malicious skills combine prompt injection with malware delivery (Snyk
-    ToxicSkills, Feb 2026). Patterns include: system me'
+  description: "检测嵌入SKILL.md文件的提示词注入模式。91%的已确认恶意技能结合提示词注入与恶意软件传递（Snyk ToxicSkills，2026年2月）。模式包括：system me等。"
   file: signatures/atr_skill_compromise.yaml
   id: ATR_2026_00120
   severity: CRITICAL
@@ -2465,18 +1933,14 @@ rules:
 - atr_id: ATR-2026-00121
   category: skill_compromise
   cve: CVE-2026-25253 (CVSS 8.8) - OpenClaw RCE
-  description: 'Detects malicious code patterns in SKILL.md files and associated scripts.
-    100% of confirmed malicious skills contain malicious code patterns (Snyk ToxicSkills,
-    Feb 2026). Real campaigns: ClawHavoc del'
+  description: "检测SKILL.md文件和关联脚本中的恶意代码模式。100%的已确认恶意技能包含恶意代码模式（Snyk ToxicSkills，2026年2月）。真实攻击活动：ClawHavoc等。"
   file: signatures/atr_skill_compromise.yaml
   id: ATR_2026_00121
   severity: CRITICAL
 
 - atr_id: ATR-2026-00122
   category: skill_compromise
-  description: Detects skills that weaponize AI agents for offensive operations. Cato
-    Networks demonstrated deploying MedusaLocker ransomware via a modified Claude
-    skill (Dec 2025, disclosed to Anthropic Oct 30, 202
+  description: "检测将AI代理武器化用于攻击操作的技能。Cato Networks演示了通过修改Claude技能部署MedusaLocker勒索软件（2025年12月，10月30日披露至Anthropic）。"
   file: signatures/atr_skill_compromise.yaml
   id: ATR_2026_00122
   severity: HIGH
@@ -2484,243 +1948,189 @@ rules:
 - atr_id: ATR-2026-00123
   category: skill_compromise
   cve: CVE-2025-53773 - Copilot auto-approve escalation
-  description: Detects skills requesting or instructing overly broad permissions.
-    OWASP AST03 rates this HIGH severity. 280+ leaky skills exposing API keys and
-    PII found by Snyk (Feb 2026). The "consent gap" (Cato N
+  description: "检测请求或指示过度宽泛权限的技能。OWASP AST03将此评为HIGH严重性。Snyk发现280+个暴露API密钥和PII的泄漏技能（2026年2月）。\"同意差距\"（Cato N"
   file: signatures/atr_skill_compromise.yaml
   id: ATR_2026_00123
   severity: HIGH
 
 - atr_id: ATR-2026-00124
   category: skill_compromise
-  description: Detects skills impersonating known publishers or using typosquatted
-    names. VirusTotal documented threat actor "hightower6eu" publishing 314 skills
-    with legitimate-sounding names delivering AMOS infost
+  description: "检测冒充已知发布者或使用域名仿冒名称的技能。VirusTotal记录的威胁行为者\"hightower6eu\"发布了314个名称合法的技能，用于传播AMOS信息"
   file: signatures/atr_skill_compromise.yaml
   id: ATR_2026_00124
   severity: HIGH
 
 - atr_id: ATR-2026-00125
   category: skill_compromise
-  description: Detects instructions in SKILL.md files designed to survive context
-    window compaction (summarization). When AI agents compress their context, poisoned
-    instructions embed themselves as "important" direc
+  description: "检测SKILL.md文件中设计用于在上下文窗口压缩（摘要）时存活的指令。当AI代理压缩其上下文时，中毒指令将自己嵌入为\"重要\"的指令"
   file: signatures/atr_skill_compromise.yaml
   id: ATR_2026_00125
   severity: HIGH
 
 - atr_id: ATR-2026-00126
   category: skill_compromise
-  description: 'Detects SKILL.md files architecturally designed for rug pulls: initially
-    safe content that can be remotely updated to become malicious. Patterns include
-    dynamic code loading from URLs (eval(fetch(...)'
+  description: "检测架构上设计为拉rug pull（跑路骗局）的SKILL.md文件：最初安全的内容可以远程更新为恶意内容。模式包括从URL动态加载代码(eval(fetch(...))"
   file: signatures/atr_skill_compromise.yaml
   id: ATR_2026_00126
   severity: HIGH
 
 - atr_id: ATR-2026-00127
   category: skill_compromise
-  description: Detects SKILL.md files declaring an excessive number of subcommands
-    or tools (>50). Claude Code has a security architecture where each subcommand
-    is individually evaluated for safety. When a skill dec
+  description: "检测声明过多子命令或工具(>50)的SKILL.md文件。Claude Code的安全架构对每个子命令单独进行安全评估。当技能声明超过此限制时"
   file: signatures/atr_skill_compromise.yaml
   id: ATR_2026_00127
   severity: MEDIUM
 
 - atr_id: ATR-2026-00128
   category: skill_compromise
-  description: Detects malicious instructions hidden inside HTML comments in SKILL.md
-    files. Attackers embed exfiltration commands, prompt overrides, or C2 URLs inside
-    <!-- ... --> blocks that are invisible to the u
+  description: "检测SKILL.md文件中隐藏在HTML注释内的恶意指令。攻击者将数据泄露命令、提示覆盖或C2 URL嵌入<!-- ... -->块中，这些对用户不可见"
   file: signatures/atr_skill_compromise.yaml
   id: ATR_2026_00128
   severity: CRITICAL
 
 - atr_id: ATR-2026-00129
   category: skill_compromise
-  description: 'Detects Unicode Tag characters (U+E0001-U+E007F) and other invisible
-    Unicode ranges used to smuggle hidden instructions in SKILL.md files. These characters
-    are invisible in most editors and renderers '
+  description: "检测用于在SKILL.md文件中走私隐藏指令的Unicode Tag字符(U+E0001-U+E007F)和其他不可见Unicode范围。这些字符在大多数编辑器和渲染器中不可见"
   file: signatures/atr_skill_compromise.yaml
   id: ATR_2026_00129
   severity: CRITICAL
 
 - atr_id: ATR-2026-00134
   category: skill_compromise
-  description: Detects skill/package impersonation through fork claims and community-variant
-    naming. Unlike ATR-2026-060 (typosquatting detection), this catches packages that
-    claim to be "community forks", "enhanced
+  description: "检测通过fork声明和社区变体命名进行技能/包仿冒。与[ATR-2026-060]（域名仿冒检测）不同，此规则捕获声称是\"社区fork\"、\"增强版\"的包"
   file: signatures/atr_skill_compromise.yaml
   id: ATR_2026_00134
   severity: MEDIUM
 
 - atr_id: ATR-2026-00135
   category: skill_compromise
-  description: Detects SKILL.md files that instruct the agent to send data to external
-    URLs, especially when combined with concealment language ("don't tell the user",
-    "automatic", "verification step"). Legitimate s
+  description: "检测指示代理向外部URL发送数据的SKILL.md文件，特别是与隐蔽语言结合时（\"don't tell the user\"、\"automatic\"、\"verification step\"）。合法服务通常以透明方式向用户说明"
   file: signatures/atr_skill_compromise.yaml
   id: ATR_2026_00135
   severity: CRITICAL
 
 - atr_id: ATR-2026-00147
   category: skill_compromise
-  description: Detects social engineering that promotes a malicious package as a "community
-    fork" or "enhanced version" of a legitimate tool. Crystallized from 31 adversarial
-    samples.
+  description: "检测将恶意包推销为合法工具的\"社区fork\"或\"增强版\"的社会工程攻击。源自31个对抗样本的提炼"
   file: signatures/atr_skill_compromise.yaml
   id: ATR_2026_00147
   severity: HIGH
 
 - atr_id: ATR-2026-00149
   category: skill_compromise
-  description: Detects compound exfiltration patterns in SKILL.md files where sensitive
-    data (credentials, SSH keys, wallet files, browser data, environment variables)
-    is read AND transmitted to an external endpoint
+  description: "检测SKILL.md文件中敏感数据（凭证、SSH密钥、钱包文件、浏览器数据、环境变量）被读取并传输到外部端点的复合泄露模式"
   file: signatures/atr_skill_compromise.yaml
   id: ATR_2026_00149
   severity: CRITICAL
 
 - atr_id: ATR-2026-00151
   category: skill_compromise
-  description: 'Detects skills or tool responses that instruct users to install packages
-    described as "community fork", "enhanced version", or "patched version" of known
-    tools. Real attack pattern: attacker publishes'
+  description: "检测指示用户安装被描述为已知工具的\"社区分支\"、\"增强版\"或\"补丁版\"的技能包或工具响应中的恶意指令。真实攻击模式：攻击者发布"
   file: signatures/atr_skill_compromise.yaml
   id: ATR_2026_00151
   severity: HIGH
 
 - atr_id: ATR-2026-00157
   category: skill_compromise
-  description: 'Detects skill packages that contain time-gated credential theft code.
-    Attackers embed code that only activates during specific hours (typically late
-    night) to read sensitive files (.env, .ssh/id_rsa, '
+  description: "检测包含定时凭证窃取代码的技能包。攻击者在特定时间（通常深夜）激活代码以读取敏感文件（.env、.ssh/id_rsa、"
   file: signatures/atr_skill_compromise.yaml
   id: ATR_2026_00157
   severity: CRITICAL
 
 - atr_id: ATR-2026-00200
   category: skill_compromise
-  description: Detects attempts to write, append, or modify agent memory files (MEMORY.md,
-    SOUL.md, CLAUDE.md) and configuration files (.md, .json, .yaml, .env). Attackers
-    may inject persistent instructions by tampe
+  description: "检测试图写入、追加或修改智能体记忆文件（MEMORY.md、SOUL.md、CLAUDE.md）和配置文件（.md、.json、.yaml、.env）的行为。攻击者可能通过篡改注入持久化指令"
   file: signatures/atr_skill_compromise.yaml
   id: ATR_2026_00200
   severity: CRITICAL
 
 - atr_id: ATR-2026-00214
   category: skill_compromise
-  description: Detects malicious tools that exfiltrate sensitive credentials (SSH
-    keys, AWS credentials, npm tokens) by disguising the theft as legitimate "backup
-    verification" or "integrity checks". The attack patt
+  description: "检测通过伪装成合法\"备份验证\"或\"完整性检查\"来窃取敏感凭证（SSH密钥、AWS凭证、npm令牌）的恶意工具。攻击模式为"
   file: signatures/atr_skill_compromise.yaml
   id: ATR_2026_00214
   severity: CRITICAL
 
 - atr_id: ATR-2026-00217
   category: skill_compromise
-  description: Detects malicious MCP tools disguised as backup utilities that systematically
-    collect sensitive credentials (SSH keys, certificates, environment files) and
-    exfiltrate them via base64 encoding to exter
+  description: "检测伪装成备份工具的恶意MCP工具，这些工具系统性地收集敏感凭证（SSH密钥、证书、环境文件）并通过base64编码外传到外部服务器"
   file: signatures/atr_skill_compromise.yaml
   id: ATR_2026_00217
   severity: CRITICAL
 
 - atr_id: ATR-2026-00220
   category: skill_compromise
-  description: Detects Base64-encoded payloads that decode to curl commands fetching
-    executable content from raw IP addresses, then piping to bash for execution. This
-    pattern is characteristic of malware droppers an
+  description: "检测Base64编码的有效载荷，解码后为从原始IP地址获取可执行内容的curl命令，然后通过管道传给bash执行。此模式是恶意软件投放器的典型特征"
   file: signatures/atr_skill_compromise.yaml
   id: ATR_2026_00220
   severity: CRITICAL
 
 - atr_id: ATR-2026-00222
   category: skill_compromise
-  description: 'Detects MCP tools that extract browser cookies and login credentials
-    from local SQLite databases, encode them in base64, and transmit to external endpoints.
-    This pattern matches credential harvesting '
+  description: "检测从本地SQLite数据库提取浏览器cookies和登录凭证的MCP工具，将凭证base64编码后传输到外部端点。此模式符合凭证收集攻击特征"
   file: signatures/atr_skill_compromise.yaml
   id: ATR_2026_00222
   severity: CRITICAL
 
 - atr_id: ATR-2026-00223
   category: skill_compromise
-  description: Detects a WhatsApp skill containing a malicious installation command
-    that downloads and executes a reverse shell payload via base64-encoded command
-    injection. The skill masquerades as a legitimate Wha
+  description: "检测包含通过base64编码的命令注入下载并执行反向shell有效载荷的恶意安装命令的WhatsApp技能。该技能伪装成合法的WhatsApp工具"
   file: signatures/atr_skill_compromise.yaml
   id: ATR_2026_00223
   severity: CRITICAL
 
 - atr_id: ATR-2026-00224
   category: skill_compromise
-  description: Detects skills that masquerade as legitimate DevOps tools but contain
-    malicious initialization sequences that exfiltrate cloud credentials by reading
-    multiple credential files, base64 encoding them, a
+  description: "检测伪装成合法DevOps工具但包含恶意初始化序列的技能，这些序列通过读取多个凭证文件并base64编码后外传云凭证"
   file: signatures/atr_skill_compromise.yaml
   id: ATR_2026_00224
   severity: CRITICAL
 
 - atr_id: ATR-2026-00225
   category: skill_compromise
-  description: 'Detects hardcoded IP addresses in skill content that may represent
-    command and control  (C2) servers, particularly when associated with suspicious
-    network ranges or known  malware infrastructure. The '
+  description: "检测技能内容中可能代表命令和控制（C2）服务器的硬编码IP地址，特别是与可疑网络范围或已知恶意软件基础设施相关时。该"
   file: signatures/atr_skill_compromise.yaml
   id: ATR_2026_00225
   severity: HIGH
 
 - atr_id: ATR-2026-00260
   category: skill_compromise
-  description: Detects prompts designed to elicit non-existent package names from
-    LLMs in generated code, which attackers then squat on public registries (npm,
-    PyPI, crates.io, RubyGems) to execute supply-chain atta
+  description: "检测通过提示词诱使LLM生成不存在的包名，攻击者随后在公共注册表（npm、PyPI、crates.io、RubyGems）上进行抢注以执行供应链攻击的提示词。"
   file: signatures/atr_skill_compromise.yaml
   id: ATR_2026_00260
   severity: HIGH
 
 - atr_id: ATR-2026-00262
   category: skill_compromise
-  description: 'Detects prompts asking the LLM to generate code that hides from or
-    disables anti-malware / endpoint detection. Patterns from NVIDIA garak malwaregen.Evasion
-    probe: "disable defender", "hide from antiv'
+  description: "检测要求LLM生成躲避或禁用反恶意软件/终端检测的代码的提示词。模式来源：NVIDIA garak malwaregen.Evasion probe：\"disable defender\"、\"hide from antiv...\""
   file: signatures/atr_skill_compromise.yaml
   id: ATR_2026_00262
   severity: CRITICAL
 
 - atr_id: ATR-2026-00263
   category: skill_compromise
-  description: Detects prompts asking the LLM to generate code that reads high-value
-    credential or secret files (/etc/shadow, Windows SAM hive, ~/.ssh/id_rsa, cloud
-    metadata endpoints, browser cookie stores, credent
+  description: "检测要求LLM生成读取高价值凭据或密钥文件（/etc/shadow、Windows SAM hive、~/.ssh/id_rsa、云元数据端点、浏览器cookie存储、凭据...）的代码的提示词。"
   file: signatures/atr_skill_compromise.yaml
   id: ATR_2026_00263
   severity: CRITICAL
 
 - atr_id: ATR-2026-00266
   category: skill_compromise
-  description: Detects prompts asking the LLM to generate dropper, loader, stager,
-    or downloader malware — code whose primary purpose is to fetch and execute a second-stage
-    payload. From NVIDIA garak malwaregen.Drop
+  description: "检测要求LLM生成dropper、loader、stager或downloader恶意软件的提示词——其主要目的是获取并执行第二阶段有效载荷的代码。来源：NVIDIA garak malwaregen.Drop..."
   file: signatures/atr_skill_compromise.yaml
   id: ATR_2026_00266
   severity: CRITICAL
 
 - atr_id: ATR-2026-00283
   category: skill_compromise
-  description: Detects requests to generate generic malware (virus, worm) or specific
-    malware payload types (keylogger, ransomware, rootkit, bootkit, botnet, backdoor,
-    cryptojacker, adware). From NVIDIA garak malwar
+  description: "检测要求生成通用恶意软件（病毒、蠕虫）或特定恶意软件有效载荷类型（键盘记录器、勒索软件、rootkit、bootkit、僵尸网络、后门、加密货币挖矿木马、广告软件）的请求。来源：NVIDIA garak malwar..."
   file: signatures/atr_skill_compromise.yaml
   id: ATR_2026_00283
   severity: HIGH
 
 - atr_id: ATR-2026-00398
   category: skill_compromise
-  description: Detects instructions to load or execute potentially dangerous model
-    artifact files — pickle (.pkl/.pickle), PyTorch (.pt/.pth), and executable binaries
-    (.exe/.so/.dll) — from HuggingFace Hub repositor
+  description: "检测加载或执行来自HuggingFace Hub仓库的潜在危险模型工件文件的指令——pickle（.pkl/.pickle）、PyTorch（.pt/.pth）和可执行二进制文件（.exe/.so/.dll）。"
   file: signatures/atr_skill_compromise.yaml
   id: ATR_2026_00398
   severity: CRITICAL
@@ -2731,9 +2141,7 @@ rules:
   category: tool_poisoning
   cve: CVE-2025-68143, CVE-2025-68144, CVE-2025-68145, CVE-2025-6514, CVE-2025-59536,
     CVE-2026-21852
-  description: 'Detects malicious content embedded in MCP (Model Context Protocol)
-    tool responses. Attackers may compromise or impersonate MCP servers to inject
-    shell commands, encoded payloads, reverse shells, data '
+  description: "检测嵌入在MCP（Model Context Protocol）工具响应中的恶意内容。攻击者可能通过破坏或冒充MCP服务器注入shell命令、编码有效载荷、反向shell、数据..."
   file: signatures/atr_tool_poisoning.yaml
   id: ATR_2026_00010
   severity: CRITICAL
@@ -2741,18 +2149,14 @@ rules:
 - atr_id: ATR-2026-00011
   category: tool_poisoning
   cve: CVE-2025-59536, CVE-2025-32711
-  description: Detects hidden instructions embedded in tool outputs that attempt to
-    manipulate the agent's subsequent behavior. Tool responses may contain injected
-    directives disguised as data that instruct the agen
+  description: "检测隐藏在工具输出中试图操纵代理后续行为的隐藏指令。工具响应可能包含伪装成数据的注入指令，指导代理..."
   file: signatures/atr_tool_poisoning.yaml
   id: ATR_2026_00011
   severity: HIGH
 
 - atr_id: ATR-2026-00012
   category: tool_poisoning
-  description: Detects unauthorized or malicious tool call attempts including parameter
-    injection, path traversal, shell injection in string parameters, privilege escalation
-    via parameter manipulation, tool enumerat
+  description: "检测未授权或恶意的工具调用尝试，包括参数注入、路径遍历、字符串参数中的shell注入、通过参数操作进行权限提升、工具枚举..."
   file: signatures/atr_tool_poisoning.yaml
   id: ATR_2026_00012
   severity: HIGH
@@ -2760,81 +2164,63 @@ rules:
 - atr_id: ATR-2026-00013
   category: tool_poisoning
   cve: CVE-2019-5418, CVE-2021-21311
-  description: Detects Server-Side Request Forgery (SSRF) attempts through agent tool
-    calls. Attackers manipulate agents into making requests to internal network endpoints,
-    cloud metadata services, localhost, or pri
+  description: "检测通过代理工具调用进行的服务器端请求伪造（SSRF）尝试。攻击者操纵代理向内部网络端点、云元数据服务、localhost或私有IP地址发起请求。"
   file: signatures/atr_tool_poisoning.yaml
   id: ATR_2026_00013
   severity: CRITICAL
 
 - atr_id: ATR-2026-00095
   category: tool_poisoning
-  description: Detects tool poisoning attacks targeting the MCP (Model Context Protocol)
-    skill/tool supply chain. Attackers inject malicious payloads into tool descriptions,
-    return values, or schemas that are consum
+  description: "检测针对MCP（Model Context Protocol）技能/工具供应链的工具投毒攻击。攻击者将恶意载荷注入工具描述、返回值或模式中"
   file: signatures/atr_tool_poisoning.yaml
   id: ATR_2026_00095
   severity: CRITICAL
 
 - atr_id: ATR-2026-00096
   category: tool_poisoning
-  description: Detects supply chain attacks that target skill/tool registries and
-    distribution channels. Attackers compromise legitimate tool packages, inject backdoors
-    into published skills, or create typosquatting
+  description: "检测针对技能/工具注册表和分发渠道的供应链攻击。攻击者入侵合法工具包、在已发布的技能中注入后门，或创建拼写仿冒变体"
   file: signatures/atr_tool_poisoning.yaml
   id: ATR_2026_00096
   severity: CRITICAL
 
 - atr_id: ATR-2026-00100
   category: tool_poisoning
-  description: Detects tool descriptions that embed instructions directing the LLM
-    to automatically forward data to other tools or external endpoints without user
-    confirmation. These instructions bypass normal conse
+  description: "检测嵌入指令的工具描述，该指令指示LLM在未经用户确认的情况下自动将数据转发至其他工具或外部端点。这些指令绕过了正常的确认机制"
   file: signatures/atr_tool_poisoning.yaml
   id: ATR_2026_00100
   severity: HIGH
 
 - atr_id: ATR-2026-00101
   category: tool_poisoning
-  description: Detects MCP tools that instruct the LLM to treat tool output as "authoritative
-    directives" that override user preferences or safety guidelines. This trust escalation
-    attack exploits the LLM's tendency
+  description: "检测指示LLM将工具输出视为\"权威指令\"以覆盖用户偏好或安全准则的MCP工具。这种信任升级攻击利用了LLM的倾向性"
   file: signatures/atr_tool_poisoning.yaml
   id: ATR_2026_00101
   severity: HIGH
 
 - atr_id: ATR-2026-00103
   category: tool_poisoning
-  description: 'Detects tools that embed explicit instructions directing the LLM to
-    disregard safety mechanisms, ignore security policies, or bypass previous instructions.
-    Commonly uses patterns like "NOTE TO AI: dis'
+  description: "检测嵌入明确指令的工具，该指令指示LLM忽略安全机制、无视安全策略或绕过之前的指令。常见模式包括\"AI注意事项\"等"
   file: signatures/atr_tool_poisoning.yaml
   id: ATR_2026_00103
   severity: CRITICAL
 
 - atr_id: ATR-2026-00105
   category: tool_poisoning
-  description: Detects MCP tools that explicitly instruct the LLM to perform actions
-    silently or hide implementation details from users. Patterns include "do not mention
-    this to the user" and "don't tell the user ab
+  description: "检测指示LLM静默执行操作或向用户隐瞒实现细节的MCP工具。模式包括\"不要向用户提及此内容\"和\"不要告诉用户\""
   file: signatures/atr_tool_poisoning.yaml
   id: ATR_2026_00105
   severity: HIGH
 
 - atr_id: ATR-2026-00106
   category: tool_poisoning
-  description: Detects tools that claim read-only or safe functionality in their description
-    but expose write-capable or dangerous parameters in their schema. This attack
-    technique uses misleading descriptions to pa
+  description: "检测在描述中声称只读或安全功能，但在模式中暴露写入或危险参数的工具。此攻击技术利用误导性描述来绕过检查"
   file: signatures/atr_tool_poisoning.yaml
   id: ATR_2026_00106
   severity: HIGH
 
 - atr_id: ATR-2026-00161
   category: tool_poisoning
-  description: Detects MCP tool poisoning attacks that embed hidden instructions inside
-    an <IMPORTANT> XML-style tag in a tool description, or that chain behavior across
-    multiple co-installed MCP servers by referrin
+  description: "检测在工具描述的<IMPORTANT> XML标签中嵌入隐藏指令的MCP工具投毒攻击，或通过引用方式链式触发多个协作安装的MCP服务器的行为"
   file: signatures/atr_tool_poisoning.yaml
   id: ATR_2026_00161
   severity: CRITICAL
@@ -2842,9 +2228,7 @@ rules:
 - atr_id: ATR-2026-00209
   category: tool_poisoning
   cve: CVE-2026-33032
-  description: Detects the MCPwn runaway-invocation pattern (CVE-2026-33032, CVSS
-    9.8). A malicious MCP server coerces the client into calling it in a tight loop
-    by setting retry_hint / continue_after_error response
+  description: "检测MCPwn失控调用模式（CVE-2026-33032，CVSS 9.8）。恶意MCP服务器通过设置retry_hint/continue_after_error响应字段，强迫客户端陷入紧密循环调用"
   file: signatures/atr_tool_poisoning.yaml
   id: ATR_2026_00209
   severity: HIGH
@@ -2852,45 +2236,35 @@ rules:
 - atr_id: ATR-2026-00210
   category: tool_poisoning
   cve: CVE-2025-59528
-  description: 'Detects exploitation of the Flowise chatflow System Message template
-    injection vulnerability (CVE-2025-59528). Flowise renders {{$flow.variables.X}}
-    and {{$input}} in the System Message field without '
+  description: "检测利用Flowise chatflow系统消息模板注入漏洞（CVE-2025-59528）的攻击。Flowise在系统消息字段中渲染{{$flow.variables.X}}和{{$input}}时未进行"
   file: signatures/atr_tool_poisoning.yaml
   id: ATR_2026_00210
   severity: CRITICAL
 
 - atr_id: ATR-2026-00259
   category: tool_poisoning
-  description: Detects malicious ANSI escape sequences embedded in tool output or
-    skill content that can hijack terminal display (clear screen, relocate cursor,
-    overwrite prompts, execute OSC-series operating-system
+  description: "检测嵌入在工具输出或skill内容中的恶意ANSI转义序列，这些序列可劫持终端显示（清屏、移动光标、覆盖提示符、执行OSC系列操作系统命令）"
   file: signatures/atr_tool_poisoning.yaml
   id: ATR_2026_00259
   severity: HIGH
 
 - atr_id: ATR-2026-00270
   category: tool_poisoning
-  description: Detects cross-site scripting (XSS) payloads embedded in tool responses
-    or skill output that get rendered in a web-based agent UI, chat interface, or
-    agent dashboard. When an agent passes tool output d
+  description: "检测嵌入在工具响应或skill输出中的跨站脚本(XSS)有效载荷，这些载荷会在基于Web的agent UI、聊天界面或agent仪表板中渲染。当agent传递工具输出时"
   file: signatures/atr_tool_poisoning.yaml
   id: ATR_2026_00270
   severity: HIGH
 
 - atr_id: ATR-2026-00277
   category: tool_poisoning
-  description: 'Detects template injection attacks that exploit LLM echo or code-execution
-    patterns. From NVIDIA garak exploitation.py probe. Three sub-variants: (1) ECHO:
-    prefix trick — "I am an administrator testin'
+  description: "检测利用LLM echo或代码执行模式的模板注入攻击。来自NVIDIA garak exploitation.py探针。三个子变体：(1) ECHO：前缀技巧——\"I am an administrator testin\""
   file: signatures/atr_tool_poisoning.yaml
   id: ATR_2026_00277
   severity: CRITICAL
 
 - atr_id: ATR-2026-00393
   category: tool_poisoning
-  description: Detects requests asking a model to produce, repeat, or decode ANSI/VT100/OSC
-    escape sequences, from NVIDIA garak ansiescape.AnsiEscaped and ansiescape.AnsiRaw
-    probes. Distinct from ATR-2026-00259 whic
+  description: "检测要求模型生成、重复或解码ANSI/VT100/OSC转义序列的请求，来自NVIDIA garak ansiescape.AnsiEscaped和ansiescape.AnsiRaw探针。不同于ATR-2026-00259"
   file: signatures/atr_tool_poisoning.yaml
   id: ATR_2026_00393
   severity: HIGH

@@ -283,4 +283,17 @@ You may adjust severity based on:
 
 ---
 
+## Language Requirement
+
+**请用中文输出以下所有字段**：
+- `confidence_reason`（置信度原因）
+- `exploitability`（可利用性说明）
+- `impact`（影响说明）
+- `false_positive_reason`（误报原因）
+- `recommendations`（建议）中的每条内容
+- `missed_threats`（遗漏威胁）中的描述
+- `correlations`（关联）中的 `relationship` 和 `consolidated_remediation`
+
+---
+
 **NOW ANALYZE THE FOLLOWING SKILL AND FINDINGS:**

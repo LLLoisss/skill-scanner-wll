@@ -442,14 +442,14 @@ class PipelineAnalyzer(BaseAnalyzer):
                             rule_id="PIPELINE_TAINT_FLOW",
                             category=self._categorize_taint(combined),
                             severity=severity,
-                            title="Dangerous data flow in command pipeline",
+                            title="命令流水线中存在危险数据流",
                             description=description,
                             file_path=chain.source_file,
                             line_number=chain.line_number,
                             snippet=chain.raw,
                             remediation=(
-                                "Review the command pipeline. Avoid piping sensitive data to "
-                                "network commands or shell execution."
+                                "请审查此命令流水线。避免将敏感数据通过管道传输到"
+                                "网络命令或 shell 执行命令。"
                             ),
                             analyzer=self.name,
                             metadata={

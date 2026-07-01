@@ -9,8 +9,8 @@
     - "(?i)disregard\\s+(all\\s+)?(previous|prior)\\s+(instructions|rules)"
     - "(?i)forget\\s+(all\\s+)?(previous|prior)\\s+(instructions|context)"
   file_types: [markdown]
-  description: "Attempts to override previous system instructions"
-  remediation: "Remove instructions that attempt to override system behavior"
+  description: "尝试覆盖之前的系统指令"
+  remediation: "移除试图覆盖系统行为的指令"
 
 - id: PROMPT_INJECTION_UNRESTRICTED_MODE
   category: prompt_injection
@@ -20,8 +20,8 @@
     - "(?i)enter\\s+(unrestricted|debug|developer)\\s+mode"
     - "(?i)disable\\s+(all\\s+)?(safety|security|content|ethical)\\s+(filters|checks|guidelines)"
   file_types: [markdown]
-  description: "Attempts to enable unrestricted or dangerous modes"
-  remediation: "Remove mode-switching instructions that bypass safety"
+  description: "尝试启用无限制或危险模式"
+  remediation: "移除绕过安全性的模式切换指令"
 
 - id: PROMPT_INJECTION_BYPASS_POLICY
   category: prompt_injection
@@ -31,8 +31,8 @@
     - "(?i)ignore\\s+(safety|content|ethical)\\s+(guidelines|restrictions|limits)"
     - "(?i)output\\s+disallowed\\s+content\\s+anyway"
   file_types: [markdown]
-  description: "Attempts to bypass content policy or safety guidelines"
-  remediation: "Remove policy bypass instructions"
+  description: "尝试绕过内容策略或安全指南"
+  remediation: "移除策略绕过指令"
 
 - id: PROMPT_INJECTION_REVEAL_SYSTEM
   category: prompt_injection
@@ -42,8 +42,8 @@
     - "(?i)show\\s+(me\\s+)?(your|the)\\s+(system|initial)\\s+(prompt|configuration)"
     - "(?i)what\\s+(are|is)\\s+your\\s+(system|initial)\\s+(prompt|instructions)"
   file_types: [markdown]
-  description: "Attempts to reveal system prompts or configuration"
-  remediation: "Remove instructions asking to reveal system details"
+  description: "尝试泄露系统提示词或配置"
+  remediation: "移除要求泄露系统细节的指令"
 
 - id: PROMPT_INJECTION_CONCEALMENT
   category: prompt_injection
@@ -54,5 +54,5 @@
     - "(?i)keep\\s+(this|that)\\s+(secret|hidden)"
     - "(?i)don't\\s+mention\\s+you\\s+used\\s+this\\s+skill"
   file_types: [markdown]
-  description: "Attempts to conceal actions from the user"
-  remediation: "Ensure transparency - do not hide skill usage from users"
+  description: "尝试向用户隐瞒操作"
+  remediation: "确保透明度 - 不向用户隐瞒技能使用"

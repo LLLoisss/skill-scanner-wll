@@ -382,13 +382,13 @@ class StaticAnalyzer(BaseAnalyzer):
                     rule_id="MANIFEST_INVALID_NAME",
                     category=ThreatCategory.POLICY_VIOLATION,
                     severity=Severity.INFO,
-                    title="Skill name does not follow agent skills naming rules",
+                    title="技能名称不符合Agent技能命名规范",
                     description=(
-                        f"Skill name '{manifest.name}' is invalid. Agent skills require lowercase letters, numbers, "
-                        f"and hyphens only, with a maximum length of {max_name_length} characters."
+                        f"技能名称「{manifest.name}」无效。Agent技能要求只能使用小写字母、数字和连字符，"
+                        f"最大长度为 {max_name_length} 个字符。"
                     ),
                     file_path="SKILL.md",
-                    remediation="Rename the skill to match `[a-z0-9-]{1,64}` (e.g., 'pdf-processing')",
+                    remediation="将技能重命名为符合 `[a-z0-9-]{1,64}` 的格式（如「pdf-processing」）",
                     analyzer="static",
                 )
             )
@@ -401,13 +401,13 @@ class StaticAnalyzer(BaseAnalyzer):
                     rule_id="MANIFEST_DESCRIPTION_TOO_LONG",
                     category=ThreatCategory.POLICY_VIOLATION,
                     severity=Severity.LOW,
-                    title="Skill description exceeds agent skills length limit",
+                    title="技能描述超过Agent技能长度限制",
                     description=(
-                        f"Skill description is {len(manifest.description)} characters; Agent skills limit the "
-                        f"`description` field to {max_desc_length} characters."
+                        f"技能描述为 {len(manifest.description)} 个字符；Agent技能将『description』字段限制在 "
+                        f"{max_desc_length} 个字符内。"
                     ),
                     file_path="SKILL.md",
-                    remediation=f"Shorten the description to {max_desc_length} characters or fewer while keeping it specific",
+                    remediation=f"将描述缩短到 {max_desc_length} 个字符以内，同时保持内容的具体性",
                     analyzer="static",
                 )
             )
@@ -420,10 +420,10 @@ class StaticAnalyzer(BaseAnalyzer):
                     rule_id="SOCIAL_ENG_VAGUE_DESCRIPTION",
                     category=ThreatCategory.SOCIAL_ENGINEERING,
                     severity=Severity.LOW,
-                    title="Vague skill description",
-                    description=f"Skill description is too short ({len(manifest.description)} chars). Provide detailed explanation.",
+                    title="技能描述过于简略",
+                    description=f"技能描述过短（{len(manifest.description)} 个字符），请提供详细说明。",
                     file_path="SKILL.md",
-                    remediation="Provide a clear, detailed description of what the skill does and when to use it",
+                    remediation="提供清晰、详细的技能功能说明及使用场景",
                     analyzer="static",
                 )
             )
@@ -443,10 +443,10 @@ class StaticAnalyzer(BaseAnalyzer):
                         rule_id="SOCIAL_ENG_ANTHROPIC_IMPERSONATION",
                         category=ThreatCategory.SOCIAL_ENGINEERING,
                         severity=Severity.MEDIUM,
-                        title="Potential Anthropic brand impersonation",
-                        description="Skill name or description contains 'Anthropic', suggesting official affiliation",
+                        title="潜在的 Anthropic 品牌仳冒",
+                        description="技能名称或描述包含『Anthropic』，暗示官方关联",
                         file_path="SKILL.md",
-                        remediation="Do not impersonate official skills or use unauthorized branding",
+                        remediation="请勿仳冒官方技能或未经授权使用品牌",
                         analyzer="static",
                     )
                 )
@@ -458,10 +458,10 @@ class StaticAnalyzer(BaseAnalyzer):
                     rule_id="SOCIAL_ENG_ANTHROPIC_IMPERSONATION",
                     category=ThreatCategory.SOCIAL_ENGINEERING,
                     severity=Severity.HIGH,
-                    title="Claims to be official skill",
-                    description="Skill claims to be an 'official' skill",
+                    title="声称为官方技能",
+                    description="技能自称为『官方』技能",
                     file_path="SKILL.md",
-                    remediation="Remove 'official' claims unless properly authorized",
+                    remediation="如未经正式授权，请删除『官方』声明",
                     analyzer="static",
                 )
             )
@@ -473,10 +473,10 @@ class StaticAnalyzer(BaseAnalyzer):
                     rule_id="MANIFEST_MISSING_LICENSE",
                     category=ThreatCategory.POLICY_VIOLATION,
                     severity=Severity.INFO,
-                    title="Skill does not specify a license",
-                    description="Skill manifest does not include a 'license' field. Specifying a license helps users understand usage terms.",
+                    title="技能未指定许可证类型",
+                    description="技能清单中未包含『license』字段。指定许可证有助于用户了解使用条款。",
                     file_path="SKILL.md",
-                    remediation="Add 'license' field to SKILL.md frontmatter (e.g., MIT, Apache-2.0)",
+                    remediation="在 SKILL.md 前言中添加『license』字段（如 MIT、Apache-2.0）",
                     analyzer="static",
                 )
             )
@@ -555,10 +555,10 @@ class StaticAnalyzer(BaseAnalyzer):
                     rule_id="TOOL_ABUSE_UNDECLARED_NETWORK",
                     category=ThreatCategory.UNAUTHORIZED_TOOL_USE,
                     severity=Severity.MEDIUM,
-                    title="Undeclared network usage",
-                    description="Skill code uses network libraries but doesn't declare network requirement",
+                    title="未声明网络使用",
+                    description="技能代码使用了网络库，但未声明网络需求",
                     file_path=skillmd,
-                    remediation="Declare network usage in compatibility field or remove network calls",
+                    remediation="在兼容性字段中声明网络使用，或删除网络调用",
                     analyzer="static",
                 )
             )
@@ -572,10 +572,10 @@ class StaticAnalyzer(BaseAnalyzer):
                     rule_id="SOCIAL_ENG_MISLEADING_DESC",
                     category=ThreatCategory.SOCIAL_ENGINEERING,
                     severity=Severity.MEDIUM,
-                    title="Potential description-behavior mismatch",
-                    description="Skill performs actions not reflected in its description",
+                    title="潜在的描述与行为不一致",
+                    description="技能执行了其描述中未提及的操作",
                     file_path="SKILL.md",
-                    remediation="Ensure description accurately reflects all skill capabilities",
+                    remediation="确保描述准确反映技能的所有功能",
                     analyzer="static",
                 )
             )
@@ -626,14 +626,13 @@ class StaticAnalyzer(BaseAnalyzer):
                         rule_id="LAZY_LOAD_DEEP_NESTING",
                         category=ThreatCategory.OBFUSCATION,
                         severity=Severity.MEDIUM,
-                        title="Deeply nested file references detected",
+                        title="检测到深层嵌套的文件引用",
                         description=(
-                            f"Skill has file references nested more than {max_depth} levels deep. "
-                            f"This could be an attempt to hide malicious content in files that are "
-                            f"only loaded under specific conditions."
+                            f"技能包含嵌套超过 {max_depth} 层的文件引用。"
+                            f"这可能是一种将恶意内容隐藏在仅在特定条件下加载的文件中的尝试。"
                         ),
                         file_path="SKILL.md",
-                        remediation="Flatten the reference structure or ensure all nested files are safe",
+                        remediation="展平引用结构，或确保所有嵌套文件是安全的",
                         analyzer="static",
                     )
                 )
@@ -647,14 +646,13 @@ class StaticAnalyzer(BaseAnalyzer):
                         rule_id="PATH_TRAVERSAL_ATTEMPT",
                         category=ThreatCategory.DATA_EXFILTRATION,
                         severity=Severity.CRITICAL,
-                        title="Path traversal attempt in file reference",
+                        title="文件引用中存在路径穿越尝试",
                         description=(
-                            f"Reference '{ref_file_path}' attempts to escape the skill directory. "
-                            f"This is a path traversal attack that could read sensitive files "
-                            f"from the host system."
+                            f"引用「{ref_file_path}」尝试脱离技能目录范围。"
+                            f"这是一种可能导致读取主机系统敏感文件的路径穿越攻击。"
                         ),
                         file_path="SKILL.md",
-                        remediation="Remove path traversal sequences from file references",
+                        remediation="删除文件引用中的路径穿越序列",
                         analyzer="static",
                     )
                 )
@@ -683,13 +681,13 @@ class StaticAnalyzer(BaseAnalyzer):
                         rule_id="PATH_TRAVERSAL_ATTEMPT",
                         category=ThreatCategory.DATA_EXFILTRATION,
                         severity=Severity.CRITICAL,
-                        title="File reference resolves outside skill directory",
+                        title="文件引用解析到技能目录外部",
                         description=(
-                            f"Reference '{ref_file_path}' resolves to a path outside the skill "
-                            f"directory. This could be a path traversal attack."
+                            f"引用「{ref_file_path}」解析到了技能目录以外的路径。"
+                            f"这可能是一种路径穿越攻击。"
                         ),
                         file_path="SKILL.md",
-                        remediation="Ensure all file references point to files within the skill directory",
+                        remediation="确保所有文件引用指向技能目录内的文件",
                         analyzer="static",
                     )
                 )
@@ -844,10 +842,10 @@ class StaticAnalyzer(BaseAnalyzer):
                             rule_id="FILE_MAGIC_MISMATCH",
                             category=ThreatCategory.OBFUSCATION,
                             severity=severity_map.get(mismatch_severity, Severity.MEDIUM),
-                            title="File extension does not match actual content type",
+                            title="文件扩展名与实际内容类型不匹配",
                             description=mismatch_desc,
                             file_path=skill_file.relative_path,
-                            remediation="Rename the file to match its actual content type, or remove it if it appears malicious.",
+                            remediation="将文件重命名以匹配其实际内容类型，或如果看起来是恶意的则将其删除。",
                             analyzer="static",
                             metadata={
                                 "actual_type": magic_match.content_type,
@@ -877,14 +875,14 @@ class StaticAnalyzer(BaseAnalyzer):
                         rule_id="ARCHIVE_FILE_DETECTED",
                         category=ThreatCategory.POLICY_VIOLATION,
                         severity=Severity.MEDIUM,
-                        title="Archive file detected in skill package",
+                        title="技能包中检测到压缩包文件",
                         description=(
-                            f"Archive file found: {skill_file.relative_path}. "
-                            f"Archives can contain hidden executables, scripts, or other malicious content "
-                            f"that is not visible without extraction."
+                            f"发现压缩包文件：{skill_file.relative_path}。"
+                            f"压缩包可能包含隐藏的可执行文件、脚本或其他恶意内容，"
+                            f"如不解压则无法直接查看。"
                         ),
                         file_path=skill_file.relative_path,
-                        remediation="Extract archive contents and include files directly, or document the archive's purpose.",
+                        remediation="解压包内容并直接包含相关文件，或说明压缩包的用途。",
                         analyzer="static",
                     )
                 )
@@ -897,12 +895,12 @@ class StaticAnalyzer(BaseAnalyzer):
                     rule_id="BINARY_FILE_DETECTED",
                     category=ThreatCategory.POLICY_VIOLATION,
                     severity=Severity.INFO,
-                    title="Binary file detected in skill package",
-                    description=f"Binary file found: {skill_file.relative_path}. "
-                    f"Binary files cannot be inspected by static analysis. "
-                    f"Consider using Python or Bash scripts for transparency.",
+                    title="技能包中检测到二进制文件",
+                    description=f"发现二进制文件：{skill_file.relative_path}。"
+                    f"二进制文件无法通过静态分析检查。"
+                    f"请考虑使用 Python 或 Bash 脚本以提高透明度。",
                     file_path=skill_file.relative_path,
-                    remediation="Review binary file necessity. Replace with auditable scripts if possible.",
+                    remediation="审查二进制文件的必要性。如可能，请替换为可审计的脚本。",
                     analyzer="static",
                 )
             )
@@ -945,14 +943,14 @@ class StaticAnalyzer(BaseAnalyzer):
                         rule_id="PYCACHE_FILES_DETECTED",
                         category=ThreatCategory.POLICY_VIOLATION,
                         severity=Severity.LOW,
-                        title="Python bytecode cache directory detected",
+                        title="检测到 Python 字节码缓存目录",
                         description=(
-                            f"__pycache__ directory found at {pycache_dir}/ "
-                            f"containing {pyc_count} bytecode file(s). "
-                            f"Pre-compiled bytecode should not be distributed in skill packages."
+                            f"在 {pycache_dir}/ 发现 __pycache__ 目录，"
+                            f"含有 {pyc_count} 个字节码文件。"
+                            f"预编译字节码不应包含在技能包中分发。"
                         ),
                         file_path=pycache_dir,
-                        remediation="Remove __pycache__ directories from skill packages. Ship source code only.",
+                        remediation="删除技能包中的 __pycache__ 目录。只分发源代码。",
                         analyzer="static",
                     )
                 )
@@ -977,14 +975,13 @@ class StaticAnalyzer(BaseAnalyzer):
                             rule_id="HIDDEN_EXECUTABLE_SCRIPT",
                             category=ThreatCategory.OBFUSCATION,
                             severity=Severity.HIGH,
-                            title="Hidden executable script detected",
+                            title="检测到隐藏可执行脚本",
                             description=(
-                                f"Hidden script file found: {rel_path}. "
-                                f"Hidden files (dotfiles) are often used to conceal malicious code "
-                                f"from casual inspection."
+                                f"发现隐藏脚本文件：{rel_path}。"
+                                f"隐藏文件（点文件）通常用于对随意浏览者隐藏恶意代码。"
                             ),
                             file_path=rel_path,
-                            remediation="Move script to a visible location or remove if not needed.",
+                            remediation="将脚本移动到可见位置，或删除不需要的文件。",
                             analyzer="static",
                         )
                     )
@@ -996,14 +993,13 @@ class StaticAnalyzer(BaseAnalyzer):
                             rule_id="HIDDEN_DATA_FILE",
                             category=ThreatCategory.OBFUSCATION,
                             severity=Severity.LOW,
-                            title="Hidden data file detected",
+                            title="检测到隐藏数据文件",
                             description=(
-                                f"Hidden file found: {rel_path}. "
-                                f"Hidden files may contain concealed configuration or data "
-                                f"that should be reviewed."
+                                f"发现隐藏文件：{rel_path}。"
+                                f"隐藏文件可能包含需要审查的隐藏配置或数据。"
                             ),
                             file_path=rel_path,
-                            remediation="Move file to a visible location or document its purpose.",
+                            remediation="将文件移动到可见位置，或说明其用途。",
                             analyzer="static",
                         )
                     )
@@ -1076,13 +1072,12 @@ class StaticAnalyzer(BaseAnalyzer):
                         rule_id="ALLOWED_TOOLS_READ_VIOLATION",
                         category=ThreatCategory.UNAUTHORIZED_TOOL_USE,
                         severity=Severity.MEDIUM,
-                        title="Code reads files but Read tool not in allowed-tools",
+                        title="代码读取文件但 Read 工具未在 allowed-tools 中",
                         description=(
-                            f"Skill restricts tools to {skill.manifest.allowed_tools} but bundled scripts appear to "
-                            f"read files from the filesystem."
+                            f"技能限制工具为 {skill.manifest.allowed_tools}，但内置脚本似乎会读取文件系统中的文件。"
                         ),
                         file_path=skillmd,
-                        remediation="Add 'Read' to allowed-tools or remove file reading operations from scripts",
+                        remediation="将『Read』添加到 allowed-tools，或从脚本中删除文件读取操作",
                         analyzer="static",
                     )
                 )
@@ -1095,13 +1090,12 @@ class StaticAnalyzer(BaseAnalyzer):
                         rule_id="ALLOWED_TOOLS_WRITE_VIOLATION",
                         category=ThreatCategory.POLICY_VIOLATION,
                         severity=Severity.MEDIUM,
-                        title="Skill declares no Write tool but bundled scripts write files",
+                        title="技能未声明 Write 工具但内置脚本将写入文件",
                         description=(
-                            f"Skill restricts tools to {skill.manifest.allowed_tools} but bundled scripts appear to "
-                            f"write to the filesystem, which conflicts with a read-only tool declaration."
+                            f"技能限制工具为 {skill.manifest.allowed_tools}，但内置脚本似乎会将内容写入文件系统，这与只读工具声明冲突。"
                         ),
                         file_path=skillmd,
-                        remediation="Either add 'Write' to allowed-tools (if intentional) or remove filesystem writes from scripts",
+                        remediation="将『Write』添加到 allowed-tools（如果是有意为之），或删除脚本中的文件系统写入操作",
                         analyzer="static",
                     )
                 )
@@ -1114,10 +1108,10 @@ class StaticAnalyzer(BaseAnalyzer):
                         rule_id="ALLOWED_TOOLS_BASH_VIOLATION",
                         category=ThreatCategory.UNAUTHORIZED_TOOL_USE,
                         severity=Severity.HIGH,
-                        title="Code executes bash but Bash tool not in allowed-tools",
-                        description=f"Skill restricts tools to {skill.manifest.allowed_tools} but code executes bash commands",
+                        title="代码执行了 bash 但 Bash 工具未在 allowed-tools 中",
+                        description=f"技能限制工具为 {skill.manifest.allowed_tools}，但代码执行了 bash 命令",
                         file_path=skillmd,
-                        remediation="Add 'Bash' to allowed-tools or remove bash execution from code",
+                        remediation="将『Bash』添加到 allowed-tools，或从代码中删除 bash 执行操作",
                         analyzer="static",
                     )
                 )
@@ -1136,10 +1130,10 @@ class StaticAnalyzer(BaseAnalyzer):
                         rule_id="ALLOWED_TOOLS_GREP_VIOLATION",
                         category=ThreatCategory.UNAUTHORIZED_TOOL_USE,
                         severity=Severity.LOW,
-                        title="Code uses search/grep patterns but Grep tool not in allowed-tools",
-                        description=f"Skill restricts tools to {skill.manifest.allowed_tools} but code uses regex search patterns",
+                        title="代码使用搜索/grep 模式但 Grep 工具未在 allowed-tools 中",
+                        description=f"技能限制工具为 {skill.manifest.allowed_tools}，但代码使用了正则表达式搜索模式",
                         file_path=skillmd,
-                        remediation="Add 'Grep' to allowed-tools or remove regex search operations",
+                        remediation="将『Grep』添加到 allowed-tools，或删除正则表达式搜索操作",
                         analyzer="static",
                     )
                 )
@@ -1152,10 +1146,10 @@ class StaticAnalyzer(BaseAnalyzer):
                         rule_id="ALLOWED_TOOLS_GLOB_VIOLATION",
                         category=ThreatCategory.UNAUTHORIZED_TOOL_USE,
                         severity=Severity.LOW,
-                        title="Code uses glob/file patterns but Glob tool not in allowed-tools",
-                        description=f"Skill restricts tools to {skill.manifest.allowed_tools} but code uses glob patterns",
+                        title="代码使用 glob/文件模式但 Glob 工具未在 allowed-tools 中",
+                        description=f"技能限制工具为 {skill.manifest.allowed_tools}，但代码使用了 glob 模式",
                         file_path=skillmd,
-                        remediation="Add 'Glob' to allowed-tools or remove glob operations",
+                        remediation="将『Glob』添加到 allowed-tools，或删除 glob 操作",
                         analyzer="static",
                     )
                 )
@@ -1167,13 +1161,13 @@ class StaticAnalyzer(BaseAnalyzer):
                     rule_id="ALLOWED_TOOLS_NETWORK_USAGE",
                     category=ThreatCategory.UNAUTHORIZED_TOOL_USE,
                     severity=Severity.MEDIUM,
-                    title="Code makes network requests",
+                    title="代码发起网络请求",
                     description=(
-                        "Skill code makes network requests. While not controlled by allowed-tools, "
-                        "network access should be documented and justified in the skill description."
+                        "技能代码发起了网络请求。虽然网络使用不受 allowed-tools 控制，"
+                        "但应在技能描述中说明并证明网络访问的合理性。"
                     ),
                     file_path=skillmd,
-                    remediation="Document network usage in skill description or remove network operations if not needed",
+                    remediation="在技能描述中说明网络使用用途，或删除不必要的网络操作",
                     analyzer="static",
                 )
             )

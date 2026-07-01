@@ -50,14 +50,14 @@ def check_hidden_files(skill: Skill, policy: ScanPolicy) -> list[Finding]:
                     rule_id="PYCACHE_FILES_DETECTED",
                     category=ThreatCategory.POLICY_VIOLATION,
                     severity=Severity.LOW,
-                    title="Python bytecode cache directory detected",
+                    title="检测到 Python 字节码缓存目录",
                     description=(
-                        f"__pycache__ directory found at {pycache_dir}/ "
-                        f"containing {pyc_count} bytecode file(s). "
-                        f"Pre-compiled bytecode should not be distributed in skill packages."
+                        f"在 {pycache_dir}/ 下发现 __pycache__ 目录，"
+                        f"包含 {pyc_count} 个字节码文件。"
+                        f"预编译的字节码不应被分发到技能包中。"
                     ),
                     file_path=pycache_dir,
-                    remediation="Remove __pycache__ directories from skill packages. Ship source code only.",
+                    remediation="从技能包中删除 __pycache__ 目录，仅发布源代码。",
                     analyzer="static",
                 )
             )
@@ -80,14 +80,13 @@ def check_hidden_files(skill: Skill, policy: ScanPolicy) -> list[Finding]:
                         rule_id="HIDDEN_EXECUTABLE_SCRIPT",
                         category=ThreatCategory.OBFUSCATION,
                         severity=Severity.HIGH,
-                        title="Hidden executable script detected",
+                        title="检测到隱藏的可执行脚本",
                         description=(
-                            f"Hidden script file found: {rel_path}. "
-                            f"Hidden files (dotfiles) are often used to conceal malicious code "
-                            f"from casual inspection."
+                            f"发现隱藏脚本文件：{rel_path}。"
+                            f"隐藏文件（点文件）常被用于对随意检查隐藏恶意代码。"
                         ),
                         file_path=rel_path,
-                        remediation="Move script to a visible location or remove if not needed.",
+                        remediation="将脚本移动到可见位置，或在不需要时将其删除。",
                         analyzer="static",
                     )
                 )
@@ -98,14 +97,13 @@ def check_hidden_files(skill: Skill, policy: ScanPolicy) -> list[Finding]:
                         rule_id="HIDDEN_DATA_FILE",
                         category=ThreatCategory.OBFUSCATION,
                         severity=Severity.LOW,
-                        title="Hidden data file detected",
+                        title="检测到隱藏的数据文件",
                         description=(
-                            f"Hidden file found: {rel_path}. "
-                            f"Hidden files may contain concealed configuration or data "
-                            f"that should be reviewed."
+                            f"发现隱藏文件：{rel_path}。"
+                            f"隐藏文件可能包含需要审查的隐藏配置或数据。"
                         ),
                         file_path=rel_path,
-                        remediation="Move file to a visible location or document its purpose.",
+                        remediation="将文件移动到可见位置，或说明其用途。",
                         analyzer="static",
                     )
                 )

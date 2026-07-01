@@ -60,14 +60,13 @@ def check_file_inventory(skill: Skill, policy: ScanPolicy) -> list[Finding]:
                 rule_id="EXCESSIVE_FILE_COUNT",
                 category=ThreatCategory.POLICY_VIOLATION,
                 severity=Severity.LOW,
-                title="Skill package contains many files",
+                title="技能包包含大量文件",
                 description=(
-                    f"Skill package contains {len(skill.files)} files. "
-                    f"Large file counts increase attack surface and may indicate "
-                    f"bundled dependencies or unnecessary content."
+                    f"技能包共包含 {len(skill.files)} 个文件。"
+                    f"文件数量过多会增大攻击面，可能表明捆绑了依赖项或包含不必要内容。"
                 ),
                 file_path=".",
-                remediation="Review file inventory and remove unnecessary files.",
+                remediation="审查文件清单，删除不必要的文件。",
                 analyzer="static",
                 metadata={
                     "file_count": len(skill.files),
@@ -85,14 +84,13 @@ def check_file_inventory(skill: Skill, policy: ScanPolicy) -> list[Finding]:
                 rule_id="OVERSIZED_FILE",
                 category=ThreatCategory.POLICY_VIOLATION,
                 severity=Severity.LOW,
-                title="Oversized file in skill package",
+                title="技能包中存在超大文件",
                 description=(
-                    f"File {largest_file.relative_path} is {largest_size / 1024 / 1024:.1f}MB. "
-                    f"Large files in skill packages may contain hidden content or serve as "
-                    f"a vector for resource abuse."
+                    f"文件 {largest_file.relative_path} 大小为 {largest_size / 1024 / 1024:.1f}MB。"
+                    f"技能包中的大文件可能包含隐藏内容或被用于资源滥用攻击。"
                 ),
                 file_path=largest_file.relative_path,
-                remediation="Review large files and consider hosting externally.",
+                remediation="审查大文件，考虑将其托管到外部。",
                 analyzer="static",
             )
         )
@@ -106,16 +104,16 @@ def check_file_inventory(skill: Skill, policy: ScanPolicy) -> list[Finding]:
                     rule_id="ARCHIVE_CONTAINS_EXECUTABLE",
                     category=ThreatCategory.SUPPLY_CHAIN_ATTACK,
                     severity=Severity.HIGH,
-                    title="Archive contains executable script",
+                    title="压缩文件中包含可执行脚本",
                     description=(
-                        f"Executable script '{sf.relative_path}' was extracted from "
-                        f"archive '{sf.extracted_from}'. Archives can be used to conceal "
-                        f"malicious scripts from casual inspection."
+                        f"可执行脚本 '{sf.relative_path}' 是从 "
+                        f"压缩文件 '{sf.extracted_from}' 中提取的。"
+                        f"压缩文件可被用于对恶意脚本进行随意检查。"
                     ),
                     file_path=sf.relative_path,
                     remediation=(
-                        "Remove executable scripts from archives. "
-                        "Include scripts directly in the skill package for transparency."
+                        "从压缩文件中删除可执行脚本。"
+                        "直接将脚本包含在技能包中以提高透明度。"
                     ),
                     analyzer="static",
                     metadata={

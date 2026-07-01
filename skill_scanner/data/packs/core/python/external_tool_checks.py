@@ -42,15 +42,15 @@ def check_pdf_documents(skill: Skill, policy: ScanPolicy) -> list[Finding]:
     findings: list[Finding] = []
 
     suspicious_keywords: dict[str, tuple[Severity, str]] = {
-        "/JS": (Severity.CRITICAL, "Embedded JavaScript code"),
-        "/JavaScript": (Severity.CRITICAL, "JavaScript action dictionary"),
-        "/OpenAction": (Severity.HIGH, "Auto-execute action on open"),
-        "/AA": (Severity.HIGH, "Additional actions (auto-trigger)"),
-        "/Launch": (Severity.CRITICAL, "Launch external application"),
-        "/EmbeddedFile": (Severity.MEDIUM, "Embedded file attachment"),
-        "/RichMedia": (Severity.MEDIUM, "Rich media (Flash/video) content"),
-        "/XFA": (Severity.MEDIUM, "XFA form (can contain scripts)"),
-        "/AcroForm": (Severity.LOW, "Interactive form fields"),
+        "/JS": (Severity.CRITICAL, "嵌入的 JavaScript 代码"),
+        "/JavaScript": (Severity.CRITICAL, "JavaScript 动作字典"),
+        "/OpenAction": (Severity.HIGH, "打开时自动执行的动作"),
+        "/AA": (Severity.HIGH, "附加动作（自动触发）"),
+        "/Launch": (Severity.CRITICAL, "启动外部应用程序"),
+        "/EmbeddedFile": (Severity.MEDIUM, "嵌入的文件附件"),
+        "/RichMedia": (Severity.MEDIUM, "富媒体内容（Flash/视频）"),
+        "/XFA": (Severity.MEDIUM, "XFA 表单（可包含脚本）"),
+        "/AcroForm": (Severity.LOW, "交互式表单字段"),
     }
 
     for sf in skill.files:
@@ -103,16 +103,16 @@ def check_pdf_documents(skill: Skill, policy: ScanPolicy) -> list[Finding]:
                     rule_id="PDF_STRUCTURAL_THREAT",
                     category=ThreatCategory.COMMAND_INJECTION,
                     severity=max_severity,
-                    title="PDF contains suspicious structural elements",
+                    title="PDF 文件包含可疑的结构元素",
                     description=(
-                        f"Structural analysis of '{sf.relative_path}' detected "
-                        f"suspicious PDF keywords: {keyword_summary}.\n{detail_lines}\n"
-                        f"These elements can execute code when the PDF is opened."
+                        f"对 '{sf.relative_path}' 的结构分析检测到 "
+                        f"可疑的 PDF 关键字：{keyword_summary}。\n{detail_lines}\n"
+                        f"这些元素可在打开 PDF 时执行代码。"
                     ),
                     file_path=sf.relative_path,
                     remediation=(
-                        "Remove JavaScript actions and auto-execute triggers from PDF files. "
-                        "PDF files in skill packages should contain only static content."
+                        "从 PDF 文件中删除 JavaScript 动作和自动执行触发器。"
+                        "技能包中的 PDF 文件应仅包含静态内容。"
                     ),
                     analyzer="static",
                     metadata={
@@ -180,32 +180,32 @@ def check_office_documents(skill: Skill, policy: ScanPolicy) -> list[Finding]:
 
                 if ind_id == "vba_macros" and ind_value:
                     has_macros = True
-                    suspicious_indicators.append(f"VBA macros detected: {ind_value}")
+                    suspicious_indicators.append(f"VBA 宏已检测到：{ind_value}")
                 elif ind_id == "xlm_macros" and ind_value:
                     has_macros = True
-                    suspicious_indicators.append(f"XLM/Excel4 macros detected: {ind_value}")
+                    suspicious_indicators.append(f"XLM/Excel4 宏已检测到：{ind_value}")
                 elif ind_id == "encrypted" and ind_value:
                     is_encrypted = True
-                    suspicious_indicators.append(f"Document is encrypted: {ind_value}")
+                    suspicious_indicators.append(f"文档已加密：{ind_value}")
                 elif ind_id == "flash" and ind_value:
-                    suspicious_indicators.append(f"Embedded Flash content: {ind_value}")
+                    suspicious_indicators.append(f"嵌入的 Flash 内容：{ind_value}")
                 elif ind_id == "ObjectPool" and ind_value:
-                    suspicious_indicators.append(f"Embedded OLE objects: {ind_value}")
+                    suspicious_indicators.append(f"嵌入的 OLE 对象：{ind_value}")
                 elif ind_id == "ext_rels" and ind_value:
-                    suspicious_indicators.append(f"External relationships: {ind_value}")
+                    suspicious_indicators.append(f"外部关联关系：{ind_value}")
 
             if not suspicious_indicators:
                 continue
 
             if has_macros:
                 severity = Severity.CRITICAL
-                title = "Office document contains VBA macros"
+                title = "Office 文档包含 VBA 宏"
             elif is_encrypted:
                 severity = Severity.HIGH
-                title = "Office document is encrypted (resists analysis)"
+                title = "Office 文档已加密（阻砸分析）"
             else:
                 severity = Severity.MEDIUM
-                title = "Office document contains suspicious indicators"
+                title = "Office 文档包含可疑指标"
 
             findings.append(
                 Finding(
@@ -215,15 +215,14 @@ def check_office_documents(skill: Skill, policy: ScanPolicy) -> list[Finding]:
                     severity=severity,
                     title=title,
                     description=(
-                        f"Analysis of '{sf.relative_path}' detected:\n"
+                        f"对 '{sf.relative_path}' 的分析检测到：\n"
                         + "\n".join(f"  - {s}" for s in suspicious_indicators)
-                        + "\nMalicious macros in Office documents can execute code "
-                        "when the agent processes the file."
+                        + "\n修辞性 Office 文档中的恶意宏可在代理处理文件时执行代码。"
                     ),
                     file_path=sf.relative_path,
                     remediation=(
-                        "Remove VBA macros from Office documents. Use plain text, "
-                        "Markdown, or macro-free formats (.docx, .xlsx) instead."
+                        "从 Office 文档中删除 VBA 宏。使用纯文本、"
+                        "Markdown 或无宏格式（.docx、.xlsx）替代。"
                     ),
                     analyzer="static",
                     metadata={
@@ -298,18 +297,17 @@ def check_homoglyph_attacks(skill: Skill, policy: ScanPolicy) -> list[Finding]:
                 rule_id="HOMOGLYPH_ATTACK",
                 category=ThreatCategory.OBFUSCATION,
                 severity=Severity.HIGH,
-                title="Unicode homoglyph characters detected in code",
+                title="代码中检测到 Unicode 同形字符",
                 description=(
-                    f"File '{sf.relative_path}' contains characters from mixed Unicode "
-                    f"scripts that are visually identical to ASCII letters. "
-                    f"This technique can bypass pattern-matching security rules.\n"
+                    f"文件 '{sf.relative_path}' 包含来自混合 Unicode 脚本、视觉上与 ASCII 字母相同的字符。"
+                    f"此技术可被用于绕过基于模式匹配的安全规则。\n"
                     f"{line_details}{extra}"
                 ),
                 file_path=sf.relative_path,
                 line_number=reported[0][0],
                 remediation=(
-                    "Replace all non-ASCII lookalike characters with their ASCII "
-                    "equivalents. All code should use standard Latin characters."
+                    "将所有非 ASCII 类似字符替换为对应的 ASCII 字符。"
+                    "所有代码应使用标准拉丁字符。"
                 ),
                 analyzer="static",
                 metadata={

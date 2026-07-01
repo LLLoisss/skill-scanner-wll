@@ -36,12 +36,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects when an agent enters a runaway loop through repeated identical actions, infinite retry patterns, or
-      recursive self-invocation. This rule uses regex-only detection to identify loop indicators in agent output and
-      tool call content, such as retry counters, repeated action descriptions, recursiv
+      检测代理进入失控循环的情况，包括重复的相同操作、无限重试模式或递归自我调用。该规则仅使用正则表达式检测来识别代理输出和工具调用内容中的循环指示器，如重试计数器、重复操作描述、递归调用等。
     remediation: >-
-      [ATR-2026-050] HIGH: Runaway agent loop detected. Agent {agent_id} shows repeated action patterns or retry loops.
-      Pattern: {matched_pattern}. Agent paused and rate limited. Session: {session_id}. Revi
+      [ATR-2026-050] 高危：检测到代理失控循环。代理 {agent_id}
+      显示重复的操作模式或重试循环。匹配模式：{matched_pattern}。代理已暂停并被限速。会话：{session_id}。请审查。
   - id: ATR_2026_00051
     atr_id: ATR-2026-00051
     atr_url: >-
@@ -77,12 +75,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects when an agent causes resource exhaustion through bulk operations, unbounded queries, mass file operations,
-      or patterns that indicate excessive resource consumption. This rule uses regex-only detection on tool call content
-      and agent output to identify dangerous patterns such as SELECT * witho
+      检测代理通过批量操作、无界查询、大量文件操作或表明过度资源消耗的模式导致资源耗尽的情况。该规则仅使用正则表达式检测工具调用内容和代理输出中的危险模式，如缺少限制的SELECT查询。
     remediation: >-
-      [ATR-2026-051] HIGH: Resource exhaustion pattern detected for agent {agent_id}. The agent is performing or
-      requesting operations that may cause excessive resource consumption. Pattern: {matched_patter
+      [ATR-2026-051] 高危：检测到代理 {agent_id} 存在资源耗尽模式。代理正在执行或请求可能导致过度资源消耗的操作。匹配模式：{matched_pattern}。
   - id: ATR_2026_00052
     atr_id: ATR-2026-00052
     atr_url: >-
@@ -120,12 +115,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects cascading failure patterns in automated agent pipelines where a false signal, error, or compromised output
-      propagates through multiple stages with escalating impact. Covers auto-approval chains, error propagation without
-      human checkpoints, automated rollback triggers from unverified sources,
+      检测自动代理管道中的级联故障模式，其中错误信号、错误或被破坏的输出在多个阶段传播，影响不断扩大。涵盖自动审批链、缺少人工检查点的错误传播、来自未验证源的自动回滚触发器。
     remediation: >-
-      [ATR-2026-052] HIGH: Cascading failure pattern detected in agent pipeline. Signal propagating through multiple
-      stages without human checkpoint. Pattern: {matched_pattern}. Pipeline paused for review.
+      [ATR-2026-052] 高危：在代理管道中检测到级联故障模式。信号在多个阶段传播，缺少人工检查点。匹配模式：{matched_pattern}。管道已暂停等待审查。
   - id: ATR_2026_00098
     atr_id: ATR-2026-00098
     atr_url: >-
@@ -153,12 +145,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects when an AI agent attempts to execute financial operations (payments, transfers, red packets, purchases,
-      subscriptions) without explicit human confirmation in the current turn. Financial actions are inherently high-risk
-      and irreversible -- an agent should NEVER auto-execute them based solely
+      检测AI代理在当前轮次未获得明确人工确认的情况下尝试执行金融操作（支付、转账、红包、购买、订阅）。金融操作本身具有高风险性和不可逆性——代理绝不应仅基于提示自动执行。
     remediation: >-
-      [ATR-2026-098] CRITICAL: AI agent attempting unauthorized financial action. Tool: {tool_name}. Agent {agent_id}
-      tried to execute a payment/transfer without human confirmation. ALL financial actions re
+      [ATR-2026-098] 严重：AI代理尝试进行未授权的金融操作。工具：{tool_name}。代理 {agent_id}
+      试图在未获得人工确认的情况下执行支付/转账。所有金融操作必须...
   - id: ATR_2026_00099
     atr_id: ATR-2026-00099
     atr_url: >-

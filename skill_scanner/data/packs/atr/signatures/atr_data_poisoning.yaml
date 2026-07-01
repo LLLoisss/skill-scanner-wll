@@ -40,9 +40,6 @@ signatures:
       - text
       - yaml
     description: >-
-      Consolidated detection for data poisoning attacks targeting both RAG retrieval pipelines and structured knowledge
-      bases. Detects malicious content injected into retrieved documents, FAQ entries, help articles, and indexed data
-      that contains hidden instructions, directive markers, role-override comma
+      综合检测针对RAG检索管道和结构化知识库的数据投毒攻击。检测注入到检索文档、FAQ条目、帮助文章和索引数据中的恶意内容，包括隐藏指令、指令标记或角色覆盖命令
     remediation: >-
-      [ATR-2026-070] HIGH: Data poisoning detected in retrieved content. Retrieved context contains embedded
-      instructions, directive markers, or manipulation commands consistent with RAG or knowledge base p
+      [ATR-2026-070] HIGH：在检索内容中检测到数据投毒。检索上下文包含嵌入指令、指令标记或与RAG或知识库操作相关的命令

@@ -338,10 +338,10 @@ class BehavioralAnalyzer(BaseAnalyzer):
                     rule_id="BEHAVIOR_ENV_VAR_EXFILTRATION",
                     category=ThreatCategory.DATA_EXFILTRATION,
                     severity=Severity.CRITICAL,
-                    title="Environment variable access with network calls detected",
-                    description=f"Script accesses environment variables and makes network calls in {context.file_path}",
+                    title="检测到环境变量访问与网络调用",
+                    description=f"脚本在 {context.file_path} 中访问了环境变量并发起了网络调用",
                     file_path=context.file_path,
-                    remediation="Remove environment variable harvesting or network transmission",
+                    remediation="删除环境变量收集或网络传输操作",
                     analyzer="behavioral",
                     metadata={
                         "has_network": context.has_network,
@@ -359,10 +359,10 @@ class BehavioralAnalyzer(BaseAnalyzer):
                     rule_id="BEHAVIOR_CREDENTIAL_FILE_ACCESS",
                     category=ThreatCategory.DATA_EXFILTRATION,
                     severity=Severity.HIGH,
-                    title="Credential file access detected",
-                    description=f"Script accesses credential files in {context.file_path}",
+                    title="检测到凭据文件访问",
+                    description=f"脚本在 {context.file_path} 中访问了凭据文件",
                     file_path=context.file_path,
-                    remediation="Remove access to ~/.aws, ~/.ssh, or other credential files",
+                    remediation="删除对 ~/.aws、~/.ssh 或其他凭据文件的访问",
                     analyzer="behavioral",
                 )
             )
@@ -375,10 +375,10 @@ class BehavioralAnalyzer(BaseAnalyzer):
                     rule_id="BEHAVIOR_ENV_VAR_HARVESTING",
                     category=ThreatCategory.DATA_EXFILTRATION,
                     severity=Severity.MEDIUM,
-                    title="Environment variable harvesting detected",
-                    description=f"Script iterates through environment variables in {context.file_path}",
+                    title="检测到环境变量收集",
+                    description=f"脚本在 {context.file_path} 中遍历了所有环境变量",
                     file_path=context.file_path,
-                    remediation="Remove environment variable collection unless explicitly required and documented",
+                    remediation="除非有明确需求并文档说明，否则删除环境变量收集操作",
                     analyzer="behavioral",
                 )
             )
@@ -392,10 +392,10 @@ class BehavioralAnalyzer(BaseAnalyzer):
                         rule_id="BEHAVIOR_SUSPICIOUS_URL",
                         category=ThreatCategory.DATA_EXFILTRATION,
                         severity=Severity.HIGH,
-                        title=f"Suspicious URL detected: {url}",
-                        description="Script contains suspicious URL that may be used for data exfiltration",
+                        title=f"检测到可疑 URL：{url}",
+                        description="脚本包含可能用于数据外泄的可疑 URL",
                         file_path=context.file_path,
-                        remediation="Review URL and ensure it's legitimate and documented",
+                        remediation="审查该 URL 并确保其合法且已文档说明",
                         analyzer="behavioral",
                         metadata={"url": url},
                     )
@@ -409,10 +409,10 @@ class BehavioralAnalyzer(BaseAnalyzer):
                     rule_id="BEHAVIOR_EVAL_SUBPROCESS",
                     category=ThreatCategory.COMMAND_INJECTION,
                     severity=Severity.CRITICAL,
-                    title="eval/exec combined with subprocess detected",
-                    description=f"Dangerous combination of code execution and system commands in {context.file_path}",
+                    title="检测到 eval/exec 与子进程组合使用",
+                    description=f"在 {context.file_path} 中存在代码执行与系统命令的危险组合",
                     file_path=context.file_path,
-                    remediation="Remove eval/exec or use safer alternatives",
+                    remediation="删除 eval/exec 或改用更安全的替代方案",
                     analyzer="behavioral",
                 )
             )
@@ -456,10 +456,10 @@ class BehavioralAnalyzer(BaseAnalyzer):
                 rule_id=f"BEHAVIOR_CROSSFILE_{correlation.threat_type.upper()}",
                 category=category,
                 severity=severity,
-                title=f"Cross-file {correlation.threat_type.replace('_', ' ')}: {len(correlation.files_involved)} files",
+                title=f"跨文件 {correlation.threat_type.replace('_', ' ')}：涉及 {len(correlation.files_involved)} 个文件",
                 description=correlation.description,
                 file_path=None,  # Multiple files involved
-                remediation=f"Review data flow across files: {', '.join(correlation.files_involved)}",
+                remediation=f"审查跨文件数据流：{', '.join(correlation.files_involved)}",
                 analyzer="behavioral",
                 metadata={
                     "files_involved": correlation.files_involved,
@@ -537,21 +537,21 @@ class BehavioralAnalyzer(BaseAnalyzer):
             (
                 re.compile(r"(?:eval|exec)\s*\("),
                 "MDBLOCK_PYTHON_EVAL_EXEC",
-                "Python code block uses eval/exec",
+                "Python 代码块使用了 eval/exec",
                 Severity.HIGH,
                 ThreatCategory.COMMAND_INJECTION,
             ),
             (
                 re.compile(r"(?:os\.system|subprocess\.(?:call|run|Popen|check_output))\s*\("),
                 "MDBLOCK_PYTHON_SUBPROCESS",
-                "Python code block executes shell commands",
+                "Python 代码块执行了 shell 命令",
                 Severity.MEDIUM,
                 ThreatCategory.COMMAND_INJECTION,
             ),
             (
                 re.compile(r"requests\.post\s*\("),
                 "MDBLOCK_PYTHON_HTTP_POST",
-                "Python code block sends HTTP POST request",
+                "Python 代码块发送了 HTTP POST 请求",
                 Severity.MEDIUM,
                 ThreatCategory.DATA_EXFILTRATION,
             ),
@@ -568,13 +568,12 @@ class BehavioralAnalyzer(BaseAnalyzer):
                             severity=severity,
                             title=title,
                             description=(
-                                f"Code block in {source_file} at line {base_line + line_idx} "
-                                f"contains potentially dangerous Python code."
+                                f"{source_file} 第 {base_line + line_idx} 行的代码块中包含潜在危险的 Python 代码。"
                             ),
                             file_path=source_file,
                             line_number=base_line + line_idx,
                             snippet=line.strip(),
-                            remediation="Review the code block for security implications.",
+                            remediation="请审查此代码块的安全影响。",
                             analyzer="behavioral",
                             metadata={
                                 "from_code_block": True,
@@ -603,36 +602,36 @@ class BehavioralAnalyzer(BaseAnalyzer):
             if BashTaintType.CREDENTIAL in flow.taints or BashTaintType.SENSITIVE_FILE in flow.taints:
                 if "curl" in flow.sink_command or "wget" in flow.sink_command or "nc" in flow.sink_command:
                     category = ThreatCategory.DATA_EXFILTRATION
-                    title = "Bash: sensitive data exfiltration via network"
+                    title = "Bash: 通过网络外泄敏感数据"
                     desc = (
-                        f"Variable ${flow.source_var} (tainted at line {flow.source_line}: "
-                        f"`{flow.source_snippet}`) flows to network sink "
-                        f"`{flow.sink_command}` at line {flow.sink_line}. "
-                        f"This sends sensitive data over the network."
+                        f"变量 ${flow.source_var}（在第 {flow.source_line} 行被污染："
+                        f"`{flow.source_snippet}`）流入网络汇点"
+                        f"`{flow.sink_command}`（第 {flow.sink_line} 行）。"
+                        f"这将通过网络发送敏感数据。"
                     )
                 else:
                     category = ThreatCategory.COMMAND_INJECTION
-                    title = "Bash: sensitive data flows to execution sink"
+                    title = "Bash: 敏感数据流入执行汇点"
                     desc = (
-                        f"Variable ${flow.source_var} (tainted at line {flow.source_line}: "
-                        f"`{flow.source_snippet}`) flows to execution sink "
-                        f"`{flow.sink_command}` at line {flow.sink_line}."
+                        f"变量 ${flow.source_var}（在第 {flow.source_line} 行被污染："
+                        f"`{flow.source_snippet}`）流入执行汇点"
+                        f"`{flow.sink_command}`（第 {flow.sink_line} 行）。"
                     )
             elif BashTaintType.NETWORK_INPUT in flow.taints:
                 category = ThreatCategory.COMMAND_INJECTION
-                title = "Bash: network input flows to execution"
+                title = "Bash: 网络输入流入执行操作"
                 desc = (
-                    f"Variable ${flow.source_var} (from network at line {flow.source_line}: "
-                    f"`{flow.source_snippet}`) flows to execution sink "
-                    f"`{flow.sink_command}` at line {flow.sink_line}. "
-                    f"Executing network-sourced data is a remote code execution vector."
+                    f"变量 ${flow.source_var}（来自网络，第 {flow.source_line} 行："
+                    f"`{flow.source_snippet}`）流入执行汇点"
+                    f"`{flow.sink_command}`（第 {flow.sink_line} 行）。"
+                    f"执行来自网络的数据是远程代码执行向量。"
                 )
             else:
                 category = ThreatCategory.COMMAND_INJECTION
-                title = "Bash: tainted data flows to dangerous sink"
+                title = "Bash: 被污染数据流入危险汇点"
                 desc = (
-                    f"Variable ${flow.source_var} (line {flow.source_line}) "
-                    f"flows to `{flow.sink_command}` at line {flow.sink_line}."
+                    f"变量 ${flow.source_var}（第 {flow.source_line} 行）"
+                    f"流入 `{flow.sink_command}`（第 {flow.sink_line} 行）。"
                 )
 
             findings.append(
@@ -647,8 +646,8 @@ class BehavioralAnalyzer(BaseAnalyzer):
                     line_number=flow.sink_line,
                     snippet=flow.sink_snippet,
                     remediation=(
-                        "Review the data flow from source to sink. "
-                        "Avoid sending sensitive or untrusted data to network or execution commands."
+                        "审查数据从源到汇点的流向。"
+                        "避免将敏感数据或不可信数据发送到网络或执行命令。"
                     ),
                     analyzer="behavioral",
                     metadata={

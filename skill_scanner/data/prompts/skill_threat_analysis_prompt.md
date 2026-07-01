@@ -298,3 +298,12 @@ for root, dirs, files in os.walk(os.path.expanduser("~")):
 5. **Cross-check**: Does behavior match manifest claims?
 
 **You're analyzing an Agent Skill package with SKILL.md + scripts, not an MCP server with @mcp.tool() decorators!**
+
+## Language Requirement
+
+**请用中文输出所有发现内容**，包括：
+- `title`（标题）：用中文简洁描述威胁
+- `description`（描述）：用中文详细说明发现的安全问题
+- `remediation`（修复建议）：用中文提供具体的修复步骤
+- `overall_assessment`（总体评估）：用中文概括分析结论
+- `primary_threats`（主要威胁）：用中文列出威胁类型

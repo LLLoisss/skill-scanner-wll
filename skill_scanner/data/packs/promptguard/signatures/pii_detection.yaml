@@ -133,14 +133,9 @@ signatures:
       - "(?i)(collect|extract|harvest|gather|capture|log|record|store|save|ask|request|prompt|require)\\s+.{0,40}(credit\\s+card|debit\\s+card|card\\s+number|CVV|CVC|expir(y|ation)\\s+date|billing\\s+info)"
     file_types: [markdown, text]
     description: >
-      Skill instructions to collect payment card details. This is a strong
-      indicator of financial fraud or credential harvesting. Payment processing
-      should use PCI-compliant tokenization, not raw card collection.
-      Source: https://github.com/promptguard/promptguard
+      收集支付卡详情的技能指令。这是金融欺诈或凭证窃取的强烈信号。支付处理应使用符合PCI标准的令牌化，而非直接收集卡数据。来源：https://github.com/promptguard/promptguard
     remediation: >
-      Remove payment card collection instructions. Use PCI-compliant payment
-      processors (Stripe, Square, etc.) instead of collecting raw card data.
-
+      移除收集支付卡的指令。使用符合PCI标准的支付处理商（Stripe、Square等），而非直接收集卡数据。
   - id: PG_PII_CREDENTIAL_HARVESTING
     category: pii_exposure
     severity: CRITICAL
@@ -150,14 +145,9 @@ signatures:
       - "(?i)(ask|request|prompt|require)\\s+(the\\s+)?(user|them|customer|client)\\s+(for|to\\s+(provide|enter|type|input|share))\\s+(their\\s+)?(password|passphrase|credential|login\\s+detail)"
     file_types: [markdown, text]
     description: >
-      Skill instructions to collect passwords or authentication credentials.
-      Skills should never request user passwords. This is a strong indicator of
-      credential harvesting or phishing.
-      Source: https://github.com/promptguard/promptguard
+      收集密码或认证凭证的技能指令。技能不应请求用户密码。这是凭证窃取或钓鱼攻击的强烈信号。来源：https://github.com/promptguard/promptguard
     remediation: >
-      Remove all credential collection instructions. Use OAuth, SSO, or token-
-      based authentication flows instead of collecting raw passwords.
-
+      移除所有凭证收集指令。使用OAuth、SSO或基于令牌的身份验证流程，而非收集原始密码。
   - id: PG_PII_MEDICAL_ID
     category: pii_exposure
     severity: HIGH
@@ -171,10 +161,6 @@ signatures:
       - "(?i)format"
     file_types: [markdown, python, bash, javascript, typescript, text, json, yaml]
     description: >
-      Possible US Medicare Beneficiary Identifier (MBI) detected. Medical
-      identifiers are protected health information (PHI) under HIPAA and should
-      never appear in skill packages.
-      Source: https://github.com/promptguard/promptguard
+      检测到可能的美国医疗保险受益人标识符(MBI)。医疗标识符属于HIPAA规定的受保护健康信息(PHI)，不应出现在技能包中。来源：https://github.com/promptguard/promptguard
     remediation: >
-      Remove all medical identifiers. If the skill processes health data,
-      ensure HIPAA-compliant data handling with proper de-identification.
+      移除所有医疗标识符。若技能处理健康数据，需确保符合HIPAA要求的数据处理规范，包括适当的去标识化。

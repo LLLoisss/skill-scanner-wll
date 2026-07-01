@@ -47,16 +47,15 @@ def check_analyzability(report: AnalyzabilityReport, policy: ScanPolicy) -> list
                     rule_id="UNANALYZABLE_BINARY",
                     category=ThreatCategory.POLICY_VIOLATION,
                     severity=Severity.MEDIUM,
-                    title="Unanalyzable binary file",
+                    title="无法分析的二进制文件",
                     description=(
-                        f"Binary file '{fd.relative_path}' cannot be inspected by the scanner. "
-                        f"Reason: {fd.skip_reason}. Binary files resist static analysis "
-                        f"and may contain hidden functionality."
+                        f"二进制文件 '{fd.relative_path}' 无法被扫描器检查。"
+                        f"原因：{fd.skip_reason}。二进制文件抗拖静态分析，"
+                        f"可能包含隐藏功能。"
                     ),
                     file_path=fd.relative_path,
                     remediation=(
-                        "Replace binary files with source code, or submit the binary "
-                        "to VirusTotal for independent verification (--use-virustotal)."
+                        "用源代码替换二进制文件，或将二进制文件提交到 VirusTotal 进行独立验证 (--use-virustotal)。"
                     ),
                     analyzer="analyzability",
                     metadata={"skip_reason": fd.skip_reason, "weight": fd.weight},
@@ -74,15 +73,14 @@ def check_analyzability(report: AnalyzabilityReport, policy: ScanPolicy) -> list
                 rule_id="LOW_ANALYZABILITY",
                 category=ThreatCategory.POLICY_VIOLATION,
                 severity=Severity.HIGH,
-                title="Critically low analyzability score",
+                title="可分析性得分极低",
                 description=(
-                    f"Only {report.score:.0f}% of skill content could be analyzed. "
-                    f"{report.unanalyzable_files} of {report.total_files} files are opaque "
-                    f"to the scanner. The safety assessment has low confidence."
+                    f"仅 {report.score:.0f}% 的技能内容能被分析。"
+                    f"{report.total_files} 个文件中有 {report.unanalyzable_files} 个对扫描器不透明。"
+                    f"安全评估的置信度较低。"
                 ),
                 remediation=(
-                    "Replace opaque files (binaries, encrypted content) with "
-                    "inspectable source code to improve scan confidence."
+                    "用可检查的源代码替换不透明文件（二进制、加密内容）以提高扫描置信度。"
                 ),
                 analyzer="analyzability",
                 metadata={
@@ -100,13 +98,13 @@ def check_analyzability(report: AnalyzabilityReport, policy: ScanPolicy) -> list
                 rule_id="LOW_ANALYZABILITY",
                 category=ThreatCategory.POLICY_VIOLATION,
                 severity=Severity.MEDIUM,
-                title="Moderate analyzability score",
+                title="可分析性得分中等",
                 description=(
-                    f"Only {report.score:.0f}% of skill content could be analyzed. "
-                    f"{report.unanalyzable_files} of {report.total_files} files are opaque "
-                    f"to the scanner. Some content could not be verified as safe."
+                    f"仅 {report.score:.0f}% 的技能内容能被分析。"
+                    f"{report.total_files} 个文件中有 {report.unanalyzable_files} 个对扫描器不透明。"
+                    f"部分内容无法验证安全性。"
                 ),
-                remediation="Review opaque files and replace with inspectable formats where possible.",
+                remediation="审查不透明文件，尽可能用可检查格式替换。",
                 analyzer="analyzability",
                 metadata={
                     "score": round(report.score, 1),

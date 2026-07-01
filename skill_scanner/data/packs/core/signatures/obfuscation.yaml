@@ -9,8 +9,8 @@
     - "(?:base64\\.(?:b64decode|decodebytes)|atob\\s*\\()[^\\n]{0,140}(?:eval|exec|os\\.system|subprocess)"
     - "(?:eval|exec|os\\.system|subprocess)[^\\n]{0,140}(?:base64\\.(?:b64decode|decodebytes)|atob\\s*\\()"
   file_types: [python, bash, markdown, javascript, typescript]
-  description: "Base64 decode and execution chain (possible obfuscation)"
-  remediation: "Avoid encoded execution paths; decode and inspect content explicitly"
+  description: "Base64 解码执行链（可能为混淆）"
+  remediation: "避免使用编码的执行路径；显式解码并检查内容"
 
 - id: OBFUSCATION_HEX_BLOB
   category: obfuscation
@@ -23,8 +23,8 @@
     - "\"chars\"\\s*:"
     - "'chars'\\s*:"
   file_types: [python, javascript, typescript]
-  description: "Large hex-encoded blob (possible obfuscation)"
-  remediation: "Use clear code instead of hex encoding"
+  description: "大型 hex 编码数据块（可能为混淆）"
+  remediation: "使用明文代码而非 hex 编码"
 
 - id: OBFUSCATION_XOR_ENCODING
   category: obfuscation
@@ -33,8 +33,8 @@
     - "\\^\\s*0x[0-9a-fA-F]{2,}"
     - "\\bxor\\b[^\\n]{0,80}(?:decode|decrypt|obfuscat|payload|shellcode|exec|eval)"
   file_types: [python, javascript, typescript]
-  description: "XOR used in decode/execute context (possible obfuscation)"
-  remediation: "Use transparent transformations and document any required XOR logic"
+  description: "XOR 在解码/执行上下文中的使用（可能为混淆）"
+  remediation: "使用透明转换并记录任何必需的 XOR 逻辑"
 
 - id: OBFUSCATION_BINARY_FILE
   category: obfuscation
@@ -42,5 +42,5 @@
   patterns:
     - ".*"  # Special handling in analyzer
   file_types: [binary]
-  description: "Binary executable included in skill package"
-  remediation: "Remove binary files. Use Python/Bash scripts only"
+  description: "技能包中包含二进制可执行文件"
+  remediation: "删除二进制文件。仅使用 Python/Bash 脚本"

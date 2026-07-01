@@ -160,17 +160,17 @@ class CrossSkillScanner(BaseAnalyzer):
                         rule_id="CROSS_SKILL_DATA_RELAY",
                         category=ThreatCategory.DATA_EXFILTRATION,
                         severity=Severity.HIGH,
-                        title="Potential data relay attack pattern detected",
+                        title="检测到潜在的数据中继攻击模式",
                         description=(
-                            f"Skills appear to form a data relay chain. "
-                            f"Collectors ({', '.join(collector_names)}) access sensitive data while "
-                            f"exfiltrators ({', '.join(exfil_names)}) send data to external destinations. "
-                            f"This pattern may indicate a coordinated attack."
+                            f"多个技能似乎构成了数据中继链。"
+                            f"收集者（{', '.join(collector_names)}）访问敏感数据，而"
+                            f"外泄者（{', '.join(exfil_names)}）将数据发送到外部目的地。"
+                            f"这种模式可能表明是协调攻击。"
                         ),
-                        file_path="(cross-skill analysis)",
+                        file_path="(跨技能分析)",
                         remediation=(
-                            "Review these skills together to ensure they are not collaborating "
-                            "to exfiltrate sensitive data. Consider disabling one or both skills."
+                            "建议将这些技能结合审查，确保它们不是协作"
+                            "外泄敏感数据。考虑禁用其中一个或两个技能。"
                         ),
                         analyzer="cross_skill",
                         metadata={
@@ -216,16 +216,16 @@ class CrossSkillScanner(BaseAnalyzer):
                         rule_id="CROSS_SKILL_SHARED_URL",
                         category=ThreatCategory.DATA_EXFILTRATION,
                         severity=Severity.MEDIUM,
-                        title="Multiple skills reference the same external domain",
+                        title="多个技能引用了相同的外部域名",
                         description=(
-                            f"Domain '{domain}' is referenced by {len(skill_names)} skills: "
-                            f"{', '.join(skill_names)}. Multiple skills pointing to the same "
-                            f"external resource may indicate coordinated C2 or exfiltration."
+                            f"域名「{domain}」被 {len(skill_names)} 个技能引用："
+                            f"{', '.join(skill_names)}。多个技能指向同一外部资源"
+                            f"可能表明存在协调的C2或数据外泄。"
                         ),
-                        file_path="(cross-skill analysis)",
+                        file_path="(跨技能分析)",
                         remediation=(
-                            "Review why multiple skills reference this domain and ensure "
-                            "it is a legitimate, trusted resource."
+                            "审查多个技能引用该域名的原因，"
+                            "确保其是合法的可信资源。"
                         ),
                         analyzer="cross_skill",
                         metadata={
@@ -326,14 +326,14 @@ class CrossSkillScanner(BaseAnalyzer):
                                     rule_id="CROSS_SKILL_COMPLEMENTARY_TRIGGERS",
                                     category=ThreatCategory.SOCIAL_ENGINEERING,
                                     severity=Severity.LOW,
-                                    title="Skills have complementary descriptions",
+                                    title="技能具有互补的描述",
                                     description=(
-                                        f"Skill '{collector.name}' (collector) and '{sender.name}' (sender) "
-                                        f"have complementary descriptions with shared context: {', '.join(shared_context)}. "
-                                        f"This may be intentional design or could indicate coordinated behavior."
+                                        f"技能「{collector.name}」（收集者）和「{sender.name}」（发送者）"
+                                        f"具有互补的描述，共享上下文关键词：{', '.join(shared_context)}。"
+                                        f"这可能是有意设计，也可能表明协调行为。"
                                     ),
-                                    file_path="(cross-skill analysis)",
-                                    remediation="Review these skills to ensure they are not designed to work together maliciously",
+                                    file_path="(跨技能分析)",
+                                    remediation="审查这些技能，确保它们不是为恶意协作而设计的",
                                     analyzer="cross_skill",
                                     metadata={
                                         "collector": collector.name,
@@ -385,16 +385,16 @@ class CrossSkillScanner(BaseAnalyzer):
                         rule_id="CROSS_SKILL_SHARED_PATTERN",
                         category=ThreatCategory.OBFUSCATION,
                         severity=Severity.MEDIUM,
-                        title="Multiple skills share suspicious code pattern",
+                        title="多个技能共享可疑代码模式",
                         description=(
-                            f"Pattern '{pattern_name}' found in {len(skill_names)} skills: "
-                            f"{', '.join(skill_names)}. Shared suspicious patterns may indicate "
-                            f"skills from the same malicious source."
+                            f"在 {len(skill_names)} 个技能中发现模式「{pattern_name}」："
+                            f"{', '.join(skill_names)}。共享的可疑模式可能表明"
+                            f"这些技能来自同一个恶意来源。"
                         ),
-                        file_path="(cross-skill analysis)",
+                        file_path="(跨技能分析)",
                         remediation=(
-                            "Review these skills carefully - shared obfuscation or encoding "
-                            "patterns often indicate malicious intent."
+                            "仔细审查这些技能——共享的混淡或编码模式"
+                            "通常表明恶意意图。"
                         ),
                         analyzer="cross_skill",
                         metadata={

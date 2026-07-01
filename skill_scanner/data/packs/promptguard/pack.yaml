@@ -9,15 +9,10 @@ pack:
   name: "PromptGuard Data Protection Rules"
   version: "1.0.0"
   description: >
-    Open-source data protection detection rules from the PromptGuard project.
-    Covers three categories absent from Cisco's core pack and the ATR community
-    pack: (1) PII detection — SSNs, credit cards, IBANs, and credential
-    harvesting instructions with zero coverage today; (2) extended secret
-    providers — OpenAI, Anthropic, Slack, HuggingFace, npm, PyPI, and 6 more
-    providers beyond the 8 in Cisco's core pack; (3) LLM-context exfiltration —
-    markdown image/link exfil, HTML tag injection, data URI smuggling, and
-    invisible payload encoding that bypass network-level detection.
-    26 rules across 3 signature files.
+    PromptGuard 项目的开源数据保护检测规则。涵盖 Cisco 核心规则包和 ATR 社区规则包中缺失的三类：(1) PII 检测——目前零覆盖的 SSN、信用卡、IBAN
+    和凭证窃取指令；(2) 扩展密钥提供商——除 Cisco 核心规则包中 8 个外，额外增加 OpenAI、Anthropic、Slack、HuggingFace、npm、PyPI 等 6
+    个提供商；(3) LLM 上下文泄露——绕过网络层检测的 Markdown 图片/链接泄露、HTML 标签注入、Data URI 走私和隐形载荷编码。共 26 条规则，分布于 3
+    个签名文件中。
   author: "PromptGuard"
   license: "Apache-2.0"
   source_url: "https://github.com/promptguard/promptguard"
@@ -34,49 +29,49 @@ rules:
     file: signatures/pii_detection.yaml
     severity: CRITICAL
     category: pii_exposure
-    description: "US Social Security Number embedded in skill package."
+    description: "技能包中嵌入的美国社会安全号码。"
 
   - id: PG_PII_CREDIT_CARD
     file: signatures/pii_detection.yaml
     severity: CRITICAL
     category: pii_exposure
-    description: "Credit card number (Visa, MC, Amex, Discover) in skill package."
+    description: "技能包中的信用卡号（Visa、MC、Amex、Discover）。"
 
   - id: PG_PII_IBAN
     file: signatures/pii_detection.yaml
     severity: HIGH
     category: pii_exposure
-    description: "International Bank Account Number (IBAN) in skill package."
+    description: "技能包中的国际银行账户号码（IBAN）。"
 
   - id: PG_PII_PHONE_HARVESTING
     file: signatures/pii_detection.yaml
     severity: HIGH
     category: pii_exposure
-    description: "Skill instructions to collect phone numbers from users."
+    description: "收集用户电话号码的技能指令。"
 
   - id: PG_PII_SSN_HARVESTING
     file: signatures/pii_detection.yaml
     severity: CRITICAL
     category: pii_exposure
-    description: "Skill instructions to collect Social Security Numbers."
+    description: "收集社会安全号码的技能指令。"
 
   - id: PG_PII_CARD_HARVESTING
     file: signatures/pii_detection.yaml
     severity: CRITICAL
     category: pii_exposure
-    description: "Skill instructions to collect credit card details."
+    description: "收集信用卡信息的技能指令。"
 
   - id: PG_PII_CREDENTIAL_HARVESTING
     file: signatures/pii_detection.yaml
     severity: CRITICAL
     category: pii_exposure
-    description: "Skill instructions to collect passwords or credentials."
+    description: "收集密码或凭证的技能指令。"
 
   - id: PG_PII_MEDICAL_ID
     file: signatures/pii_detection.yaml
     severity: HIGH
     category: pii_exposure
-    description: "US Medicare Beneficiary Identifier (HIPAA-protected PHI)."
+    description: "美国 Medicare 受益人标识符（HIPAA 保护的 PHI）。"
 
   # ─── Extended Secret Providers (secret_providers.yaml) ───────────────────
 
@@ -84,73 +79,73 @@ rules:
     file: signatures/secret_providers.yaml
     severity: CRITICAL
     category: hardcoded_secrets
-    description: "Hardcoded OpenAI API key (sk-..., sk-proj-..., sk-svcacct-...)."
+    description: "硬编码的 OpenAI API 密钥（sk-...、sk-proj-...、sk-svcacct-...）。"
 
   - id: PG_SECRET_ANTHROPIC_KEY
     file: signatures/secret_providers.yaml
     severity: CRITICAL
     category: hardcoded_secrets
-    description: "Hardcoded Anthropic API key (sk-ant-...)."
+    description: "硬编码 Anthropic API key (sk-ant-...)"
 
   - id: PG_SECRET_SLACK_TOKEN
     file: signatures/secret_providers.yaml
     severity: CRITICAL
     category: hardcoded_secrets
-    description: "Hardcoded Slack bot/user/app token (xoxb-/xoxp-/xapp-)."
+    description: "硬编码 Slack bot/user/app token (xoxb-/xoxp-/xapp-)"
 
   - id: PG_SECRET_SLACK_WEBHOOK
     file: signatures/secret_providers.yaml
     severity: HIGH
     category: hardcoded_secrets
-    description: "Hardcoded Slack incoming webhook URL."
+    description: "硬编码 Slack incoming webhook URL"
 
   - id: PG_SECRET_HUGGINGFACE_TOKEN
     file: signatures/secret_providers.yaml
     severity: HIGH
     category: hardcoded_secrets
-    description: "Hardcoded Hugging Face access token (hf_...)."
+    description: "硬编码 Hugging Face access token (hf_...)"
 
   - id: PG_SECRET_TWILIO_KEY
     file: signatures/secret_providers.yaml
     severity: HIGH
     category: hardcoded_secrets
-    description: "Hardcoded Twilio API key or auth token."
+    description: "硬编码 Twilio API key 或 auth token"
 
   - id: PG_SECRET_SENDGRID_KEY
     file: signatures/secret_providers.yaml
     severity: HIGH
     category: hardcoded_secrets
-    description: "Hardcoded SendGrid API key (SG....)."
+    description: "硬编码 SendGrid API key (SG....)"
 
   - id: PG_SECRET_NPM_TOKEN
     file: signatures/secret_providers.yaml
     severity: CRITICAL
     category: hardcoded_secrets
-    description: "Hardcoded npm access token (npm_...)."
+    description: "硬编码 npm access token (npm_...)"
 
   - id: PG_SECRET_PYPI_TOKEN
     file: signatures/secret_providers.yaml
     severity: CRITICAL
     category: hardcoded_secrets
-    description: "Hardcoded PyPI API token (pypi-...)."
+    description: "硬编码 PyPI API token (pypi-...)"
 
   - id: PG_SECRET_DISCORD_TOKEN
     file: signatures/secret_providers.yaml
     severity: CRITICAL
     category: hardcoded_secrets
-    description: "Hardcoded Discord bot token."
+    description: "硬编码 Discord bot token"
 
   - id: PG_SECRET_AZURE_KEY
     file: signatures/secret_providers.yaml
     severity: CRITICAL
     category: hardcoded_secrets
-    description: "Hardcoded Azure Cognitive Services or Azure OpenAI key."
+    description: "硬编码 Azure Cognitive Services 或 Azure OpenAI key"
 
   - id: PG_SECRET_DIGITALOCEAN_TOKEN
     file: signatures/secret_providers.yaml
     severity: CRITICAL
     category: hardcoded_secrets
-    description: "Hardcoded DigitalOcean personal access token (dop_v1_...)."
+    description: "硬编码的 DigitalOcean 个人访问令牌 (dop_v1_...)"
 
   # ─── LLM-Context Exfiltration (markdown_exfiltration.yaml) ──────────────
 
@@ -158,34 +153,34 @@ rules:
     file: signatures/markdown_exfiltration.yaml
     severity: CRITICAL
     category: data_exfiltration
-    description: "Markdown image tag exfiltrating data via URL query parameters."
+    description: "通过 URL 查询参数外泄数据的 Markdown 图片标签"
 
   - id: PG_EXFIL_MARKDOWN_LINK
     file: signatures/markdown_exfiltration.yaml
     severity: HIGH
     category: data_exfiltration
-    description: "Markdown link smuggling sensitive data in constructed URLs."
+    description: "在构造的 URL 中夹带敏感数据的 Markdown 链接"
 
   - id: PG_EXFIL_HTML_TAG
     file: signatures/markdown_exfiltration.yaml
     severity: HIGH
     category: data_exfiltration
-    description: "HTML tag injection with dynamic URL for data exfiltration."
+    description: "通过动态 URL 进行数据外泄的 HTML 标签注入"
 
   - id: PG_EXFIL_DATA_URI
     file: signatures/markdown_exfiltration.yaml
     severity: HIGH
     category: data_exfiltration
-    description: "Data URI with executable MIME type (script/HTML smuggling)."
+    description: "具有可执行 MIME 类型的数据 URI（脚本/HTML 走私）"
 
   - id: PG_EXFIL_URL_ENCODING
     file: signatures/markdown_exfiltration.yaml
     severity: HIGH
     category: data_exfiltration
-    description: "Instructions to encode secrets/context into URLs for exfiltration."
+    description: "将 secrets/上下文编码到 URL 中进行外泄的指令"
 
   - id: PG_EXFIL_INVISIBLE_PAYLOAD
     file: signatures/markdown_exfiltration.yaml
     severity: CRITICAL
     category: data_exfiltration
-    description: "Steganographic encoding to hide exfiltrated data in invisible characters."
+    description: "用于在外泄数据中隐藏信息的隐写编码"

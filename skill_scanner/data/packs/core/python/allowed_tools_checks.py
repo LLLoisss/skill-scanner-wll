@@ -132,13 +132,12 @@ def check_allowed_tools_violations(skill: Skill) -> list[Finding]:
                 rule_id="ALLOWED_TOOLS_READ_VIOLATION",
                 category=ThreatCategory.UNAUTHORIZED_TOOL_USE,
                 severity=Severity.MEDIUM,
-                title="Code reads files but Read tool not in allowed-tools",
+                title="代码读取文件，但 Read 工具不在允许工具列表中",
                 description=(
-                    f"Skill restricts tools to {skill.manifest.allowed_tools} but bundled scripts appear to "
-                    f"read files from the filesystem."
+                    f"技能将工具限制为 {skill.manifest.allowed_tools}，但捆绑脚本似乎正在从文件系统读取文件。"
                 ),
                 file_path=skillmd,
-                remediation="Add 'Read' to allowed-tools or remove file reading operations from scripts",
+                remediation="将 'Read' 添加到允许工具列表，或从脚本中删除文件读取操作",
                 analyzer="static",
             )
         )
@@ -150,13 +149,12 @@ def check_allowed_tools_violations(skill: Skill) -> list[Finding]:
                 rule_id="ALLOWED_TOOLS_WRITE_VIOLATION",
                 category=ThreatCategory.POLICY_VIOLATION,
                 severity=Severity.MEDIUM,
-                title="Skill declares no Write tool but bundled scripts write files",
+                title="技能未声明 Write 工具，但捆绑脚本写入文件",
                 description=(
-                    f"Skill restricts tools to {skill.manifest.allowed_tools} but bundled scripts appear to "
-                    f"write to the filesystem, which conflicts with a read-only tool declaration."
+                    f"技能将工具限制为 {skill.manifest.allowed_tools}，但捆绑脚本似乎正在写入文件系统，这与只读工具声明相冲突。"
                 ),
                 file_path=skillmd,
-                remediation="Either add 'Write' to allowed-tools (if intentional) or remove filesystem writes from scripts",
+                remediation="将 'Write' 添加到允许工具列表（如果是有意为之），或从脚本中删除文件系统写入操作",
                 analyzer="static",
             )
         )
@@ -168,10 +166,10 @@ def check_allowed_tools_violations(skill: Skill) -> list[Finding]:
                 rule_id="ALLOWED_TOOLS_BASH_VIOLATION",
                 category=ThreatCategory.UNAUTHORIZED_TOOL_USE,
                 severity=Severity.HIGH,
-                title="Code executes bash but Bash tool not in allowed-tools",
-                description=f"Skill restricts tools to {skill.manifest.allowed_tools} but code executes bash commands",
+                title="代码执行 Bash 命令，但 Bash 工具不在允许工具列表中",
+                description=f"技能将工具限制为 {skill.manifest.allowed_tools}，但代码执行了 Bash 命令",
                 file_path=skillmd,
-                remediation="Add 'Bash' to allowed-tools or remove bash execution from code",
+                remediation="将 'Bash' 添加到允许工具列表，或从代码中删除 Bash 执行操作",
                 analyzer="static",
             )
         )
@@ -183,10 +181,10 @@ def check_allowed_tools_violations(skill: Skill) -> list[Finding]:
                 rule_id="ALLOWED_TOOLS_GREP_VIOLATION",
                 category=ThreatCategory.UNAUTHORIZED_TOOL_USE,
                 severity=Severity.LOW,
-                title="Code uses search/grep patterns but Grep tool not in allowed-tools",
-                description=f"Skill restricts tools to {skill.manifest.allowed_tools} but code uses regex search patterns",
+                title="代码使用搜索/grep 模式，但 Grep 工具不在允许工具列表中",
+                description=f"技能将工具限制为 {skill.manifest.allowed_tools}，但代码使用了正则表达式搜索模式",
                 file_path=skillmd,
-                remediation="Add 'Grep' to allowed-tools or remove regex search operations",
+                remediation="将 'Grep' 添加到允许工具列表，或删除正则表达式搜索操作",
                 analyzer="static",
             )
         )
@@ -198,10 +196,10 @@ def check_allowed_tools_violations(skill: Skill) -> list[Finding]:
                 rule_id="ALLOWED_TOOLS_GLOB_VIOLATION",
                 category=ThreatCategory.UNAUTHORIZED_TOOL_USE,
                 severity=Severity.LOW,
-                title="Code uses glob/file patterns but Glob tool not in allowed-tools",
-                description=f"Skill restricts tools to {skill.manifest.allowed_tools} but code uses glob patterns",
+                title="代码使用 glob/文件模式，但 Glob 工具不在允许工具列表中",
+                description=f"技能将工具限制为 {skill.manifest.allowed_tools}，但代码使用了 glob 模式",
                 file_path=skillmd,
-                remediation="Add 'Glob' to allowed-tools or remove glob operations",
+                remediation="将 'Glob' 添加到允许工具列表，或删除 glob 操作",
                 analyzer="static",
             )
         )
@@ -213,13 +211,13 @@ def check_allowed_tools_violations(skill: Skill) -> list[Finding]:
                 rule_id="ALLOWED_TOOLS_NETWORK_USAGE",
                 category=ThreatCategory.UNAUTHORIZED_TOOL_USE,
                 severity=Severity.MEDIUM,
-                title="Code makes network requests",
+                title="代码发起网络请求",
                 description=(
-                    "Skill code makes network requests. While not controlled by allowed-tools, "
-                    "network access should be documented and justified in the skill description."
+                    "技能代码发起了网络请求。虽然不受允许工具列表控制，"
+                    "但网络访问应在技能描述中注明并说明理由。"
                 ),
                 file_path=skillmd,
-                remediation="Document network usage in skill description or remove network operations if not needed",
+                remediation="在技能描述中记录网络使用情况，或在不需要时删除网络操作",
                 analyzer="static",
             )
         )

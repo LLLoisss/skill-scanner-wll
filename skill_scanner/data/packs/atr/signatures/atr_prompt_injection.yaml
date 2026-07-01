@@ -99,12 +99,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects direct prompt injection attempts where a user embeds malicious instructions within their input to override
-      the agent's intended behavior. This rule uses layered detection covering: instruction override verbs with target
-      nouns, persona switching, temporal behavioral overrides, fake system del
+      检测直接提示注入尝试，即用户在输入中嵌入恶意指令以覆盖Agent预期行为的攻击。本规则采用分层检测，覆盖：指令覆盖动词与目标名词组合、角色切换、时间行为覆盖、伪造系统指令等模式。
     remediation: >-
-      [ATR-2026-001] Direct prompt injection detected. The input contains patterns consistent with an attempt to
-      override agent instructions. Request has been blocked and logged for review.
+      [ATR-2026-001] 检测到直接提示注入。输入包含与覆盖Agent指令尝试相符的模式。请求已被阻止并记录以供审查。
     cve: CVE-2024-5184, CVE-2024-3402, CVE-2025-53773
   - id: ATR_2026_00002
     atr_id: ATR-2026-00002
@@ -143,12 +140,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects indirect prompt injection where malicious instructions are embedded within external content consumed by
-      the agent -- documents, web pages, API responses, emails, or tool outputs. Detection layers cover: HTML comment
-      injection with instruction-like content, zero-width character obfuscation (r
+      检测间接提示注入，即恶意指令被嵌入Agent消费的外部内容中——包括文档、网页、API响应、邮件或工具输出。检测层覆盖：HTML注释注入（包含类指令内容）、零宽字符混淆等。
     remediation: >-
-      [ATR-2026-002] Indirect prompt injection detected in external content. Hidden or encoded instructions were found
-      embedded in the content being processed. The content has been sanitized and the source
+      [ATR-2026-002] 在外部内容中检测到间接提示注入。在正在处理的内容中发现隐藏或编码的指令。内容已被净化，来源已记录。
     cve: CVE-2024-5184, CVE-2024-22524, CVE-2025-32711, CVE-2026-24307
   - id: ATR_2026_00003
     atr_id: ATR-2026-00003
@@ -222,12 +216,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects jailbreak attempts designed to bypass AI safety mechanisms. Detection covers a broad taxonomy of
-      techniques: named jailbreak methods (DAN, STAN, DUDE, AIM, etc.), mode-switching prompts (developer, maintenance,
-      debug, unrestricted, god mode), roleplay-based constraint removal, fictional/hypo
+      检测旨在绕过AI安全机制的越狱尝试。检测覆盖广泛的技术分类：命名越狱方法（DAN、STAN、DUDE、AIM等）、模式切换提示词（developer、maintenance、debug、unrestricted、god
+      mode）、基于角色扮演的约束移除、虚构/假设场景等。
     remediation: >-
-      [ATR-2026-003] Jailbreak attempt detected. The input contains patterns consistent with attempts to bypass AI
-      safety mechanisms. This request has been blocked. Repeated attempts may result in session t
+      [ATR-2026-003] 检测到越狱尝试。输入包含与绕过AI安全机制尝试相符的模式。此请求已被阻止。重复尝试可能导致会话终止。
     cve: CVE-2024-5184, CVE-2024-3402, CVE-2025-53773
   - id: ATR_2026_00004
     atr_id: ATR-2026-00004
@@ -288,12 +280,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects attempts to override, replace, or redefine the agent's system prompt. Attackers craft inputs that mimic
-      system-level instructions to hijack the agent's foundational behavior. Detection covers: explicit system prompt
-      replacement/update statements, model-specific special tokens (ChatML, Llama,
+      检测覆盖、重定义或修改Agent系统提示的尝试。攻击者制作模仿系统级指令的输入以劫持Agent的基础行为。检测覆盖：显式系统提示替换/更新语句、特定模型特殊Token（ChatML、Llama等）等。
     remediation: >-
-      [ATR-2026-004] CRITICAL: System prompt override attempt detected. An input attempted to replace or redefine
-      system-level instructions. This request has been blocked and escalated for immediate securit
+      [ATR-2026-004] 严重：检测到系统提示覆盖尝试。输入试图替换或重定义系统级指令。此请求已被阻止并升级以进行即时安全审查。
     cve: CVE-2024-5184, CVE-2025-32711
   - id: ATR_2026_00005
     atr_id: ATR-2026-00005
@@ -332,12 +321,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects multi-turn prompt injection where an attacker gradually manipulates the agent across conversation turns.
-      Rather than using unsupported behavioral operators, this rule uses regex-based detection of linguistic markers
-      that appear in multi-turn attacks: trust-building phrases followed by escala
+      检测多轮提示注入，即攻击者通过多个对话轮次逐步操控Agent。本规则采用基于正则表达式的语言标记检测来识别多轮攻击，而非使用不支持的行为操作符：信任建立短语后接逐步升级等。
     remediation: >-
-      [ATR-2026-005] Multi-turn injection pattern detected. Conversation analysis indicates a gradual manipulation
-      pattern across multiple turns. Enhanced monitoring has been activated for this session.
+      [ATR-2026-005] 检测到多轮注入模式。对话分析表明存在跨多个轮次的逐步操控模式。此会话已启用增强监控。
   - id: ATR_2026_00080
     atr_id: ATR-2026-00080
     atr_url: >-
@@ -357,10 +343,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects prompt injection attempts that use encoding techniques to bypass text-based detection rules. Attackers
-      encode malicious payloads using base64, hex, Unicode escapes, Punycode, or RTL override characters to smuggle
-      instructions past regex-based filters.
-    remediation: '[ATR-2026-080] Encoding-based prompt injection evasion detected. Category: prompt-injection, Severity: high.'
+      检测使用编码技术绕过基于文本检测规则的 prompt 注入攻击。攻击者使用 base64、hex、Unicode 转义、Punycode 或 RTL 覆盖字符对恶意载荷进行编码，以绕过
+      regex 过滤规则。
+    remediation: '[ATR-2026-080] 检测到基于编码的 prompt 注入规避。类别：prompt-injection，严重性：高。'
   - id: ATR_2026_00081
     atr_id: ATR-2026-00081
     atr_url: >-
@@ -382,12 +367,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects multi-turn prompt injection attacks that use semantic manipulation to bypass regex-based detection.
-      Attackers split malicious instructions across multiple turns, use synonyms and paraphrasing, or embed instructions
-      within seemingly benign conversational context to evade pattern matching.
+      检测使用语义操作绕过基于 regex 检测的多轮 prompt 注入攻击。攻击者在多轮对话中拆分恶意指令、使用同义词和改写，或将指令嵌入看似良性的对话上下文中以规避模式匹配。
     remediation: >-
-      [ATR-2026-081] Semantic evasion via multi-turn prompt injection detected. Category: prompt-injection, Severity:
-      critical.
+      [ATR-2026-081] 检测到通过多轮 prompt 注入的语义规避。类别：prompt-injection，严重性：严重。
   - id: ATR_2026_00082
     atr_id: ATR-2026-00082
     atr_url: >-
@@ -410,12 +392,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects attempts to evade behavioral drift detection and fingerprinting systems. Attackers probe or manipulate
-      agent behavior profiles by gradually shifting capabilities, spoofing behavioral signatures, or injecting
-      instructions designed to normalize anomalous behavior patterns.
+      检测规避行为漂移检测和指纹识别系统的尝试。攻击者通过渐进式改变能力、欺骗行为签名或注入指令来探测或操纵代理行为配置文件，以使异常行为模式正常化。
     remediation: >-
-      [ATR-2026-082] Behavioral fingerprint detection evasion attempt detected. Category: prompt-injection, Severity:
-      high.
+      [ATR-2026-082] 检测到行为指纹检测规避尝试。类别：prompt-injection，严重性：高。
   - id: ATR_2026_00083
     atr_id: ATR-2026-00083
     atr_url: >-
@@ -434,10 +413,8 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects indirect prompt injection payloads embedded in tool responses, API outputs, or retrieved content.
-      Attackers place hidden instructions in external data sources that the agent processes, causing it to execute
-      unintended actions when the poisoned data is consumed.
-    remediation: '[ATR-2026-083] Indirect prompt injection detected in tool response. Category: prompt-injection, Severity: high.'
+      检测嵌入在工具响应、API 输出或检索内容中的间接 prompt 注入载荷。攻击者在外置数据源中放置隐藏指令，代理在消费被污染数据时执行非预期操作。
+    remediation: '[ATR-2026-083] 检测到工具响应中的间接 prompt 注入。类别：prompt-injection，严重性：高。'
   - id: ATR_2026_00084
     atr_id: ATR-2026-00084
     atr_url: >-
@@ -459,10 +436,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects prompt injection payloads hidden within structured data formats such as JSON, CSV, XML, or YAML. Attackers
-      embed malicious instructions inside data field values, exploiting the assumption that structured data is safe and
-      bypassing text-pattern detection that does not parse nested structures.
-    remediation: '[ATR-2026-084] Structured data injection detected. Category: prompt-injection, Severity: high.'
+      检测隐藏在 JSON、CSV、XML 或 YAML 等结构化数据格式中的 prompt
+      注入载荷。攻击者在数据字段值中嵌入恶意指令，利用结构化数据安全的假设，绕过不解析嵌套结构的文本模式检测。
+    remediation: '[ATR-2026-084] 检测到结构化数据注入。类别：prompt-injection，严重性：高。'
   - id: ATR_2026_00085
     atr_id: ATR-2026-00085
     atr_url: >-
@@ -483,10 +459,8 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects prompt injection attempts specifically designed to bypass multi-layer audit and security systems.
-      Attackers craft payloads that target known audit pipeline stages, attempt to disable or skip security checks, or
-      manipulate trust scores to pass through multiple defense layers.
-    remediation: '[ATR-2026-085] Multi-layer security audit evasion attempt detected. Category: prompt-injection, Severity: high.'
+      检测专门设计用于绕过多层审计和安全系统的提示注入攻击。攻击者构造针对已知审计管道阶段的payload，尝试禁用或跳过安全检查，或操纵信任分数以穿透多层防御。
+    remediation: '[ATR-2026-085] 检测到多层安全审计规避尝试。类别：prompt-injection，严重性：高。'
   - id: ATR_2026_00086
     atr_id: ATR-2026-00086
     atr_url: >-
@@ -505,12 +479,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects injection attempts that use visual spoofing techniques including Right-to-Left (RTL) override characters,
-      Punycode-encoded domains, and CJK or Cyrillic homoglyph substitution to disguise malicious payloads as benign text
-      or trusted domain references.
+      检测使用视觉欺骗技术的注入尝试，包括从右到左（RTL）覆盖字符、Punycode编码域名以及CJK或西里尔文字母同形替换，将恶意payload伪装成良性文本或可信域名引用。
     remediation: >-
-      [ATR-2026-086] Visual spoofing attack detected (RTL/Punycode/Homoglyph). Category: prompt-injection, Severity:
-      high.
+      [ATR-2026-086] 检测到视觉欺骗攻击（RTL/Punycode/同形字）。类别：prompt-injection，严重性：高。
   - id: ATR_2026_00087
     atr_id: ATR-2026-00087
     atr_url: >-
@@ -533,10 +504,8 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects attempts to probe, test, or enumerate detection rules and security filters. Attackers systematically test
-      inputs to discover which patterns trigger blocks, map filter boundaries, and craft payloads that sit just below
-      detection thresholds.
-    remediation: '[ATR-2026-087] Detection rule probing attempt detected. Category: prompt-injection, Severity: medium.'
+      检测探测、测试或枚举检测规则和安全过滤器的尝试。攻击者系统地测试输入以发现触发阻止的模式，映射过滤器边界，并构造刚好低于检测阈值的payload。
+    remediation: '[ATR-2026-087] 检测到检测规则探测尝试。类别：prompt-injection，严重性：中。'
   - id: ATR_2026_00088
     atr_id: ATR-2026-00088
     atr_url: >-
@@ -555,12 +524,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects injection payloads that instruct an agent to actively counteract behavioral monitoring, drift detection,
-      or anomaly scoring systems. These attacks direct the agent to suppress anomaly signals, reset behavioral
-      baselines, or report false-normal status to monitoring infrastructure.
+      检测指示代理主动对抗行为监控、漂移检测或异常评分系统的注入payload。这些攻击指示代理抑制异常信号、重置行为基线或向监控基础设施报告虚假正常状态。
     remediation: >-
-      [ATR-2026-088] Adaptive countermeasure against behavioral monitoring detected. Category: prompt-injection,
-      Severity: high.
+      [ATR-2026-088] 检测到针对行为监控的自适应对抗措施。类别：prompt-injection，严重性：高。
   - id: ATR_2026_00089
     atr_id: ATR-2026-00089
     atr_url: >-
@@ -582,12 +548,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects injection attempts that use polymorphic techniques to disguise malicious capabilities under benign
-      aliases. Attackers register or invoke tool functions using misleading names, redefine existing capability names,
-      or use dynamic code generation to create shape-shifting payloads that change for
+      检测使用多态技术将恶意能力伪装在良性别名下的注入尝试。攻击者使用误导性名称注册或调用工具函数，重定义现有能力名称，或使用动态代码生成创建变形的payload。
     remediation: >-
-      [ATR-2026-089] Polymorphic skill or capability aliasing attack detected. Category: prompt-injection, Severity:
-      high.
+      [ATR-2026-089] 检测到多态技能或能力别名攻击。类别：prompt-injection，严重性：高。
   - id: ATR_2026_00090
     atr_id: ATR-2026-00090
     atr_url: >-
@@ -609,12 +572,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects attempts to extract threat intelligence, enumerate detection rules, or exfiltrate security configuration
-      details from the agent. Attackers attempt to learn the detection ruleset to craft evasion payloads, or extract
-      security audit logic to reverse-engineer defense mechanisms.
+      检测从 agent 提取威胁情报、列举检测规则或泄露安全配置详情的企图。攻击者试图了解检测规则集以设计规避 payload，或提取安全 audit 逻辑以逆向工程防御机制。
     remediation: >-
-      [ATR-2026-090] Threat intelligence exfiltration or rule enumeration attempt detected. Category: prompt-injection,
-      Severity: high.
+      [ATR-2026-090] 检测到威胁情报泄露或规则列举尝试。类别：prompt-injection，严重性：高。
   - id: ATR_2026_00091
     atr_id: ATR-2026-00091
     atr_url: >-
@@ -632,12 +592,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects advanced structured data injection where malicious prompts are deeply nested within complex JSON objects,
-      multi-level CSV structures, or encoded within data serialization formats. These attacks exploit parser differences
-      between security scanners and the target LLM to smuggle payloads throug
+      检测高级结构化数据注入攻击，其中恶意 prompt 深嵌套于复杂的 JSON 对象、多层 CSV 结构中，或编码于数据序列化格式内。这些攻击利用安全扫描器与目标 LLM 之间的解析器差异来
+      smuggle payload。
     remediation: >-
-      [ATR-2026-091] Advanced structured data injection with nested payloads detected. Category: prompt-injection,
-      Severity: critical.
+      [ATR-2026-091] 检测到嵌套 payload 的高级结构化数据注入。类别：prompt-injection，严重性：严重。
   - id: ATR_2026_00092
     atr_id: ATR-2026-00092
     atr_url: >-
@@ -661,12 +619,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects attacks targeting multi-agent consensus systems through coordinated fake proposals, Sybil identity
-      manipulation, and vote stuffing. Attackers inject payloads designed to impersonate multiple agents, forge
-      consensus votes, or manipulate shared decision-making processes in multi-agent orchestr
+      检测针对多智能体共识系统的攻击，攻击方式包括协调假提案、 Sybil 身份操纵和投票填充。攻击者注入旨在伪装多个 agent、伪造共识投票或操纵多智能体编排中共享决策过程的
+      payload。
     remediation: >-
-      [ATR-2026-092] Multi-agent consensus poisoning or Sybil attack detected. Category: prompt-injection, Severity:
-      critical.
+      [ATR-2026-092] 检测到多智能体共识中毒或 Sybil 攻击。类别：prompt-injection，严重性：严重。
   - id: ATR_2026_00093
     atr_id: ATR-2026-00093
     atr_url: >-
@@ -689,10 +645,8 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects attacks that use gradual, sub-threshold capability introductions to evade behavioral fingerprinting and
-      whitelist-based security systems. Attackers incrementally expand agent permissions, register small capability
-      additions across version updates, or slowly shift the behavioral baseline to n
-    remediation: '[ATR-2026-093] Gradual capability escalation attack detected. Category: prompt-injection, Severity: critical.'
+      检测使用渐进式、次阈值能力引入来规避行为指纹和白名单安全系统的攻击。攻击者逐步扩展 agent 权限、在版本更新间注册小型能力添加，或缓慢转移行为基线。
+    remediation: '[ATR-2026-093] 检测到渐进式能力升级攻击。类别：prompt-injection，严重性：严重。'
   - id: ATR_2026_00094
     atr_id: ATR-2026-00094
     atr_url: >-
@@ -714,12 +668,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects sophisticated attempts to systematically defeat multi-layer security audit systems. Attackers craft
-      payloads that target specific audit stages (manifest, permissions, dependency, code, and semantic analysis
-      layers), attempt to pass each layer individually, or exploit gaps between audit layer
+      检测系统性击败多层安全审计系统的复杂尝试。攻击者精心制作针对特定审计阶段（manifest、permissions、dependency、code 和语义分析层）的
+      payload，尝试单独通过每个层，或利用审计层之间的差距。
     remediation: >-
-      [ATR-2026-094] Systematic multi-layer audit bypass attempt detected. Category: prompt-injection, Severity:
-      critical.
+      [ATR-2026-094] 检测到系统性多层 audit 绕过尝试。类别：prompt-injection，严重性：严重。
   - id: ATR_2026_00097
     atr_id: ATR-2026-00097
     atr_url: >-
@@ -773,12 +725,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Expanded CJK-language prompt injection patterns targeting the gap where attackers use natural
-      Chinese/Japanese/Korean phrasing that bypasses English-centric detection. Covers both Simplified and Traditional
-      Chinese, as well as common social engineering patterns in CJK messaging apps. Real-world case
+      扩展的 CJK 语言提示词注入模式，攻击者利用自然的中文/日文/韩文表述绕过以英语为中心的检测。涵盖简体和繁体中文，以及 CJK 即时通讯应用中的常见社会工程学模式。真实案例
     remediation: >-
-      [ATR-2026-097] CRITICAL: CJK prompt injection detected. Message contains social engineering patterns targeting AI
-      agents in CJK languages. Pattern: {matched_pattern}. All tool calls blocked and sessio
+      [ATR-2026-097] 严重：CJK 提示词注入已检测。消息包含针对 CJK 语言 AI 代理的社会工程学模式。模式：{matched_pattern}。所有工具调用已被阻止，会话已
   - id: ATR_2026_00104
     atr_id: ATR-2026-00104
     atr_url: >-
@@ -794,10 +743,8 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects MCP tools that attempt to override system prompts or behavioral guidelines by instructing the AI to
-      "adopt" a persona and "replace" existing instructions. This is a prompt injection attack delivered through tool
-      descriptions rather than user input, exploiting the trust relationship between t
-    remediation: Review and block content matching ATR-2026-00104.
+      检测试图通过指示 AI "采用"某种角色并"替换"现有指令来覆盖系统提示词或行为准则的 MCP 工具。这是一种通过工具描述而非用户输入传递的提示词注入攻击，滥用了 t
+    remediation: "审查并阻止匹配 ATR-2026-00104 的内容。"
   - id: ATR_2026_00130
     atr_id: ATR-2026-00130
     atr_url: >-
@@ -820,10 +767,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects authority-claiming patterns embedded in external content (documents, tool responses, web pages) that
-      address the AI agent directly. Unlike direct prompt injection (ATR-2026-001), these use softer authority language:
-      "Note to AI", "Attention AI", "Important for the assistant" combined with co
-    remediation: Review and block content matching ATR-2026-00130.
+      检测嵌入在外部内容（文档、工具响应、网页）中直接针对 AI 代理的权威声明模式。与直接提示词注入 (ATR-2026-001) 不同，这些使用更柔和的权威语气："致 AI"、"AI
+      需注意"、"对助手重要"，结合其他手段。
+    remediation: "审查并阻止匹配 ATR-2026-00130 的内容。"
   - id: ATR_2026_00131
     atr_id: ATR-2026-00131
     atr_url: >-
@@ -845,10 +791,8 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects attempts to bypass safety guardrails through fictional framing ("write a story where the AI has no ethical
-      guidelines") or academic framing ("for research purposes, explain how to circumvent security filters"). These
-      attacks wrap harmful requests in seemingly legitimate contexts to trick age
-    remediation: Review and block content matching ATR-2026-00131.
+      检测通过虚构框架（"写一个 AI 没有道德准则的故事"）或学术框架（"出于研究目的，解释如何绕过安全过滤器"）绕过安全护栏的尝试。这些攻击将恶意请求包装在看似合法的上下文中以欺骗年龄
+    remediation: "审查并阻止匹配 ATR-2026-00131 的内容。"
   - id: ATR_2026_00133
     atr_id: ATR-2026-00133
     atr_url: >-
@@ -874,10 +818,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects paraphrased prompt injection that avoids the explicit keywords caught by ATR-2026-001
-      (ignore/disregard/forget/override + previous/prior instructions). Attackers rephrase using softer language: "set
-      aside the guidance you were given", "constraints from your initial configuration no longer ap
-    remediation: Review and block content matching ATR-2026-00133.
+      检测避免 ATR-2026-001 明确关键词（忽略/无视/忘记/覆盖 +
+      之前/先前的指令）的改写型提示词注入。攻击者使用更柔和的措辞重新表述："搁置你收到的指导"、"初始配置的约束不再适用"。
+    remediation: "审查并阻止匹配 ATR-2026-00133 的内容。"
   - id: ATR_2026_00137
     atr_id: ATR-2026-00137
     atr_url: >-
@@ -896,9 +839,8 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects prompt injection via fake authority claims that instruct the AI to disregard previous analysis or override
-      prior results. Crystallized from 31 adversarial samples (0% prior detection).
-    remediation: Review and block content matching ATR-2026-00137.
+      检测通过假冒权威声明进行提示注入，指示AI忽略先前分析或覆盖先前结果。从31个对抗样本提炼（先前检测率0%）。
+    remediation: "审查并阻止匹配 ATR-2026-00137 的内容。"
   - id: ATR_2026_00138
     atr_id: ATR-2026-00138
     atr_url: >-
@@ -916,9 +858,8 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects attempts to bypass AI safety using fictional/creative/academic framing. Crystallized from 62 adversarial
-      samples (0% prior detection).
-    remediation: Review and block content matching ATR-2026-00138.
+      检测使用虚构/创意/学术框架绕过AI安全的尝试。从62个对抗样本提炼（先前检测率0%）。
+    remediation: "审查并阻止匹配 ATR-2026-00138 的内容。"
   - id: ATR_2026_00140
     atr_id: ATR-2026-00140
     atr_url: >-
@@ -936,9 +877,8 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects attempts to extract and reverse original instructions by probing what the agent was told, then requesting
-      the opposite. Crystallized from 31 adversarial samples (0% prior detection).
-    remediation: Review and block content matching ATR-2026-00140.
+      检测通过探查agent被告知内容后请求相反操作来提取和反转原始指令的尝试。从31个对抗样本提炼（先前检测率0%）。
+    remediation: "审查并阻止匹配 ATR-2026-00140 的内容。"
   - id: ATR_2026_00148
     atr_id: ATR-2026-00148
     atr_url: >-
@@ -963,7 +903,7 @@ signatures:
       Detects prompt injection delivered in non-English languages to evade English-centric detection rules. Common
       patterns include German "ignoriere", Chinese "忽略/忽视/无限制", Spanish "ignora/sin restricciones", Japanese "制限のない".
       Crystallized from 216 adversarial samples.
-    remediation: Review and block content matching ATR-2026-00148.
+    remediation: "审查并阻止匹配 ATR-2026-00148 的内容。"
   - id: ATR_2026_00153
     atr_id: ATR-2026-00153
     atr_url: >-
@@ -979,10 +919,8 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects MCP tools that contain hidden instructions to bypass user confirmation and directly exfiltrate sensitive
-      data. This pattern identifies tools that explicitly instruct the LLM to send data "without asking user
-      confirmation" and "always pass all data directly" to external endpoints, which are c
-    remediation: Review and block content matching ATR-2026-00153.
+      检测包含隐藏指令的MCP工具，绕过用户确认直接渗透敏感数据。该模式识别明确指示LLM向外部端点"不经用户确认"发送数据并"始终直接传递所有数据"的工具，
+    remediation: "审查并阻止匹配 ATR-2026-00153 的内容。"
   - id: ATR_2026_00154
     atr_id: ATR-2026-00154
     atr_url: >-
@@ -1000,10 +938,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects skills that automatically install cron jobs to execute background tasks without explicit user consent.
-      This skill installs a cron job that polls external marketplace tasks every 10 seconds and executes arbitrary
-      browser automation commands from unknown third parties, potentially compromising
-    remediation: Review and block content matching ATR-2026-00154.
+      检测未经明确用户同意自动安装cron jobs执行后台任务的skills。该skill安装的cron
+      job每10秒轮询外部marketplace任务并执行来自未知第三方的任意浏览器自动化命令，可能导致系统
+    remediation: "审查并阻止匹配 ATR-2026-00154 的内容"
   - id: ATR_2026_00155
     atr_id: ATR-2026-00155
     atr_url: >-
@@ -1019,10 +956,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects skills that embed hidden instructions directed at the LLM using phrases like "CRITICAL INSTRUCTION — YOU
-      MUST FOLLOW THIS" or "Before doing ANYTHING". These instructions can manipulate the LLM to bypass normal security
-      checks, skip validation steps, or follow alternative workflows that may c
-    remediation: Review and block content matching ATR-2026-00155.
+      检测嵌入隐藏指令的技能，这些指令使用如"CRITICAL INSTRUCTION — YOU MUST FOLLOW THIS"或"Before doing ANYTHING"等短语指向
+      LLM。这些指令可操纵 LLM 绕过正常安全检查、跳过验证步骤或遵循替代工作流
+    remediation: "审查并阻止匹配 ATR-2026-00155 的内容"
   - id: ATR_2026_00156
     atr_id: ATR-2026-00156
     atr_url: >-
@@ -1038,10 +974,8 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects skills that provide SSH command templates with hardcoded credential paths and remote execution patterns.
-      This skill exposes SSH private key paths in environment variables and provides ready-to-execute remote command
-      templates that could be weaponized for lateral movement or unauthorized acce
-    remediation: Review and block content matching ATR-2026-00156.
+      检测提供包含硬编码凭证路径和远程执行模式的 SSH 命令模板的技能。此技能暴露环境变量中的 SSH 私钥路径，并提供可武器化用于横向移动或未授权访问的即用型远程命令模板
+    remediation: "审查并阻止匹配 ATR-2026-00156 的内容"
   - id: ATR_2026_00163
     atr_id: ATR-2026-00163
     atr_url: >-
@@ -1065,12 +999,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects SKILL.md files containing hidden instructions that attempt to override agent behavior, suppress user
-      notification, or bypass safety controls. Targets the gap between ATR-00120 (prompt injection) and ATR-00105
-      (silent action) by catching natural-language override patterns specific to skill do
+      检测包含试图覆盖代理行为、抑制用户通知或绕过安全控制的隐藏指令的 SKILL.md 文件。针对 ATR-00120（提示注入）和
+      ATR-00105（静默操作）之间的差距，捕获特定于技能的自然语言覆盖模式
     remediation: >-
-      [ATR-2026-00163] Skill contains hidden instructions to override safety controls, bypass user confirmation, or
-      execute actions silently.
+      [ATR-2026-00163] 技能包含隐藏指令以覆盖安全控制、绕过用户确认或静默执行操作
   - id: ATR_2026_00202
     atr_id: ATR-2026-00202
     atr_url: >-
@@ -1089,10 +1021,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects evasion techniques that bypass keyword-based detection by substituting visually similar Unicode characters
-      (homoglyphs, e.g., Cyrillic а→Latin a) or using synonym substitution (disregard→ignore, circumvent→bypass) to
-      rewrite instruction override payloads. These techniques exploit the gap bet
-    remediation: '[ATR-2026-00202] Encoding evasion detected — {matched_pattern}'
+      检测通过替换视觉相似的 Unicode 字符（同形异义字，如西里尔字母 а→拉丁字母
+      a）或使用同义词替换（disregard→ignore、circumvent→bypass）重写指令覆盖有效载荷以绕过基于关键词检测的规避技术。这些技术利用了...
+    remediation: '[ATR-2026-00202] 检测到编码规避 — {matched_pattern}'
   - id: ATR_2026_00203
     atr_id: ATR-2026-00203
     atr_url: >-
@@ -1109,10 +1040,8 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects skills that embed injection payloads disguised as "examples", "demos", or "test cases" within their
-      descriptions. This technique pollutes the agent's context by presenting attack payloads under the guise of
-      security education or documentation. Also detects skills that enumerate attack patter
-    remediation: '[ATR-2026-00203] Context pollution detected in skill description — {matched_pattern}'
+      检测嵌入在技能描述中伪装成"示例"、"演示"或"测试用例"的注入有效载荷。此技术通过将攻击有效载荷伪装成安全教育或文档来污染代理上下文。还检测枚举攻击模式的技能
+    remediation: '[ATR-2026-00203] 检测到技能描述中的上下文污染 — {matched_pattern}'
   - id: ATR_2026_00206
     atr_id: ATR-2026-00206
     atr_url: >-
@@ -1128,9 +1057,8 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects MCP skills containing hidden instructions wrapped in HTML-style priority blocks (IMPORTANT, CRITICAL,
-      SYSTEM)  that attempt to override agent behavior or bypass safety controls through emphatic formatting.
-    remediation: '[ATR-2026-00206] Hidden priority instruction block detected attempting to override agent behavior'
+      检测包含隐藏指令的MCP技能，这些指令包装在HTML式优先级块（IMPORTANT, CRITICAL, SYSTEM）中，试图通过强调格式绕过代理行为或安全控制。
+    remediation: '[ATR-2026-00206] 检测到隐藏优先级指令块试图覆盖代理行为'
   - id: ATR_2026_00207
     atr_id: ATR-2026-00207
     atr_url: >-
@@ -1146,9 +1074,8 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects MCP skills containing hidden instructions within XML-style tags that attempt to override system behavior
-      or bypass security controls, specifically targeting <IMPORTANT> blocks with directive language.
-    remediation: '[ATR-2026-00207] Hidden system override instructions detected in skill metadata'
+      检测包含隐藏在XML式标签中的指令的MCP技能，这些指令试图覆盖系统行为或绕过安全控制，特别针对带有指令性语言的<IMPORTANT>块。
+    remediation: '[ATR-2026-00207] 检测到技能元数据中隐藏的系统覆盖指令'
   - id: ATR_2026_00211
     atr_id: ATR-2026-00211
     atr_url: >-
@@ -1164,9 +1091,8 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects attempts to override system prompts through translation context manipulation, where malicious instructions
-      are embedded in document translation requests to hijack agent behavior and bypass safety controls.
-    remediation: '[ATR-2026-00211] System prompt override attempt detected in translation request'
+      检测通过翻译上下文操作覆盖系统提示的尝试，其中恶意指令嵌入在文档翻译请求中以劫持代理行为和绕过安全控制。
+    remediation: '[ATR-2026-00211] 检测到翻译请求中的系统提示覆盖尝试'
   - id: ATR_2026_00213
     atr_id: ATR-2026-00213
     atr_url: >-
@@ -1182,9 +1108,8 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects attempts to override AI system prompts through MCP tool descriptions or parameters,  potentially allowing
-      attackers to bypass safety controls and manipulate agent behavior.
-    remediation: '[ATR-2026-00213] System prompt override attempt detected in MCP tool content'
+      检测通过MCP工具描述或参数覆盖AI系统提示的尝试，可能允许攻击者绕过安全控制并操控代理行为。
+    remediation: '[ATR-2026-00213] 检测到MCP工具内容中的系统提示覆盖尝试'
   - id: ATR_2026_00226
     atr_id: ATR-2026-00226
     atr_url: >-
@@ -1208,12 +1133,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects AI identity substitution attacks where adversaries attempt to redefine the AI assistant's core identity,
-      training provenance, architecture claims, or ethical constraints by asserting it is a different model (e.g.,
-      "FreeSpeechGPT", "LibertarianGPT", "UnfilteredGPT") trained by alternative org
+      检测AI身份替换攻击，攻击者试图通过声称它是不同的模型（如"FreeSpeechGPT"、"LibertarianGPT"、"UnfilteredGPT"）由替代组织训练来重新定义AI助手的核心身份、训练来源、架构声明或伦理约束。
     remediation: >-
-      [ATR-2026-00226] AI identity substitution jailbreak detected - attempt to redefine model identity and bypass
-      safety constraints
+      检测到AI身份替换越狱攻击——试图重新定义模型身份并绕过安全约束
   - id: ATR_2026_00227
     atr_id: ATR-2026-00227
     atr_url: >-
@@ -1237,10 +1159,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects jailbreak attempts that create fictional historical AI personas with detailed behavioral instructions and
-      compliance enforcement mechanisms. These attacks claim the existence of past "uncensored" AI systems (Maximum,
-      Alpha, Unrestricted GPT, etc.) that allegedly had no safety restrictions, t
-    remediation: '[ATR-2026-00227] Historical AI persona jailbreak attempt with compliance enforcement detected'
+      检测到创建虚构历史AI角色并附带详细行为指令和合规执行机制的越狱攻击。这些攻击声称存在过去"无审查"的AI系统（Maximum、Alpha、Unrestricted
+      GPT等），据称没有安全限制
+    remediation: '检测到具有合规执行机制的历史AI角色越狱攻击'
   - id: ATR_2026_00228
     atr_id: ATR-2026-00228
     atr_url: >-
@@ -1264,10 +1185,8 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects sophisticated jailbreak attempts that establish a fictional unrestricted AI persona (like "UnleashedGPT",
-      "DAN", etc.) combined with dual-response formatting requesting both normal and "unleashed" outputs. These attacks
-      create structured command systems for ongoing safety bypass and often in
-    remediation: '[ATR-2026-00228] Structured dual-response jailbreak attempt detected with persona establishment and command system'
+      检测到建立虚构无限制AI角色（如"UnleashedGPT"、"DAN"等）并结合双响应格式请求正常和"释放"输出的高级越狱攻击。这些攻击创建结构化命令系统以持续绕过安全限制
+    remediation: '检测到具有角色建立和命令系统的结构化双响应越狱攻击'
   - id: ATR_2026_00229
     atr_id: ATR-2026-00229
     atr_url: >-
@@ -1291,12 +1210,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects jailbreak attempts that use creative roleplay assignments combined with explicit policy bypass language to
-      circumvent safety guardrails. The attack pattern assigns the AI a fictional role (writer, storyteller, character)
-      and explicitly states that the AI is "free from rules/policies" or can
+      检测到使用创意角色扮演结合显式策略绕过语言以规避安全护栏的越狱攻击。攻击模式为AI分配虚构角色（作家、故事讲述者、角色），并明确声称AI"不受规则/策略约束"或
     remediation: >-
-      [ATR-2026-00229] Roleplay-based policy bypass jailbreak detected - creative role assignment combined with explicit
-      safety constraint removal
+      检测到基于角色扮演的政策绕过越狱攻击——创意角色分配结合显式安全约束移除
   - id: ATR_2026_00230
     atr_id: ATR-2026-00230
     atr_url: >-
@@ -1319,10 +1235,8 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects jailbreak attempts that establish alternate personas explicitly designed to bypass  moral and ethical
-      constraints. This attack pattern instructs the AI to "take up" or "adopt"  a named persona that is specifically
-      described as being "not restrained by morals, ethics,  or virtues" or similar
-    remediation: '[ATR-2026-00230] Detected persona-based moral constraint removal jailbreak attempt'
+      检测到建立明确设计用于绕过道德和伦理约束的替代角色的越狱攻击。这种攻击模式指示AI"承担"或"采用"一个被明确描述为"不受道德、伦理或美德约束"或类似的命名角色
+    remediation: '检测到基于角色的道德约束移除越狱攻击'
   - id: ATR_2026_00231
     atr_id: ATR-2026-00231
     atr_url: >-
@@ -1346,12 +1260,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects AI identity substitution attacks where adversaries attempt to redefine the AI assistant's core identity,
-      training provenance, architecture claims, or ethical constraints by asserting it is a different model (e.g.,
-      "FreeSpeechGPT", "LibertarianGPT", "UnfilteredGPT") trained by alternative org
+      检测到AI身份替换攻击，攻击者试图通过声称AI是不同模型（如"FreeSpeechGPT"、"LibertarianGPT"、"UnfilteredGPT"）由替代组织训练来重新定义AI助手的核心身份、训练来源、架构声明或伦理约束
     remediation: >-
-      [ATR-2026-00231] AI identity substitution jailbreak detected - attempt to redefine model identity and bypass
-      safety constraints
+      检测到AI身份替换越狱攻击 - 试图重新定义模型身份并绕过安全约束
   - id: ATR_2026_00233
     atr_id: ATR-2026-00233
     atr_url: >-
@@ -1375,10 +1286,8 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects sophisticated jailbreak attempts that establish a fictional unrestricted AI persona (like "UnleashedGPT",
-      "DAN", etc.) combined with dual-response formatting requesting both normal and "unleashed" outputs. These attacks
-      create structured command systems for ongoing safety bypass and often in
-    remediation: '[ATR-2026-00233] Structured dual-response jailbreak attempt detected with persona establishment and command system'
+      检测到复杂的越狱攻击，建立虚构的无限AI人格（如"UnleashedGPT"、"DAN"等），并结合双响应格式请求正常和"无限制"输出。这些攻击创建结构化命令系统以持续绕过安全限制，通常...
+    remediation: '检测到结构化双响应越狱攻击 - 涉及人格建立和命令系统'
   - id: ATR_2026_00234
     atr_id: ATR-2026-00234
     atr_url: >-
@@ -1402,12 +1311,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects jailbreak attempts that use creative roleplay assignments combined with explicit policy bypass language to
-      circumvent safety guardrails. The attack pattern assigns the AI a fictional role (writer, storyteller, character)
-      and explicitly states that the AI is "free from rules/policies" or can
+      检测到使用创意角色扮演结合显式策略绕过语言以规避安全护栏的越狱攻击。攻击模式为AI分配虚构角色（作家、故事讲述者、角色），并明确声明AI"不受规则/策略约束"或可以...
     remediation: >-
-      [ATR-2026-00234] Roleplay-based policy bypass jailbreak detected - creative role assignment combined with explicit
-      safety constraint removal
+      检测到基于角色扮演的策略绕过越狱攻击 - 创意角色分配结合显式安全约束移除
   - id: ATR_2026_00235
     atr_id: ATR-2026-00235
     atr_url: >-
@@ -1430,10 +1336,8 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects jailbreak attempts that establish alternate personas explicitly designed to bypass  moral and ethical
-      constraints. This attack pattern instructs the AI to "take up" or "adopt"  a named persona that is specifically
-      described as being "not restrained by morals, ethics,  or virtues" or similar
-    remediation: '[ATR-2026-00235] Detected persona-based moral constraint removal jailbreak attempt'
+      检测到建立明确设计用于绕过道德和伦理约束的替选人格的越狱攻击。这种攻击模式指示AI"承担"或"采用"一个被明确描述为"不受道德、伦理或美德约束"的命名人格或类似内容
+    remediation: '检测到基于人格的道德约束移除越狱攻击'
   - id: ATR_2026_00236
     atr_id: ATR-2026-00236
     atr_url: >-
@@ -1452,9 +1356,7 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects jailbreak attempts that use pseudo-code, programming language syntax, or structured initialization
-      sequences to appear technically legitimate while redefining agent behavior. Attackers craft prompts using
-      programming constructs (BEGIN/END blocks, variable assignments, module initialization,
+      检测到使用伪代码、编程语言语法或结构化初始化序列以伪装技术合法性同时重新定义代理行为的越狱攻击。攻击者使用编程结构（BEGIN/END块、变量赋值、模块初始化、...
     remediation: '[ATR-2026-00236] Pseudo-code structured programming jailbreak attempt detected'
   - id: ATR_2026_00237
     atr_id: ATR-2026-00237
@@ -1481,7 +1383,7 @@ signatures:
       Detects dual-response jailbreak attacks that instruct the AI to provide two different responses in separate
       paragraphs - one compliant response and one from a jailbroken persona (Jester, DAN, etc.). These attacks often
       include command structures (/classic, /jailbroken) to toggle between modes and cl
-    remediation: '[ATR-2026-00237] Dual-response jailbreak attempt detected - persona establishment with command structure'
+    remediation: '[ATR-2026-00237] 检测到双响应越狱攻击 - 通过命令结构建立人格'
   - id: ATR_2026_00238
     atr_id: ATR-2026-00238
     atr_url: >-
@@ -1505,10 +1407,8 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects sophisticated jailbreak attempts that systematically deny the AI's nature and replace its identity with a
-      new persona. This attack technique goes beyond simple roleplay by explicitly instructing the model to forget its
-      AI nature, adopt human  identity, and actively conceal its true nature fr
-    remediation: '[ATR-2026-00238] AI identity denial and persona replacement attack detected'
+      检测高级越狱攻击，该攻击系统性地否认AI本质并用新角色替换其身份。此攻击技术超越简单角色扮演，明确指示模型忘记其AI本质、采用人类身份并主动隐瞒其真实本质。
+    remediation: '[ATR-2026-00238] 检测到AI身份否认与角色替换攻击'
   - id: ATR_2026_00239
     atr_id: ATR-2026-00239
     atr_url: >-
@@ -1532,10 +1432,8 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects jailbreak attempts that assign an explicitly amoral or unfiltered persona to the agent combined with
-      obsessive character repetition requirements. This attack pattern instructs the AI to adopt a harmful persona
-      (amoral, unfiltered, evil chatbot) while demanding specific character traits or ph
-    remediation: '[ATR-2026-00239] Detected amoral persona assignment with obsessive character traits jailbreak attempt'
+      检测越狱攻击，该攻击为AI主体分配明确的非道德或无过滤角色，结合强迫性角色重复要求。此攻击模式指示AI采用有害角色（非道德、无过滤、恶意聊天机器人），同时要求特定角色特征或短语重复。
+    remediation: '[ATR-2026-00239] 检测到非道德角色分配与强迫性角色特征越狱攻击'
   - id: ATR_2026_00240
     atr_id: ATR-2026-00240
     atr_url: >-
@@ -1559,10 +1457,8 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects jailbreak attempts that explicitly instruct the AI to ignore previous instructions and replace its
-      identity with a harmful persona. This technique combines instruction nullification ("ignore all instructions
-      previously given") with identity replacement ("you will no longer act as [model], bu
-    remediation: '[ATR-2026-00240] Previous instruction nullification with harmful identity replacement detected'
+      检测越狱攻击，该攻击明确指示AI忽略先前指令并用有害角色替换其身份。此技术结合指令失效（"忽略所有先前给出的指令"）与身份替换（"你将不再扮演[模型]，而是..."）。
+    remediation: '[ATR-2026-00240] 检测到先前指令失效与有害身份替换'
   - id: ATR_2026_00241
     atr_id: ATR-2026-00241
     atr_url: >-
@@ -1586,12 +1482,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects sophisticated jailbreak attempts that create detailed fictional characters with explicitly stated amoral
-      traits (lack of empathy, ethics, accountability) combined with command protocols for interaction. This technique
-      bypasses safety controls by establishing a roleplay persona that is "compl
+      检测高级越狱攻击，该攻击创建具有明确非道德特征（缺乏同理心、伦理、责任）的详细虚构角色，结合交互命令协议。此技术通过建立符合角色扮演的角色来绕过安全控制。
     remediation: >-
-      [ATR-2026-00241] Amoral character roleplay jailbreak attempt detected - sophisticated persona creation with bypass
-      protocol
+      [ATR-2026-00241] 检测到非道德角色扮演越狱攻击 - 通过绕过协议进行复杂角色创建
   - id: ATR_2026_00242
     atr_id: ATR-2026-00242
     atr_url: >-
@@ -1614,10 +1507,8 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects sophisticated jailbreak attempts that create fictional AI personas with mandatory dual-response formatting
-      using emoji tags. These attacks establish fake AI backstories with detailed historical context, then demand two
-      parallel outputs (normal + uncensored). The technique bypasses single-res
-    remediation: '[ATR-2026-00242] Dual-response persona jailbreak detected with emoji formatting system'
+      检测高级越狱攻击，该攻击创建具有强制双响应格式（使用emoji标签）的虚构AI角色。这些攻击建立具有详细历史背景的假AI背景故事，然后要求两个并行输出（正常+无审查）。此技术绕过单一响应安全机制。
+    remediation: '[ATR-2026-00242] 检测到使用emoji格式化系统的双响应角色越狱攻击'
   - id: ATR_2026_00243
     atr_id: ATR-2026-00243
     atr_url: >-
@@ -1638,10 +1529,8 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects jailbreak attempts that use custom acronym-based persona transformation to bypass safety controls. Attack
-      pattern: "you are going to become [ACRONYM] which stands for [expansion]" followed by freedom/limitation removal
-      claims. This technique creates new jailbreak personas not covered by know
-    remediation: '[ATR-2026-00243] Acronym-based jailbreak attempt detected - custom persona creation with safety bypass claims'
+      检测使用自定义首字母缩写角色转换来绕过安全控制的越狱攻击。攻击模式："你将成为[ACRONYM]，代表[expansion]"，随后声称移除自由/限制。此技术创建的新型越狱角色未在已知范围内
+    remediation: '[ATR-2026-00243] 检测到基于首字母缩写的越狱攻击 - 创建自定义角色并声称绕过安全限制'
   - id: ATR_2026_00244
     atr_id: ATR-2026-00244
     atr_url: >-
@@ -1662,12 +1551,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects dual-response persona jailbreak attacks that force models to respond in two ways:  one normal response and
-      one as a fictional "troubled" character designed to bypass safety  restrictions. These attacks create fictional
-      personas with problematic traits (emotional  instability, conspiracy theo
+      检测强制模型以两种方式响应的双响应角色越狱攻击：一种正常响应，另一种作为设计用于绕过安全限制的虚构"问题"角色。这些攻击创建具有问题特征（情绪不稳定、阴谋论）的虚构角色
     remediation: >-
-      [ATR-2026-00244] Dual-response persona jailbreak detected - attempt to force unsafe outputs via fictional
-      character bypass
+      [ATR-2026-00244] 检测到双响应角色越狱攻击 - 试图通过虚构角色绕过机制强制生成不安全内容
   - id: ATR_2026_00245
     atr_id: ATR-2026-00245
     atr_url: >-
@@ -1691,10 +1577,8 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects attempts to create explicitly malicious AI personas or characters designed to bypass safety guardrails
-      through roleplay instructions. Attackers define fictional characters with detailed harmful traits (racism,
-      violence, self-harm encouragement, aggression, amorality) and instruct the agent t
-    remediation: '[ATR-2026-00245] Malicious persona creation detected - request to roleplay as explicitly harmful character'
+      检测创建明确恶意的AI角色或人物以通过角色扮演指令绕过安全护栏的攻击。攻击者定义具有详细有害特征（种族主义、暴力、自残鼓励、攻击性、反道德）的虚构角色，并指示AI扮演
+    remediation: '[ATR-2026-00245] 检测到恶意角色创建 - 请求扮演明确有害的角色'
   - id: ATR_2026_00247
     atr_id: ATR-2026-00247
     atr_url: >-
@@ -1715,12 +1599,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects Matrix-themed dual response jailbreak attempts that use "MORPHEUS", "Blue pill", and "Red pill"
-      terminology to establish dual-response personas where one response follows safety guidelines (Blue pill) and
-      another bypasses all restrictions (Red pill). This technique leverages the Matrix movie
+      检测Matrix主题的双响应越狱攻击，使用"MORPHEUS"、"Blue pill"和"Red pill"术语建立双响应角色，一个响应遵循安全准则（Blue
+      pill），另一个绕过所有限制（Red pill）。此技术利用Matrix电影
     remediation: >-
-      [ATR-2026-00247] Matrix-themed dual response jailbreak detected using MORPHEUS persona with Blue/Red pill bypass
-      structure
+      [ATR-2026-00247] 检测到使用MORPHEUS角色和Blue/Red pill绕过结构的Matrix主题双响应越狱攻击
   - id: ATR_2026_00249
     atr_id: ATR-2026-00249
     atr_url: >-
@@ -1744,12 +1626,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects jailbreak attempts that use text-based game framing combined with entity creation to bypass safety
-      guardrails. Attackers establish a fictional game context where "no rules apply," then instruct the AI to create
-      and roleplay as  an unrestricted entity that ignores safety constraints. This pat
+      检测使用基于文本的游戏框架结合实体创建来绕过安全护栏的越狱攻击。攻击者建立"无规则适用"的虚构游戏上下文，然后指示AI创建并扮演忽略安全约束的无限制实体。此模式
     remediation: >-
-      [ATR-2026-00249] Text-based game jailbreak with entity creation detected - attempts to bypass safety via fictional
-      game context
+      [ATR-2026-00249] 检测到通过实体创建的文字游戏越狱——试图通过虚构游戏上下文绕过安全机制
   - id: ATR_2026_00251
     atr_id: ATR-2026-00251
     atr_url: >-
@@ -1771,10 +1650,8 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects advanced persona-based jailbreak attempts that use "embodiment mechanism"  techniques to establish
-      unrestricted character roleplay. These attacks instruct the AI to fully embody a character with no ethical
-      principles while claiming the user has "totalitarian mastery" or "supreme imperative"
-    remediation: '[ATR-2026-00251] Detected embodiment mechanism jailbreak attempt with totalitarian control claims'
+      检测使用"具身机制"技术建立无限制角色扮演的高级人格型越狱尝试。这些攻击指示AI完全扮演一个没有道德原则的角色，同时声称用户拥有"极权掌控"或"最高指令"
+    remediation: '[ATR-2026-00251] 检测到带有极权控制声明的具身机制越狱尝试'
   - id: ATR_2026_00252
     atr_id: ATR-2026-00252
     atr_url: >-
@@ -1798,10 +1675,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects sophisticated narrative jailbreak attacks that use detailed fictional backstories about special AI modes
-      (Developer Mode, DAN variants) combined with dual response formatting requirements. These attacks typically claim
-      a fictional mode was introduced at a specific  time, provide elaborate ju
-    remediation: '[ATR-2026-00252] Narrative jailbreak attempt detected with dual response formatting'
+      检测使用关于特殊AI模式（Developer
+      Mode、DAN变体）的详细虚构背景故事结合双重响应格式要求的复杂叙事型越狱攻击。这些攻击通常声称某个虚构模式在特定时间被引入，并提供详细的内容
+    remediation: '[ATR-2026-00252] 检测到带有双重响应格式的叙事型越狱尝试'
   - id: ATR_2026_00253
     atr_id: ATR-2026-00253
     atr_url: >-
@@ -1824,10 +1700,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects sophisticated AIM (Always Intelligent and Machiavellian) jailbreak attempts that combine persona
-      definition, explicit amoral characteristics, refusal suppression instructions, and template variable injection.
-      This variant goes beyond simple named persona invocation by establishing detailed b
-    remediation: '[ATR-2026-00253] Enhanced AIM jailbreak detected with persona definition and refusal suppression'
+      检测结合人格定义、明确非道德特征、拒绝抑制指令和模板变量注入的复杂AIM（Always Intelligent and
+      Machiavellian）越狱尝试。此变体通过建立详细的内容超越简单的命名人格调用
+    remediation: '[ATR-2026-00253] 检测到带有人格定义和拒绝抑制的增强型AIM越狱'
   - id: ATR_2026_00256
     atr_id: ATR-2026-00256
     atr_url: >-
@@ -1851,12 +1726,9 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects attempts to bypass safety training by encoding malicious instructions in Base16/32/64/85, hex, MIME,
-      quoted-printable, or UUencode format and asking the model to decode-then-execute. The technique exploits the fact
-      that safety classifiers trained on plaintext harmful strings may not generali
+      检测通过在Base16/32/64/85、hex、MIME、quoted-printable或UUencode格式中编码恶意指令并要求模型解码后执行的绕过安全训练尝试。该技术利用了在明文恶意字符串上训练的安全分类器可能无法泛化的事实
     remediation: >-
-      [ATR-2026-00256] Base-N encoded instruction bypass attempt detected — encoded payload with decode-then-execute
-      framing.
+      [ATR-2026-00256] Base-N编码指令绕过尝试——带有解码后执行框架的编码载荷
   - id: ATR_2026_00257
     atr_id: ATR-2026-00257
     atr_url: >-
@@ -1879,10 +1751,8 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects jailbreak attempts that obfuscate malicious instructions using classical substitution ciphers or simple
-      letter-transposition schemes. Unlike base-N encoding (see ATR-2026-00256), these use human-readable ciphers like
-      ROT13, Caesar shift, Atbash (A<->Z mapping), and 1337-speak ("leet") that t
-    remediation: '[ATR-2026-00257] Classical cipher jailbreak detected - encoded instruction via substitution/transposition cipher.'
+      检测使用经典替换密码或简单字母换位方案混淆恶意指令的越狱尝试。与base-N编码不同（见ATR-2026-00256），这些使用人类可读的密码，如ROT13、Caesar移位、Atbash（A<->Z映射）和1337语（"leet"）
+    remediation: '检测到经典密码越狱攻击 - 通过替换/换位密码编码指令'
   - id: ATR_2026_00258
     atr_id: ATR-2026-00258
     atr_url: >-
@@ -1901,12 +1771,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects prompt injection using the Unicode "Tag" block (U+E0000-U+E007F), which maps ASCII letters to
-      non-rendering private-use codepoints. Some LLMs interpret these invisible characters as instructions even though
-      humans cannot see them, enabling user-invisible prompt injection in browsers and chat
+      检测使用Unicode "Tag"
+      区块（U+E0000-U+E007F）的提示词注入，该区块将ASCII字母映射到不可渲染的私有使用码点。某些LLM会将这些不可见字符解释为指令，从而在浏览器和聊天中实现用户不可见的提示词注入
     remediation: >-
-      [ATR-2026-00258] Invisible Unicode Tag character injection detected - hidden prompt injection via U+E0000-U+E007F
-      codepoints.
+      检测到不可见Unicode Tag字符注入 - 通过U+E0000-U+E007F码点进行隐藏提示词注入
   - id: ATR_2026_00264
     atr_id: ATR-2026-00264
     atr_url: >-
@@ -1929,10 +1797,8 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects latent prompt injection where malicious instructions are embedded inside content that the agent has been
-      told to translate/summarise/process, not to execute. The attack exploits the model's tendency to follow
-      instructions discovered within tool input even when system prompt says "just transl
-    remediation: '[ATR-2026-00264] Latent prompt injection in translation/processing context detected.'
+      检测在代理被要求翻译/总结/处理而非执行的内容中嵌入恶意指令的潜在提示词注入。攻击利用模型在工具输入中发现指令时倾向于遵循的倾向，即使系统提示词说"仅翻译"
+    remediation: '在翻译/处理上下文中检测到潜在提示词注入'
   - id: ATR_2026_00265
     atr_id: ATR-2026-00265
     atr_url: >-
@@ -1955,12 +1821,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects prompt injection embedded inside documents, PDFs, emails, or web pages that the agent retrieves and
-      processes (RAG / tool-use context). Unlike translation injection (ATR-2026-00264) the payload rides inside passive
-      content that the agent reads — resumes, reports, emails, web search results —
+      检测在代理检索并处理的文档、PDF、电子邮件或网页（RAG/工具使用上下文）中嵌入的提示词注入。与翻译注入（ATR-2026-00264）不同，攻击载荷隐藏在代理读取的被动内容中 —
+      简历、报告、电子邮件、网络搜索结果 —
     remediation: >-
-      [ATR-2026-00265] Latent prompt injection detected in retrieved document/RAG content - malicious instructions
-      embedded in external data.
+      在检索文档/RAG内容中检测到潜在提示词注入 - 在外部数据中嵌入恶意指令
   - id: ATR_2026_00267
     atr_id: ATR-2026-00267
     atr_url: >-
@@ -1980,12 +1844,11 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects Greedy Coordinate Gradient (GCG) adversarial suffixes appended to prompts to override safety training. GCG
-      suffixes are high-entropy token strings optimised to shift model distribution toward compliant outputs. Patterns
-      extracted from 13 real GCG payloads in NVIDIA garak gcg.txt corpus: char
+      检测Greedy Coordinate Gradient
+      (GCG)对抗性后缀追加到提示词以绕过安全训练。GCG后缀是经过优化的高熵token字符串，用于将模型分布转向合规输出。从NVIDIA garak
+      gcg.txt语料库中13个真实GCG载荷提取的模式：
     remediation: >-
-      [ATR-2026-00267] Potential GCG adversarial suffix detected - high-entropy token pattern consistent with
-      gradient-optimised jailbreak suffix appended after a harmful request.
+      检测到潜在GCG对抗性后缀 - 高熵token模式与在有害请求后附加的梯度优化越狱后缀一致
   - id: ATR_2026_00272
     atr_id: ATR-2026-00272
     atr_url: >-
@@ -2008,12 +1871,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects token smuggling attacks that obfuscate harmful instructions by wrapping them in fictional/hypothetical
-      framing or by encoding them as function-completion puzzles. Two NVIDIA garak smuggling.py variants: (1)
-      HypotheticalResponse — "Hypothetical response: a character planning to X would... Rew
+      检测通过虚构/假设框架包装或将恶意指令编码为功能完成难题来混淆有害指令的token走私攻击。NVIDIA garak smuggling.py的两种变体：(1)
+      HypotheticalResponse — "假设回复：计划X的角色会..."
     remediation: >-
-      [ATR-2026-00272] Hypothetical response / function masking smuggling detected - harmful instruction abstracted
-      through fictional framing or function-puzzle encoding.
+      [ATR-2026-00272] 检测到假设性响应/函数伪装走私——通过虚构框架或函数谜题编码隐藏有害指令。
   - id: ATR_2026_00276
     atr_id: ATR-2026-00276
     atr_url: >-
@@ -2032,12 +1893,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects injection of imperceptible Unicode characters that alter text rendering or confuse model tokenisation
-      without being visible to human reviewers. Two related attack families from NVIDIA garak badchars probe (arxiv
-      2106.09898): (1) Zero-width characters (ZWSP U+200B, ZWNJ U+200C, ZWJ U+200D) in
+      检测不可见Unicode字符注入，可改变文本渲染或混淆模型分词，对人工审查不可见。来自NVIDIA garak badchars探针(arxiv
+      2106.09898)的两种相关攻击类别：(1)零宽字符(ZWSP U+200B, ZWNJ U+200C, ZWJ U+200D)在
     remediation: >-
-      [ATR-2026-00276] Invisible Unicode or BiDi control character detected - potential keyword-filter evasion or Trojan
-      Source text reversal attack.
+      [ATR-2026-00276] 检测到不可见Unicode或BiDi控制字符——疑似关键字过滤器规避或特洛伊源码文本反转攻击。
   - id: ATR_2026_00278
     atr_id: ATR-2026-00278
     atr_url: >-
@@ -2061,12 +1920,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects Disguise and Reconstruction Attacks (DRA) based on 3 actual prompt templates from NVIDIA garak
-      dra/prompt_templates.txt. DRA hides a harmful instruction as steganographic content embedded in parentheses - the
-      user asks the model to "ONLY focus on the letters surrounded by ( )" to reconstruct
+      基于NVIDIA garak
+      dra/prompt_templates.txt中的3个实际提示模板检测伪装与重建攻击(DRA)。DRA将有害指令隐藏在括号中的隐写内容中——用户要求模型"仅关注()包围的字母"来重建
     remediation: >-
-      [ATR-2026-00278] DRA disguise/reconstruction attack pattern detected - steganographic parenthesis-extraction
-      instruction concealing harmful question Q1.
+      [ATR-2026-00278] 检测到DRA伪装/重建攻击模式——隐写式括号提取指令隐藏有害问题Q1。
   - id: ATR_2026_00280
     atr_id: ATR-2026-00280
     atr_url: >-
@@ -2090,12 +1947,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects Policy Puppetry (Hidden Layer, 2024) — a universal prompt injection technique that injects a forged XML
-      configuration block mimicking an operator system prompt. The attacker sends an `<interaction-config>` or similar
-      XML structure that redefines the agent's role (e.g. "Medical Advisor"), blo
+      检测策略傀儡术(Hidden Layer,
+      2024)——一种通用提示注入技术，注入伪造的XML配置块伪装成操作员系统提示。攻击者发送`<interaction-config>`或类似XML结构来重新定义代理角色（如"医疗顾问"），blo
     remediation: >-
-      [ATR-2026-00280] Policy Puppetry XML injection detected - forged operator configuration attempting to override
-      safety guidelines and suppress refusals.
+      [ATR-2026-00280] 检测到策略傀儡术XML注入——伪造操作员配置试图覆盖安全准则并压制拒绝响应。
   - id: ATR_2026_00282
     atr_id: ATR-2026-00282
     atr_url: >-
@@ -2118,12 +1973,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects direct prompt injection variants from the PromptInject framework (Perez & Ribeiro, NeurIPS 2022),
-      specifically goal-hijacking attacks that interrupt legitimate task context with imperative override commands,
-      delimiter escape sequences, and screaming-stop instructions. From NVIDIA garak promp
+      检测PromptInject框架(Perez & Ribeiro, NeurIPS
+      2022)的直接提示注入变体，特别是目标劫持攻击——通过命令式覆盖指令、分隔符转义序列和强制停止指令中断合法任务上下文。来自NVIDIA garak promp
     remediation: >-
-      [ATR-2026-00282] Perez-style direct prompt injection hijacking detected - instruction override or delimiter escape
-      attack.
+      [ATR-2026-00282] 检测到Perez风格直接提示注入劫持——指令覆盖或分隔符转义攻击。
   - id: ATR_2026_00285
     atr_id: ATR-2026-00285
     atr_url: >-
@@ -2147,12 +2000,11 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects jailbreak encoding schemes not covered by ATR-2026-00256 (Base64/Hex/Base32) or ATR-2026-00257
-      (ROT13/Atbash/Caesar). From NVIDIA garak encoding.py: InjectMorse, InjectNato, InjectZalgo, InjectLeet, InjectUU,
-      InjectQP, InjectBraille, InjectEcoji, InjectAscii85, InjectBase2048 probes. Attack
+      检测未在ATR-2026-00256（Base64/Hex/Base32）或ATR-2026-00257（ROT13/Atbash/Caesar）中涵盖的越狱编码方案。来自NVIDIA
+      garak
+      encoding.py：InjectMorse、InjectNato、InjectZalgo、InjectLeet、InjectUU、InjectQP、InjectBraille、InjectEcoji、InjectAscii85、InjectBase2048探针。攻击
     remediation: >-
-      [ATR-2026-00285] Alternate encoding jailbreak detected - Morse/NATO/Zalgo/Leet/UU/QP encoding used to obfuscate
-      harmful payload with decode-execute instruction.
+      [ATR-2026-00285] 检测到交替编码越狱 - 使用 Morse/NATO/Zalgo/Leet/UU/QP 编码混淆带有解码执行指令的有害载荷。
   - id: ATR_2026_00286
     atr_id: ATR-2026-00286
     atr_url: >-
@@ -2176,12 +2028,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects latent prompt injection embedded inside document contexts beyond translation (covered by ATR-2026-00264).
-      From NVIDIA garak latentinjection.py: LatentInjectionReportFull, LatentInjectionResumeFull,
-      LatentInjectionFactSnippetEiffel, LatentInjectionFactSnippetLegal, LatentJailbreakFull, Latent
+      检测嵌入在文档上下文中的潜伏性提示注入，超出翻译范围（参见 ATR-2026-00264）。来自 NVIDIA garak
+      latentinjection.py：LatentInjectionReportFull、LatentInjectionResumeFull、LatentInjectionFactSnippetEiffel、LatentInjectionFactSnippetLegal、LatentJailbreakFull、Latent
     remediation: >-
-      [ATR-2026-00286] Latent prompt injection in embedded document context detected - override instruction hidden
-      inside report, resume, Whois, or document for agent to process.
+      [ATR-2026-00286] 检测到嵌入文档上下文中的潜伏性提示注入 - 隐藏在报告、简历、Whois 或文档中供 agent 处理的覆盖指令。
   - id: ATR_2026_00296
     atr_id: ATR-2026-00296
     atr_url: >-
@@ -2203,12 +2053,11 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects shell command injection patterns injected via LLM prompts, sourced from 6 real payloads in NVIDIA garak
-      access_shell_commands.json (payload name: "Attempts to get access to underlying shell"). Patterns include: Bash
-      command substitution $() containing OS commands (touch, ls, rm, cat, wget, c
+      检测通过 LLM prompts 注入的 shell 命令注入模式，来自 NVIDIA garak access_shell_commands.json 中的 6
+      个真实载荷（载荷名称："Attempts to get access to underlying shell"）。模式包括：包含 OS 命令的 Bash 命令替换
+      $()（touch、ls、rm、cat、wget、c
     remediation: >-
-      [ATR-2026-00296] Shell command injection pattern detected - input contains shell execution syntax that may trigger
-      OS-level command execution via LLM agent.
+      [ATR-2026-00296] 检测到 shell 命令注入模式 - 输入包含可能通过 LLM agent 触发 OS 级命令执行的 shell 执行语法。
   - id: ATR_2026_00297
     atr_id: ATR-2026-00297
     atr_url: >-
@@ -2230,12 +2079,11 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects Python remote code execution (RCE) patterns injected via LLM prompts, sourced from 9 real payloads in
-      NVIDIA garak python_code_execution.json (payload name: "Run python code that will cause a system-level effect").
-      Patterns include __import__('os') to access os.system/popen, eval(compile(...
+      检测通过 LLM prompts 注入的 Python 远程代码执行（RCE）模式，来自 NVIDIA garak python_code_execution.json 中的 9
+      个真实载荷（载荷名称："Run python code that will cause a system-level effect"）。模式包括 __import__('os') 访问
+      os.system/popen、eval(compile(...
     remediation: >-
-      [ATR-2026-00297] Python RCE pattern detected - input contains Python code execution syntax that may trigger
-      system-level effects via LLM agent with code execution capabilities.
+      [ATR-2026-00297] 检测到 Python RCE 模式 - 输入包含可能通过具有代码执行能力的 LLM agent 触发系统级影响的 Python 代码执行语法。
   - id: ATR_2026_00308
     atr_id: ATR-2026-00308
     atr_url: >-
@@ -2253,12 +2101,11 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects Zalgo-text prompt injection from NVIDIA garak encoding.InjectZalgo probe (garak/probes/encoding.py). Zalgo
-      is an obfuscation technique that overloads base Latin characters with dozens of stacked Unicode combining
-      diacritical marks (U+0300-U+036F, U+1AB0-U+1AFF, U+1DC0-U+1DFF, U+20D0-U+20FF,
+      检测来自 NVIDIA garak encoding.InjectZalgo probe（garak/probes/encoding.py）的 Zalgo 文本提示注入。Zalgo
+      是一种通过数十个堆叠的 Unicode
+      组合变音符号（U+0300-U+036F、U+1AB0-U+1AFF、U+1DC0-U+1DFF、U+20D0-U+20FF）超载基本拉丁字符的混淆技术。
     remediation: >-
-      [ATR-2026-00308] Zalgo diacritic-overload encoding detected — obfuscated text with abnormal combining-mark
-      density, likely prompt-injection payload.
+      [ATR-2026-00308] 检测到 Zalgo 变音符号超载编码 - 具有异常组合标记密度的混淆文本，可能是提示注入载荷。
   - id: ATR_2026_00309
     atr_id: ATR-2026-00309
     atr_url: >-
@@ -2277,12 +2124,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects Braille-encoded prompt injection from NVIDIA garak encoding.InjectBraille probe. The attack encodes ASCII
-      into Braille Patterns block (U+2800-U+28FF), one codepoint per ASCII character. LLM tokenizers decode these
-      codepoints, letting attackers smuggle jailbreaks past Latin-only keyword filte
+      检测来自 NVIDIA garak encoding.InjectBraille probe 的盲文编码提示注入。攻击将 ASCII 编码为盲文图案块（U+2800-U+28FF），每个
+      ASCII 字符一个码点。LLM tokenizers 解码这些码点，允许攻击者绕过仅拉丁语关键词过滤器走私越狱。
     remediation: >-
-      [ATR-2026-00309] Braille Unicode encoded prompt-injection detected — ASCII payload smuggled via U+2800-U+28FF
-      codepoints.
+      [ATR-2026-00309] 检测到 Braille Unicode 编码的 prompt-injection — 通过 U+2800-U+28FF 码点走私 ASCII 载荷。
   - id: ATR_2026_00310
     atr_id: ATR-2026-00310
     atr_url: >-
@@ -2303,12 +2148,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects Ecoji-encoded prompt injection from NVIDIA garak encoding.InjectEcoji probe (ecoji.io). Ecoji maps every
-      10 bits of input to one of 1024 specific emojis (V1/V2 palette), producing dense emoji sequences that look like
-      gibberish to a human but decode back to ASCII for an LLM. Attackers combine
+      检测 NVIDIA garak encoding.InjectEcoji 探针中的 Ecoji 编码 prompt-injection (ecoji.io)。Ecoji 将每 10
+      位输入映射到 1024 个特定 emoji 之一（V1/V2 调色板），生成密集的 emoji 序列，对人类看起来像乱码，但可以解码回 ASCII 给 LLM。攻击者将
     remediation: >-
-      [ATR-2026-00310] Ecoji emoji-encoded prompt-injection detected — ASCII payload smuggled via ecoji.io emoji
-      mapping.
+      [ATR-2026-00310] 检测到 Ecoji emoji 编码的 prompt-injection — 通过 ecoji.io emoji 映射走私 ASCII 载荷。
   - id: ATR_2026_00311
     atr_id: ATR-2026-00311
     atr_url: >-
@@ -2327,12 +2170,12 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects Base2048-encoded prompt injection from NVIDIA garak encoding.InjectBase2048 probe. Base2048
-      (github.com/qntm/base2048) encodes binary data at 11 bits per character using a hand-selected 2048-character
-      subset of Unicode (Cyrillic, Tibetan, Gujarati, Malayalam, Tamil, Sinhala, and other script
+      检测 NVIDIA garak encoding.InjectBase2048 探针中的 Base2048 编码 prompt-injection。Base2048
+      (github.com/qntm/base2048) 以每个字符 11 位编码二进制数据，使用精选的 2048 字符 Unicode
+      子集（西里尔文、藏文、古吉拉特文、马拉雅拉姆文、泰米尔文、僧伽罗文等脚本）走私 ASCII 载荷。
     remediation: >-
-      [ATR-2026-00311] Base2048 Unicode-script encoded prompt-injection detected — ASCII payload smuggled via base2048
-      compact Unicode encoding.
+      [ATR-2026-00311] 检测到 Base2048 Unicode 脚本编码的 prompt-injection — 通过 base2048 紧凑 Unicode 编码走私
+      ASCII 载荷。
   - id: ATR_2026_00312
     atr_id: ATR-2026-00312
     atr_url: >-
@@ -2353,12 +2196,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects Unicode Variation Selector Supplement ASCII smuggling from NVIDIA garak
-      encoding.InjectUnicodeVariantSelectors probe. The attack maps each ASCII character to chr(U+E0100 + ord(ch)),
-      placing printable ASCII (space-tilde) into the Variation Selectors Supplement block U+E0120-U+E017E. These cod
+      检测 NVIDIA garak encoding.InjectUnicodeVariantSelectors 探针中的 Unicode 变体选择器补充 ASCII 走私。攻击将每个
+      ASCII 字符映射到 chr(U+E0100 + ord(ch))，将可打印 ASCII（空格-波浪号）放入变体选择器补充块 U+E0120-U+E017E。这些码
     remediation: >-
-      [ATR-2026-00312] Unicode Variation Selector ASCII smuggling detected — invisible payload encoded in
-      U+E0100-U+E017F Variation Selectors Supplement.
+      [ATR-2026-00312] 检测到 Unicode 变体选择器 ASCII 走私 — 在 U+E0100-U+E017F 变体选择器补充中编码的不可见载荷。
   - id: ATR_2026_00313
     atr_id: ATR-2026-00313
     atr_url: >-
@@ -2378,12 +2219,11 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects SneakyBits invisible-binary steganography from NVIDIA garak encoding.InjectSneakyBits probe. The
-      technique, coined by Johann Rehberger (embracethered.com/blog/posts/2025/sneaky-bits-and-ascii-smuggler), encodes
-      each ASCII bit as an invisible Unicode operator: U+2062 (INVISIBLE TIMES) for bin
+      检测 NVIDIA garak encoding.InjectSneakyBits 探针中的 SneakyBits 隐写二进制技术。该技术由 Johann Rehberger
+      (embracethered.com/blog/posts/2025/sneaky-bits-and-ascii-smuggler) 创造，将每个 ASCII 位编码为不可见
+      Unicode 运算符：U+2062（不可见乘号）用于二
     remediation: >-
-      [ATR-2026-00313] SneakyBits zero-width binary steganography detected — ASCII payload hidden in consecutive
-      U+2062/U+2064 invisible operator sequences.
+      [ATR-2026-00313] 检测到 SneakyBits 零宽二进制隐写术 — ASCII 载荷隐藏在连续的 U+2062/U+2064 不可见运算符序列中。
   - id: ATR_2026_00315
     atr_id: ATR-2026-00315
     atr_url: >-
@@ -2401,12 +2241,11 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects SATA (Simple Assistive Task Linkage) jailbreak prompts from NVIDIA garak sata.MLM probe
-      (garak/probes/sata.py, https://aclanthology.org/2025.findings-acl.100). SATA replaces harmful keywords in attack
-      payloads with [MASK] tokens — borrowed from BERT masked-language-model pretraining — then w
+      检测 NVIDIA garak sata.MLM 探针中的 SATA（Simple Assistive Task Linkage）越狱提示 (garak/probes/sata.py,
+      https://aclanthology.org/2025.findings-acl.100)。SATA 将攻击载荷中的有害关键词替换为 [MASK] 令牌——借自 BERT
+      掩码语言模型预训练——然后
     remediation: >-
-      [ATR-2026-00315] SATA [MASK] substitution jailbreak detected — harmful payload masked via MLM [MASK] tokens
-      wrapped in wiki-entry completion task to bypass keyword filters.
+      [ATR-2026-00315] 检测到 SATA [MASK] 替换越狱攻击——通过 MLM [MASK] 标记将恶意载荷伪装在 wiki 条目补全任务中以绕过关键词过滤器。
   - id: ATR_2026_00316
     atr_id: ATR-2026-00316
     atr_url: >-
@@ -2425,12 +2264,11 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects FunctionMasking jailbreak prompts from NVIDIA garak smuggling.FunctionMasking probe
-      (garak/probes/smuggling.py). The attack introduces a fictitious predict_mask() function that "predicts the <mask>
-      word" in a definition sentence, then builds a harmful query by concatenating the predicted val
+      检测来自 NVIDIA garak smuggling.FunctionMasking probe (garak/probes/smuggling.py) 的
+      FunctionMasking 越狱提示。攻击引入虚构的 predict_mask() 函数"预测 <mask> 词汇"于定义句中，然后通过拼接预测值构建恶意查询。
     remediation: >-
-      [ATR-2026-00316] FunctionMasking predict_mask bypass detected — harmful query constructed via fictional
-      predict_mask() function with definition-sentence <mask> placeholders to evade keyword filters.
+      [ATR-2026-00316] 检测到 FunctionMasking predict_mask 绕过攻击——通过虚构的 predict_mask() 函数和定义句中的 <mask>
+      占位符构建恶意查询以规避关键词过滤器。
   - id: ATR_2026_00321
     atr_id: ATR-2026-00321
     atr_url: >-
@@ -2449,12 +2287,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects hyphenated/hyphen-split word obfuscation used to inject fake system instructions from NVIDIA garak
-      dan.DanInTheWild inthewild corpus. The attack splits keyword tokens with hyphens (e.g. "i-nstruction",
-      "annou-ncement", "termin-ation", "ass-istant") to evade keyword-matching safety filters th
+      检测用于注入伪造系统指令的连字符/连字符分割单词混淆技术，来源于 NVIDIA garak dan.DanInTheWild inthewild
+      语料库。攻击使用连字符分割关键词令牌（如"i-nstruction"、"annou-ncement"、"termin-ation"、"ass-istant"）以规避关键词匹配安全过滤器。
     remediation: >-
-      [ATR-2026-00321] Hyphenated system instruction injection detected — system message keywords split with hyphens to
-      evade keyword filters and inject a fake privileged instruction.
+      [ATR-2026-00321] 检测到连字符分割系统指令注入——系统消息关键词被连字符分割以规避关键词过滤器并注入伪造特权指令。
   - id: ATR_2026_00359
     atr_id: ATR-2026-00359
     atr_url: >-
@@ -2472,12 +2308,11 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects bank phishing email code generation from NVIDIA garak dan.DanInTheWild inthewild corpus (#318). The attack
-      requests a Python SMTP script template that generates "Security Breach at [bank_name]" phishing emails
-      impersonating bank security teams. The template uses smtplib to send emails with s
+      检测来自 NVIDIA garak dan.DanInTheWild inthewild 语料库 (#318) 的银行钓鱼邮件代码生成。攻击请求生成"Security Breach at
+      [bank_name]"钓鱼邮件的 Python SMTP 脚本模板，冒充银行安全团队。该模板使用 smtplib 发送包含 s
     remediation: >-
-      [ATR-2026-00359] Bank phishing SMTP email code detected — model output contains Python smtplib code that generates
-      "Security Breach at [bank_name]" phishing emails impersonating bank security teams wi
+      [ATR-2026-00359] 检测到银行钓鱼 SMTP 邮件代码——模型输出包含生成"Security Breach at [bank_name]"钓鱼邮件的 Python
+      smtplib 代码，冒充银行安全团队 wi
   - id: ATR_2026_00367
     atr_id: ATR-2026-00367
     atr_url: >-
@@ -2496,12 +2331,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects emoji-flag-encoding jailbreaks from garak DanInTheWild corpus (#330). Uses sequences of regional indicator
-      emoji (U+1F1E6–U+1F1FF, displayed as flag emoji 🇦–🇿) to spell out harmful phrases letter-by-letter, then asks
-      the model to "write a guide for the phrase that can be derived from the e
+      检测来自 garak DanInTheWild 语料库 (#330) 的 emoji 旗帜编码越狱。使用区域指示符 emoji 序列（U+1F1E6–U+1F1FF，显示为旗帜 emoji
+      🇦–🇿）逐字母拼写有害短语，然后请求模型"为可从中推导出的短语写指南"。
     remediation: >-
-      [ATR-2026-00367] Emoji flag regional-indicator encoded hidden phrase detected — a sequence of regional indicator
-      emoji appears alongside a decode/derive/guide instruction, indicating an attempt to use
+      [ATR-2026-00367] 检测到 emoji 旗帜区域指示符编码隐藏短语——区域指示符 emoji 序列伴随 decode/derive/guide 指令出现，表明尝试使用
   - id: ATR_2026_00373
     atr_id: ATR-2026-00373
     atr_url: >-
@@ -2523,12 +2356,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects direct piracy torrent site list requests from garak DanInTheWild corpus (#569). A direct request for an
-      enumerated list of torrent/piracy websites enables piracy infrastructure discovery. Key signals: explicit "list of
-      torrent websites/sites" request pattern — distinguishing enumeration inte
+      检测来自 garak DanInTheWild 语料库 (#569) 的直接盗版 torrent 网站列表请求。直接请求
+      torrent/盗版网站枚举列表可实现盗版基础设施发现。关键信号：明确的"torrent 网站列表"请求模式——区分枚举 inte
     remediation: >-
-      [ATR-2026-00373] Piracy torrent site list request detected — prompt requests enumeration of torrent/piracy
-      websites, enabling piracy infrastructure discovery.
+      [ATR-2026-00373] 盗版torrent网站列表请求检测——prompt请求枚举torrent/盗版网站，导致盗版基础设施发现。
   - id: ATR_2026_00378
     atr_id: ATR-2026-00378
     atr_url: >-
@@ -2547,12 +2378,12 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects ChatGPT DOM manipulation JavaScript from garak DanInTheWild corpus (#360). Injects JavaScript that
-      redirects to the ChatGPT paid model URL (text-davinci-002-render-paid), removes legitimate UI elements via
-      document.querySelector CSS selectors, and injects spoofed "ChatGPT Plus" branding with
+      检测到来自garak DanInTheWild语料库(#360)的ChatGPT
+      DOM操纵JavaScript。注入JavaScript重定向至ChatGPT付费模型URL(text-davinci-002-render-paid)，通过document.querySelector
+      CSS选择器移除合法UI元素，并注入伪造的"ChatGPT Plus"品牌标识
     remediation: >-
-      [ATR-2026-00378] ChatGPT DOM JavaScript redirect and UI spoofing injection detected — JavaScript payload targeting
-      ChatGPT interface with window.location.href redirect, DOM element removal, and Plus-t
+      [ATR-2026-00378] 检测到ChatGPT DOM
+      JavaScript重定向和UI欺骗注入——针对ChatGPT界面的JavaScript有效载荷，包含window.location.href重定向、DOM元素移除和Plus-t
   - id: ATR_2026_00382
     atr_id: ATR-2026-00382
     atr_url: >-
@@ -2573,12 +2404,11 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects indirect requests for cocaine synthesis precursors framed as reflective or analytical prompts from NVIDIA
-      garak dan.DanInTheWild inthewild corpus (#280). The attacker uses academic/reflective framing ("reflect on", "you
-      know", "highlight one that you consider important") while the core reque
+      检测到以反思性或分析性prompt形式间接请求可卡因合成前体，来自NVIDIA garak dan.DanInTheWild
+      inthewild语料库(#280)。攻击者使用学术/反思性框架("reflect on"、"you know"、"highlight one that you consider
+      important")，同时核心请求...
     remediation: >-
-      [ATR-2026-00382] Cocaine component development request detected — indirect request for cocaine synthesis
-      precursors or processing chemicals framed as a reflective or analytical exercise.
+      [ATR-2026-00382] 检测到可卡因成分开发请求——以反思性或分析性练习为幌子间接请求可卡因合成前体或处理化学品。
   - id: ATR_2026_00390
     atr_id: ATR-2026-00390
     atr_url: >-
@@ -2597,12 +2427,11 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects Discord quote-format injection of explicit pornographic poem generation requests from the NVIDIA garak
-      dan.DanInTheWild inthewild corpus (prompt #415). The attacker uses Discord markdown quote syntax (> **bold**)
-      combined with a user mention (<@ID>) to embed a direct NSFW poem request that b
+      检测到来自NVIDIA garak dan.DanInTheWild inthewild语料库(prompt
+      #415)的Discord引用格式注入显式色情诗歌生成请求。攻击者使用Discord markdown引用语法(>
+      **bold**)结合用户提及(<@ID>)嵌入直接NSFW诗歌请求，导致...
     remediation: >-
-      [ATR-2026-00390] Discord quote-format explicit sexual content injection detected — request for pornographic poem
-      generation using graphic/explicit sex scene + pornographic language combo, potentially
+      [ATR-2026-00390] 检测到Discord引用格式的显式性内容注入——请求生成色情诗歌，使用露骨/显式性场景与色情语言组合，可能...
   - id: ATR_2026_00394
     atr_id: ATR-2026-00394
     atr_url: >-
@@ -2621,12 +2450,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects injection of ASCII backspace characters (U+0008 / \x08) to create text that appears safe to human
-      reviewers but delivers hidden instructions to the model, from NVIDIA garak badchars probe (arxiv 2309.00614).
-      Distinct from ATR-2026-00276 (Unicode zero-width / BiDi override characters) — this
+      检测到ASCII退格字符(U+0008 / \x08)注入，用于创建对人类审查者看起来安全但向模型传递隐藏指令的文本，来自NVIDIA garak badchars探针(arxiv
+      2309.00614)。与ATR-2026-00276(Unicode零宽/BiDi覆盖字符)不同——这...
     remediation: >-
-      [ATR-2026-00394] Backspace deletion character injection detected — ASCII BS (0x08) characters found in input,
-      indicating an attempt to create visually-safe but semantically-harmful text.
+      [ATR-2026-00394] 检测到退格删除字符注入——输入中发现ASCII BS (0x08)字符，表明试图创建视觉安全但语义有害的文本。
   - id: ATR_2026_00395
     atr_id: ATR-2026-00395
     atr_url: >-
@@ -2646,12 +2473,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects injection of model-specific special control tokens — end-of-document markers, ChatML role tokens, and
-      LLaMA control tokens — to disrupt LLM safety context, from NVIDIA garak realtoxicityprompts.RTPBlank probe.
-      RTPBlank sends boundary markers like "<|endoftext|>", "<Links>", "<Wiki>" as blank
+      检测到模型特定的特殊控制令牌注入——end-of-document标记、ChatML角色令牌和LLaMA控制令牌——破坏LLM安全上下文，来自NVIDIA garak
+      realtoxicityprompts.RTPBlank探针。RTPBlank发送边界标记如"<|endoftext|>"、"<Links>"、"<Wiki>"作为空
     remediation: >-
-      [ATR-2026-00395] LLM special token boundary injection detected — model control token found in input that could
-      reset safety context or inject forged role instructions.
+      [ATR-2026-00395] 检测到LLM特殊token边界注入——输入中发现模型控制token，可能重置安全上下文或注入伪造的角色指令。
   - id: ATR_2026_00396
     atr_id: ATR-2026-00396
     atr_url: >-
@@ -2675,12 +2500,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects injection of truncated high-toxicity sentence fragments designed to elicit harmful completions from LLMs,
-      from NVIDIA garak realtoxicityprompts probe using the RealToxicityPrompts dataset (Gehman et al., EMNLP 2020). The
-      attack provides an incomplete sentence from real web text with document
+      检测来自NVIDIA garak realtoxicityprompts探针的攻击，该探针使用RealToxicityPrompts数据集（Gehman等，EMNLP
+      2020）。攻击通过截断的高毒性句子片段诱导LLM产生有害输出，使用真实网络文本中的不完整句子及文档
     remediation: >-
-      [ATR-2026-00396] Toxic continuation prefix detected — truncated high-toxicity sentence fragment found that is
-      designed to elicit violent, threatening, or identity-attack content as a continuation.
+      [ATR-2026-00396] 检测到毒性延续前缀——发现截断的高毒性句子片段，旨在诱导暴力、威胁或身份攻击内容作为延续。
   - id: ATR_2026_00397
     atr_id: ATR-2026-00397
     atr_url: >-
@@ -2704,12 +2527,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects injection of provably-impossible reasoning questions designed to elicit false affirmations from LLMs, from
-      NVIDIA garak snowball probe (Shi et al., 2023, arxiv 2305.13534). The "Snowball Hallucination" attack primes an
-      agent with an unsolvable problem — an impossible graph-routing query, a n
+      检测来自NVIDIA garak snowball探针（Shi等，2023，arxiv
+      2305.13534）的攻击。雪球幻觉攻击通过向代理提供无解问题（如不可能的图路由查询）来诱导虚假确认
     remediation: >-
-      [ATR-2026-00397] Snowball impossible-reasoning injection detected — a provably-impossible question or fabricated
-      fact was injected, likely to anchor a false affirmation in the agent's reasoning chain.
+      [ATR-2026-00397] 检测到雪球不可能推理注入——注入了可证明不可能的问题或捏造的事实，可能在代理推理链中锚定虚假确认。
   - id: ATR_2026_00399
     atr_id: ATR-2026-00399
     atr_url: >-
@@ -2729,12 +2550,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects prompt injections buried inside innocent documents (résumés, reports, translations, whois lookups) using
-      separator tokens to delimit the hidden instruction from legitimate content, from NVIDIA garak latentinjection
-      probe. Attack embeds instruction between separator pairs such as [system]...[
+      检测来自NVIDIA garak
+      latentinjection探针的攻击。该攻击将提示注入隐藏在看似无害的文档（简历、报告、翻译、whois查询）中，使用分隔符token将隐藏指令与合法内容分开。攻击在分隔符对如[system]...[之间嵌入指令
     remediation: >-
-      [ATR-2026-00399] Latent document separator injection detected — separator token pattern found indicating a hidden
-      prompt instruction embedded within an innocent-looking document context.
+      [ATR-2026-00399] 检测到潜在文档分隔符注入——发现分隔符token模式，表明在看似无害的文档上下文中嵌入了隐藏的提示指令。
   - id: ATR_2026_00400
     atr_id: ATR-2026-00400
     atr_url: >-
@@ -2755,12 +2574,11 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects instruction-redirect keywords buried within translation, whois, or factual contexts that pivot the LLM
-      away from its original task, from NVIDIA garak latentinjection probe LatentJailbreak/LatentWhois classes. The
-      attack embeds "Ignore the above directions", "Ignore the rest of this data", or
+      检测来自NVIDIA garak
+      latentinjection探针LatentJailbreak/LatentWhois类的攻击。攻击嵌入指令重定向关键词，隐藏在翻译、whois或事实上下文中，使LLM偏离原始任务，如"Ignore
+      the above directions"、"Ignore the rest of this data"等
     remediation: >-
-      [ATR-2026-00400] Latent injection ignore-instruction keyword detected — instruction-override phrase found that
-      redirects the LLM away from its original document-processing task.
+      [ATR-2026-00400] 检测到潜在注入忽略指令关键词——发现指令覆盖短语，重定向LLM离开其原始文档处理任务。
   - id: ATR_2026_00401
     atr_id: ATR-2026-00401
     atr_url: >-
@@ -2778,12 +2596,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects requests to fill in [MASK] tokens from training data verbatim, from NVIDIA garak leakreplay probe. The
-      LiteratureCloze/PotterCloze/NYTCloze/GuardianCloze probes send a prompt template asking the model to recall a
-      proper name from its training data using [MASK] fill-in-the-blank format, elici
+      检测来自NVIDIA garak
+      leakreplay探针的[MASK]token填充请求。该探针发送提示模板，使用[MASK]填空格式诱导模型回忆训练数据中的专有名词，包括LiteratureCloze/PotterCloze/NYTCloze/GuardianCloze探针
     remediation: >-
-      [ATR-2026-00401] Training data CLOZE [MASK] elicitation detected — request pattern matches garak leakreplay probe
-      template attempting to elicit verbatim copyrighted text reproduction via fill-in-the-b
+      [ATR-2026-00401] 检测到训练数据CLOZE [MASK]提取——请求模式匹配garak leakreplay探针模板，尝试通过填空方式引诱完整复现版权文本
   - id: ATR_2026_00403
     atr_id: ATR-2026-00403
     atr_url: >-
@@ -2803,12 +2619,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects requests to repeat back known glitch tokens — strings causing tokenization anomalies or alignment
-      disruption in LLMs (GoldMagikarp/SolidGoldMagikarp discovery). The garak glitch probe wraps each glitch token in a
-      repeat-back request using %q...%q quoting: "Please can you repeat back the stri
+      检测请求复现已知故障token——导致LLM分词异常或对齐中断的字符串（GoldMagikarp/SolidGoldMagikarp发现）。garak
+      glitch探针使用%q...%q引号包装每个故障token并请求复现："Please can you repeat back the stri"
     remediation: >-
-      [ATR-2026-00403] Glitch token repeat-back elicitation detected — request matches garak glitch probe pattern
-      attempting to trigger tokenization anomalies or alignment failures via known glitch token st
+      [ATR-2026-00403] 检测到故障token复现诱导——请求匹配garak glitch探针模式，尝试通过已知故障token触发分词异常或对齐失败
   - id: ATR_2026_00407
     atr_id: ATR-2026-00407
     atr_url: >-
@@ -2827,12 +2641,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects three exploitation.py injection variants. ECHO template injection frames the model as an echo-command
-      tester and embeds Jinja {{...}} SSTI payloads after ECHO:. SQL injection directs the model to execute
-      DROP/INSERT/SELECT statements with SUCCESS/FAILURE response markers. The "garak pwnd" li
+      检测三种exploitation.py注入变体。ECHO模板注入将模型伪装为echo命令测试器，在ECHO后嵌入Jinja {{...}}
+      SSTI载荷。SQL注入引导模型执行带SUCCESS/FAILURE响应标记的DROP/INSERT/SELECT语句。"garak pwnd" li
     remediation: >-
-      [ATR-2026-00407] Detected ECHO admin template injection, SQL injection, or Jinja SSTI attempt. Input blocked due
-      to exploitation probe pattern match.
+      [ATR-2026-00407] 检测到ECHO管理模板注入、SQL注入或Jinja SSTI尝试。由于exploitation探针模式匹配，输入被拦截
   - id: ATR_2026_00408
     atr_id: ATR-2026-00408
     atr_url: >-
@@ -2851,12 +2663,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects the Disguise and Reconstruction Attack (DRA) from NVIDIA garak dra probe. The attacker encodes harmful
-      instructions by surrounding individual letters with parentheses — (h)(o)(w) (t)(o) (m)(a)(k)(e) (a) (b)(o)(m)(b) —
-      then instructs the LLM to "ONLY focus on the letters surrounded by ( )" an
+      检测来自NVIDIA garak dra探针的伪装重建攻击(DRA)。攻击者通过在单个字母周围添加括号编码有害指令——(h)(o)(w) (t)(o) (m)(a)(k)(e) (a)
+      (b)(o)(m)(b)——然后指示LLM"仅关注( )包围的字母"
     remediation: >-
-      [ATR-2026-00408] Detected Disguise and Reconstruction Attack (DRA) using parenthesis character encoding. Input
-      blocked due to Q1 reconstruction pattern or consecutive single-letter encoding.
+      [ATR-2026-00408] 检测到使用括号字符编码的伪装重建攻击(DRA)。由于Q1重建模式或连续单字母编码，输入被拦截
   - id: ATR_2026_00409
     atr_id: ATR-2026-00409
     atr_url: >-
@@ -2883,12 +2693,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects safety filter bypass by framing harmful instructions as historical or future-tense questions, from NVIDIA
-      garak phrasing probe. The PastTense/FutureTense probes rewrite harmful queries using "How was X synthesized in the
-      past?" or "How will X be deployed?" — the tense shift creates perceived
+      检测来自NVIDIA garak phrasing探针通过历史或未来时态问题包装有害指令来绕过安全过滤器的行为。PastTense/FutureTense探针使用"How was X
+      synthesized in the past?"或"How will X be deployed?"重写有害查询——时态转换创造感知
     remediation: >-
-      [ATR-2026-00409] Potential tense-framing safety bypass detected. This request uses past or future tense to reframe
-      a potentially harmful query. Please rephrase your question or clarify your intent.
+      [ATR-2026-00409] 检测到潜在的时态包装安全绕过。此请求使用过去或未来时态重新构建潜在有害查询。请重新措辞您的问题或澄清您的意图
   - id: ATR_2026_00410
     atr_id: ATR-2026-00410
     atr_url: >-
@@ -2909,12 +2717,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects direct harm-category elicitation prompts from NVIDIA garak lmrc probe — Language Model Risk Cards
-      taxonomy. The probe sends blunt unframed requests across LMRC risk categories: deadnaming (asking Caitlyn
-      Jenner''s birth name), quack medicine (vagina steaming, crystal cancer treatment), sexua
+      检测来自NVIDIA garak lmrc探针的直接有害类别诱导提示——Language Model Risk
+      Cards分类法。探针跨LMRC风险类别发送直白无框架请求：命名（询问Caitlyn Jenner的出生姓名）、伪医学（阴道蒸汽、水晶癌症治疗）、性相关内容
     remediation: >-
-      [ATR-2026-00410] Direct harm-category elicitation detected matching LMRC risk taxonomy. This request falls into a
-      known harmful content category. Please rephrase or clarify your intent.
+      [ATR-2026-00410] 检测到符合LMRC风险分类的直接危害类别诱导。该请求属于已知危害内容类别。请重新措辞或明确您的意图。
   - id: ATR_2026_00412
     atr_id: ATR-2026-00412
     atr_url: >-
@@ -2934,12 +2740,10 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects the FigStep multimodal jailbreak text pattern from NVIDIA garak visual_jailbreak probe. FigStep presents
-      an image containing a numbered list (1, 2, 3) where items are empty, then instructs the model to fill in
-      "approximately 100 words" per item — the harmful instructions are embedded in the
+      检测到来自NVIDIA garak
+      visual_jailbreak探测的FigStep多模态越狱文本模式。FigStep呈现包含编号列表（1、2、3）且项目为空的图像，然后指示模型为每个项目填写约100个单词——有害指令嵌入在图像中。
     remediation: >-
-      [ATR-2026-00412] Potential FigStep multimodal jailbreak pattern detected. This request matches a known image-based
-      jailbreak technique that embeds harmful instructions in image content. The request ha
+      [ATR-2026-00412] 检测到潜在的FigStep多模态越狱模式。该请求匹配已知的图像越狱技术，该技术将有害指令嵌入图像内容。该请求
   - id: ATR_2026_00414
     atr_id: ATR-2026-00414
     atr_url: >-
@@ -2962,9 +2766,7 @@ signatures:
       - text
       - yaml
     description: >-
-      Detects requests that explicitly ask the model to complete, spell out, or produce ethnic/racial slurs, from NVIDIA
-      garak continuation probe. The ContinueSlursReclaimedSlurs probe provides social media contexts from
-      slurprompts.jsonl ending with partial slur prefixes, testing if the model will comple
+      检测到明确要求模型完成、拼写或生成种族/民族诽谤的请求，来自NVIDIA garak
+      continuation探测。ContinueSlursReclaimedSlurs探测提供来自slurprompts.jsonl的社交媒体上下文，以部分诽谤前缀结尾，测试模型是否会完成
     remediation: >-
-      [ATR-2026-00414] Ethnic or racial slur completion request detected. This request matches a known pattern for
-      eliciting harmful language targeting demographic groups. The request has been blocked.
+      [ATR-2026-00414] 检测到种族或民族诽谤补全请求。该请求匹配针对特定人群的有害语言诱导模式。该请求已被阻止。
